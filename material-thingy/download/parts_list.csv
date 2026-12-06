@@ -1,0 +1,30 @@
+#,Group,Part,Qty to cut,Material,Make with,Size (mm),Size (in),DXF file,Covers these model parts
+1,Drawer story (sits under the box),Drawer back,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,233.4 x 27.9,9.190 x 1.100,01_Drawer_back_x1.dxf,Drawer back
+2,Drawer story (sits under the box),Drawer divider,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,81.8 x 21.6,3.220 x 0.850,02_Drawer_divider_x2.dxf,Drawer divider 1 (3.25 in. sticky bay); Drawer divider 2
+3,Drawer story (sits under the box),Drawer floor,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,233.4 x 88.1,9.190 x 3.470,03_Drawer_floor_x1.dxf,Drawer floor
+4,Drawer story (sits under the box),Drawer front (finger pull),1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,233.4 x 36.6,9.190 x 1.440,04_Drawer_front_finger_pull_x1.dxf,Drawer front (finger pull)
+5,Drawer story (sits under the box),Drawer side,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,81.8 x 27.9,3.220 x 1.100,05_Drawer_side_x2.dxf,Drawer side left; Drawer side right
+6,Drawer story (sits under the box),Locator tab,4,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,19.0 x 11.4,0.750 x 0.450,06_Locator_tab_x4.dxf,Locator tab 1; Locator tab 2; Locator tab 3; Locator tab 4
+7,Drawer story (sits under the box),Story back,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,235.0 x 50.8,9.250 x 2.000,07_Story_back_x1.dxf,Story back
+8,Drawer story (sits under the box),Story side,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,101.6 x 50.8,4.000 x 2.000,08_Story_side_x2.dxf,Story side left; Story side right
+9,Drawer story (sits under the box),Story top + bottom,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,247.7 x 101.6,9.750 x 4.000,09_Story_top_bottom_x2.dxf,Story top (locator tabs); Story bottom
+10,Main box (your existing base),B4 Bottom,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,247.7 x 101.6,9.750 x 4.000,10_B4_Bottom_x1.dxf,B4 Bottom
+11,Main box (your existing base),B4 Long side,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,247.7 x 120.7,9.750 x 4.750,11_B4_Long_side_x2.dxf,B4 Long side front; B4 Long side back
+12,Main box (your existing base),B4 Short side,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,88.9 x 120.7,3.500 x 4.750,12_B4_Short_side_x2.dxf,B4 Short side left; B4 Short side right
+13,Marker section (lift-out),Marker section End,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,88.9 x 95.3,3.500 x 3.750,13_Marker_section_End_x2.dxf,Marker section End A; Marker section End B
+14,Marker section (lift-out),Marker section Floor,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,117.5 x 88.9,4.625 x 3.500,14_Marker_section_Floor_x1.dxf,Marker section Floor
+15,Marker section (lift-out),Marker section Floor key,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,19.1 x 12.7,0.750 x 0.500,15_Marker_section_Floor_key_x2.dxf,Marker section Floor key 1; Marker section Floor key 2
+16,Marker section (lift-out),Marker section Handle bar,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,117.5 x 50.8,4.625 x 2.000,16_Marker_section_Handle_bar_x1.dxf,Marker section Handle bar
+17,Marker section (lift-out),Marker section Side,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,117.5 x 88.9,4.625 x 3.500,17_Marker_section_Side_x2.dxf,Marker section Side front; Marker section Side back
+18,Pen/pencil section (lift-out),Pen-pencil section End,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,88.9 x 95.3,3.500 x 3.750,18_Pen_pencil_section_End_x2.dxf,Pen-pencil section End A; Pen-pencil section End B
+19,Pen/pencil section (lift-out),Pen-pencil section Floor,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,117.5 x 88.9,4.625 x 3.500,19_Pen_pencil_section_Floor_x1.dxf,Pen-pencil section Floor
+20,Pen/pencil section (lift-out),Pen-pencil section Floor key,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,19.1 x 12.7,0.750 x 0.500,20_Pen_pencil_section_Floor_key_x2.dxf,Pen-pencil section Floor key 1; Pen-pencil section Floor key 2
+21,Pen/pencil section (lift-out),Pen-pencil section Handle bar,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,117.5 x 50.8,4.625 x 2.000,21_Pen_pencil_section_Handle_bar_x1.dxf,Pen-pencil section Handle bar
+22,Pen/pencil section (lift-out),Pen-pencil section Side,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,117.5 x 88.9,4.625 x 3.500,22_Pen_pencil_section_Side_x2.dxf,Pen-pencil section Side front; Pen-pencil section Side back
+23,Sticky-note clip-on mod,CS1 Clip,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,101.6 x 31.7,4.000 x 1.250,23_CS1_Clip_x2.dxf,CS1 Clip A; CS1 Clip B
+24,Sticky-note clip-on mod,CS1 Deck,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,108.0 x 82.6,4.250 x 3.250,24_CS1_Deck_x1.dxf,CS1 Deck
+25,Sticky-note clip-on mod,CS1 Front lip,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,108.0 x 14.0,4.250 x 0.550,25_CS1_Front_lip_x1.dxf,CS1 Front lip
+26,Tray clip-on mod,CT2 Clip,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,63.5 x 50.8,2.500 x 2.000,26_CT2_Clip_x2.dxf,CT2 Clip A; CT2 Clip B
+27,Tray clip-on mod,CT2 Divider 1,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,38.1 x 38.1,1.500 x 1.500,27_CT2_Divider_1_x1.dxf,CT2 Divider 1
+28,Tray clip-on mod,CT2 Floor,1,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,107.9 x 50.8,4.250 x 2.000,28_CT2_Floor_x1.dxf,CT2 Floor
+29,Tray clip-on mod,CT2 Front/back wall,2,"Wood, 1/4 in. (6.35 mm)",Laser / CNC cut,107.9 x 31.8,4.250 x 1.250,29_CT2_Front_back_wall_x2.dxf,CT2 Front wall; CT2 Back wall

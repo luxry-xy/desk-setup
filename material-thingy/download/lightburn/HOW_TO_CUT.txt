@@ -1,0 +1,18 @@
+HOW TO CUT THIS IN LIGHTBURN
+
+Sheets: 3 (12 x 24 in. (305 x 610 mm)). Wood: 1/4 in. (6.35 mm).
+
+1. Open sheet_1.lbrn2 in LightBurn (File > Open, or double-click it).
+   Everything is already at true size in millimetres and laid out on the sheet.
+2. Set power and speed for your machine and wood on the two layers:
+     - "Inner cuts (cut first)": slots and holes
+     - "Outlines (cut last)": the outside of each piece
+   Both should be full cuts through the wood.
+3. Line the sheet up with your bed (Frame first to check), then cut.
+4. Repeat for each sheet.
+
+If you prefer, the svg/ folder has the same sheets as SVG files.
+Import them with File > Import: they come in at the right size.
+
+Before cutting: measure your wood. Slots are drawn at the exact board thickness.
+If your board is thinner, the joints will be loose. Glue fixes that.

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desk Setup</title>
+<meta name="description" content="Everything I 3D print and laser cut for my desk, in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fafaf9,#0f0f0f);--card:light-dark(#ffffff,#181818);--ink:light-dark(#111,#f2f2f2);
+  --mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e6e6e4,#2a2a2a);--well:light-dark(#f1f1ef,#121212);
+  --print:light-dark(#1d5fd1,#6c9cff);--printbg:light-dark(#e9f0fd,#17213a);
+  --laser:light-dark(#c2410c,#ff8a4c);--laserbg:light-dark(#fdeee6,#3a1f12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 28px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:-.035em;margin:10px 0 14px;font-weight:800}
+.lede{font-size:18px;color:var(--mute);max-width:620px;margin:0}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 12px}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.tot b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:800}
+.tot span{font-size:14px;color:var(--mute)}
+.tot.p b{color:var(--print)}.tot.l b{color:var(--laser)}
+.note{font-size:14px;color:var(--mute);margin:0 0 8px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+nav.jump a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+nav.jump a:hover{border-color:var(--ink)}
+h2{font-size:26px;letter-spacing:-.02em;margin:56px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 18px;display:grid;grid-template-columns:300px 1fr}
+.pic{background:var(--well);min-height:240px;position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic canvas{width:100%!important;height:100%!important;display:block;cursor:grab}
+.pic .hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
+.pic .big{font-size:64px;font-weight:800;letter-spacing:-.04em;color:var(--mute);opacity:.35}
+.body{padding:22px 24px 20px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h3{font-size:22px;letter-spacing:-.02em;margin:0}
+.aka{font-size:13px;color:var(--mute);margin:2px 0 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.p{color:var(--print);background:var(--printbg)}.tag.l{color:var(--laser);background:var(--laserbg)}
+.desc{margin:10px 0 14px;color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.q{font-weight:700;width:52px;white-space:nowrap}
+td.chk{width:28px}
+td.chk input{width:17px;height:17px;accent-color:var(--ink);margin:0}
+tr.done td:not(.chk){color:var(--mute);text-decoration:line-through}
+.m{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.m.p{color:var(--print);background:var(--printbg)}.m.l{color:var(--laser);background:var(--laserbg)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:10px;border:1px solid var(--line)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.warn{font-size:13px;color:var(--mute);margin:10px 0 0;padding:8px 10px;background:var(--well);border-radius:8px}
+.progress{height:6px;background:var(--well);border-radius:9px;margin:14px 0 0;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid var(--line);margin-top:56px}
+@media (max-width:760px){
+  .proj{grid-template-columns:1fr}.pic{border-right:0;border-bottom:1px solid var(--line);min-height:220px}
+  .totals{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">luxry-xy · desk setup</div>
+  <h1>Everything on my desk.</h1>
+  <p class="lede">Five projects I designed in Onshape: what to 3D print, what to laser cut, and how many of each you need to build the finished thing.</p>
+
+  <div class="totals">
+    <div class="tot"><b>5</b><span>projects</span></div>
+    <div class="tot p"><b id="t-print">15</b><span>3D prints</span></div>
+    <div class="tot l"><b id="t-laser">65</b><span>laser-cut pieces</span></div>
+    <div class="tot"><b>5</b><span>sheets of 1/4″ wood</span></div>
+  </div>
+  <p class="note">Tick parts off as you make them. Your checkmarks are saved in this browser.</p>
+
+  <nav class="jump">
+    <a href="#cable-holder">Cable Holder</a>
+    <a href="#laptop-stand">Laptop Stand + HDMI Holder</a>
+    <a href="#iphone-stand">iPhone MagSafe Stand</a>
+    <a href="#desk-extension">Desk Piece</a>
+    <a href="#material-thingy">Material Thingy</a>
+  </nav>
+</header>
+
+<!-- 1. Cable Holder -->
+<section class="proj" id="cable-holder" data-proj>
+  <div class="pic" data-stl="prints/Cable-Holder-3.stl"><span class="hint">Drag to spin</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Cable Holder</h3><p class="aka">Cable Holder-3.stl</p></div>
+      <div class="tags"><span class="tag p">1 print</span></div>
+    </div>
+    <p class="desc">A small clip strip that holds cables along the desk edge. 2 × 0.55 in with five snap-in clips.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="cable-1"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Cable holder</td><td><span class="m p">PLA</span></td><td>51 × 14 × 30 mm</td></tr>
+    </table>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="prints/Cable-Holder-3.stl" download>Download STL</a>
+      <a class="btn" href="prints/cable_holder_v2.fs">Onshape FeatureScript (v2)</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Laptop Stand -->
+<section class="proj" id="laptop-stand" data-proj>
+  <div class="pic"><span class="big">6.5″</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Laptop Stand + HDMI Holder</h3><p class="aka">GitHub: Desk-platform</p></div>
+      <div class="tags"><span class="tag l">18 laser cut</span><span class="tag p">8 prints</span></div>
+    </div>
+    <p class="desc">Fixed-height laptop stand with a vented top, side guardrails, a soft TPU edge and a sliding HDMI hub holder. Laser parts fit on two 20 × 12″ sheets.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="ls-top"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Top plate</td><td><span class="m l">Laser</span></td><td>Sheet 1</td></tr>
+      <tr data-part="ls-legb"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Leg layer, back</td><td><span class="m l">Laser</span></td><td>Glue in pairs → 2 legs</td></tr>
+      <tr data-part="ls-legf"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Leg layer, front</td><td><span class="m l">Laser</span></td><td>Glue in pairs → 2 legs</td></tr>
+      <tr data-part="ls-brace"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Back brace</td><td><span class="m l">Laser</span></td><td>Sheet 2</td></tr>
+      <tr data-part="ls-rail"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Guardrail</td><td><span class="m l">Laser</span></td><td>Left + right, identical</td></tr>
+      <tr data-part="ls-hdmi"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>HDMI rail</td><td><span class="m l">Laser</span></td><td>Screws to shelf</td></tr>
+      <tr data-part="ls-spacer"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>HDMI rail spacer</td><td><span class="m l">Laser</span></td><td>Behind the rail</td></tr>
+      <tr data-part="ls-clip"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>HDMI clip layer</td><td><span class="m l">Laser</span></td><td>Glue in pairs → 2 clips</td></tr>
+      <tr data-part="ls-bump"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Edge bumper quarter</td><td><span class="m p">TPU 95A</span></td><td>Fits a 220 mm bed</td></tr>
+      <tr data-part="ls-bumpm"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Edge bumper quarter, mirrored</td><td><span class="m p">TPU 95A</span></td><td>Tree supports for the lip</td></tr>
+      <tr data-part="ls-feet"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Leg foot</td><td><span class="m p">TPU 95A</span></td><td>Print open end up</td></tr>
+    </table>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="laptop-stand/">Open build guide</a>
+      <a class="btn" href="https://github.com/luxry-xy/Desk-platform">GitHub repo</a>
+      <a class="btn" href="https://hallco.onshape.com/documents/8601fd2c75b1cdb9fc46f451">Onshape</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. iPhone stand -->
+<section class="proj" id="iphone-stand" data-proj>
+  <div class="pic" data-stl="prints/Stand-iPhone-MagSafe-Horizontal.stl"><span class="hint">Drag to spin</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>iPhone MagSafe Stand</h3><p class="aka">Stand iPhone Magsafe Horizontal.stl</p></div>
+      <div class="tags"><span class="tag p">1 print</span></div>
+    </div>
+    <p class="desc">Holds an iPhone sideways on a MagSafe charger. Prints as one piece.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="phone-1"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>MagSafe stand</td><td><span class="m p">PLA</span></td><td>67 × 68 × 72 mm</td></tr>
+    </table>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="prints/Stand-iPhone-MagSafe-Horizontal.stl" download>Download STL</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Desk extension -->
+<section class="proj" id="desk-extension" data-proj>
+  <div class="pic" data-stl="desk-extension/cad/paper-tray.stl"><span class="hint">Drag to spin</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Desk Piece</h3><p class="aka">GitHub: Desk-extension · pull-out paper tray</p></div>
+      <div class="tags"><span class="tag p">5 prints</span></div>
+    </div>
+    <p class="desc">A slim tray that hides under the desk and slides out 9.25 in. Two rails screw to the underside and a stop block keeps it from falling out. The website lets you resize it and download STLs for your desk.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="de-tray"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Paper tray</td><td><span class="m p">Print</span></td><td>366 × 435 mm</td></tr>
+      <tr data-part="de-handle"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Handle</td><td><span class="m p">Print</span></td><td>Pushes onto the tray's studs</td></tr>
+      <tr data-part="de-lrail"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Left rail</td><td><span class="m p">Print</span></td><td>3 × #8 wood screws</td></tr>
+      <tr data-part="de-rrail"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Right rail</td><td><span class="m p">Print</span></td><td>3 × #8 wood screws</td></tr>
+      <tr data-part="de-stop"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Stop block</td><td><span class="m p">Print</span></td><td>Screws on after the tray</td></tr>
+    </table>
+    <p class="warn">The repo doesn't name a filament for this one, so pick what you like (PLA or PETG both work). The tray is bigger than most print beds; print it in pieces or make it from thin plywood.</p>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="desk-extension/">Open customizer</a>
+      <a class="btn" href="https://github.com/luxry-xy/Desk-extension">GitHub repo</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Material Thingy -->
+<section class="proj" id="material-thingy" data-proj>
+  <div class="pic"><img src="material-thingy/renders/FINAL_V4.png" alt="Material Thingy V4 render"></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Material Thingy</h3><p class="aka">GitHub: Material-thing · V4.1 final</p></div>
+      <div class="tags"><span class="tag l">47 laser cut</span></div>
+    </div>
+    <p class="desc">Wooden desk organizer, 9.75 × 4 × 5 in, with lift-out pen and marker sections, a drawer underneath and clip-on mods. All wood, nothing to print. Laid out on three 12 × 24″ sheets.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="mt-story"><td class="chk"><input type="checkbox"></td><td class="q">16</td><td>Drawer story</td><td><span class="m l">Laser</span></td><td>Drawer (7) + story shell (5) + 4 locator tabs</td></tr>
+      <tr data-part="mt-box"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Main box</td><td><span class="m l">Laser</span></td><td>Bottom, 2 long sides, 2 short sides</td></tr>
+      <tr data-part="mt-marker"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Marker section</td><td><span class="m l">Laser</span></td><td>Lift-out</td></tr>
+      <tr data-part="mt-pen"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Pen / pencil section</td><td><span class="m l">Laser</span></td><td>Lift-out</td></tr>
+      <tr data-part="mt-sticky"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Sticky-note mod</td><td><span class="m l">Laser</span></td><td>Clips on outside</td></tr>
+      <tr data-part="mt-tray"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Tray mod</td><td><span class="m l">Laser</span></td><td>Clips on outside</td></tr>
+    </table>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="material-thingy/">Open site + builder</a>
+      <a class="btn" href="material-thingy/download/CUT_LIST.md">Cut list</a>
+      <a class="btn" href="https://github.com/luxry-xy/Material-thing">GitHub repo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed in Onshape · laser cut on 1/4″ plywood · printed in PLA and TPU.<br>
+  Source for this page: <a href="https://github.com/luxry-xy/desk-setup">github.com/luxry-xy/desk-setup</a>
+</footer>
+</div>
+
+<script>
+// Checklist with progress, saved per browser
+(function(){
+  const KEY='desk-setup-checks';
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+  document.querySelectorAll('[data-proj]').forEach(proj=>{
+    const rows=[...proj.querySelectorAll('tr[data-part]')];
+    const bar=proj.querySelector('.progress i');
+    const qty=r=>parseInt(r.querySelector('.q').textContent,10)||1;
+    const total=rows.reduce((s,r)=>s+qty(r),0);
+    const update=()=>{
+      const done=rows.filter(r=>r.querySelector('input').checked).reduce((s,r)=>s+qty(r),0);
+      bar.style.width=(100*done/total)+'%';
+    };
+    rows.forEach(r=>{
+      const box=r.querySelector('input');const id=r.dataset.part;
+      box.checked=!!saved[id];r.classList.toggle('done',box.checked);
+      box.addEventListener('change',()=>{saved[id]=box.checked;r.classList.toggle('done',box.checked);save();update();});
+    });
+    update();
+  });
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+document.querySelectorAll('.pic[data-stl]').forEach(box=>{
+  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();view(box)}},{rootMargin:'200px'});
+  io.observe(box);
+});
+
+function view(box){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  box.prepend(r.domElement);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(35,1,0.1,5000);
+  scene.add(new THREE.HemisphereLight(0xffffff,dark?0x222222:0x999999,2.2));
+  const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(1,2,1.5);scene.add(sun);
+  const ctl=new OrbitControls(cam,r.domElement);
+  ctl.enableZoom=false;ctl.enablePan=false;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;ctl.enableDamping=true;
+  ctl.addEventListener('start',()=>ctl.autoRotate=false);
+  new STLLoader().load(box.dataset.stl,g=>{
+    g.computeVertexNormals();g.center();
+    const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:dark?0xdddddd:0x2a2a2a,roughness:.55,metalness:.05}));
+    mesh.rotation.x=-Math.PI/2;scene.add(mesh);
+    g.computeBoundingSphere();const rad=g.boundingSphere.radius;
+    cam.position.set(rad*1.9,rad*1.4,rad*2.2);ctl.target.set(0,0,0);ctl.update();
+  });
+  const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  new ResizeObserver(size).observe(box);size();
+  (function loop(){requestAnimationFrame(loop);ctl.update();r.render(scene,cam)})();
+}
+</script>
+</body>
+</html>
