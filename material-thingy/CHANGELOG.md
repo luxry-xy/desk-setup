@@ -1,6 +1,6 @@
 # Changelog
 
-Every version of Material Thingy, what changed and why. For the full write-up with pictures, see the [design story](docs/design-story.md) or the version tabs on the [website](https://luxry-xy.github.io/material-thingy/).
+Every version of Material Thingy, what changed and why. For the full write-up with pictures, see the [design story](docs/design-story.md) or the version tabs on the [website](https://luxry-xy.github.io/Material-thing/).
 
 These stayed the same in every version:
 - Outside size: 9.75 × 4 × 5.00 in.
@@ -34,7 +34,7 @@ Every piece is cut from wood. Nothing is 3D printed in any version.
 | Tray clip-ons (CT) | 5 | 6 | 5 | 8 | 4 |
 | Tape stud (TP) | 1 | 3 | 4 | | |
 
-Example: CT2 is 6 pieces. Want a custom size? The [builder](https://luxry-xy.github.io/material-thingy/#build) counts the pieces for you.
+Example: CT2 is 6 pieces. Want a custom size? The [builder](https://luxry-xy.github.io/Material-thing/#build) counts the pieces for you.
 
 ---
 

@@ -1,4 +1,4 @@
-# Desk Extension
+# Pull Out Tray
 
 A slim pull-out paper tray that hides under a desk and rolls out when you need it.
 

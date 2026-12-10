@@ -1,12 +1,12 @@
-# Desk Platform
+# Desk Platform: Laptop Arm + Mini Desk
 
-Build guide for a minimalist, fixed-height (6.5") laptop desk platform. The stand is laser-cut from 1/4" plywood, the bumper and feet are printed in TPU, and a sliding HDMI hub holder mounts to a shelf.
+Build guide for a two-mode laptop setup. **Arm mode:** a DIY friction arm clamps to a 1/2" shelf board, and it swings, raises and lowers, reaches and tilts. **Desk mode:** the tray lifts off the arm and drops onto a 6.5" leg base. Also includes a cradle for the UGREEN CM511 HDMI hub.
 
 **Guide:** open `index.html` in a browser.
 
-- Laser-cut parts list (18 wood parts)
-- 3D-print parts list with filament and settings (TPU 95A)
-- Downloads: LightBurn-ready laser files (`files/*.svg`, `.dxf`) and TPU STLs
-- Hardware checklist and step-by-step assembly
+- Laser-cut parts list (25 plywood parts on three 20 x 12" sheets)
+- 3D-print parts list with filament and settings (PETG + TPU 95A)
+- Hardware checklist, step-by-step assembly, and how to switch modes
+- Downloads: LightBurn-ready laser files (`files/*.svg`, `.dxf`) and STLs
 
-The model was designed in Onshape as a single custom feature, so every part's size stays in sync.
+`tools/make_arm_files.py` regenerates every file. The model was designed in Onshape as a single custom feature.

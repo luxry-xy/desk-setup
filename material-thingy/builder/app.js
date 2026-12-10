@@ -163,7 +163,7 @@ async function download() {
       'Slots are drawn at exactly the board thickness. Measure your wood first: if it is thinner, glue the joints or ask for a kerf offset.',
       'Locator tabs and floor keys are small pieces you glue into their slots.',
       '',
-      'Made with the builder at https://luxry-xy.github.io/material-thingy/#build',
+      'Made with the builder at https://luxry-xy.github.io/Material-thing/#build',
     ].join('\r\n'));
     // LightBurn: pieces packed onto sheets, one project per sheet
     const sh = SHEETS[$('#bSheet').value] || SHEETS['12x24'];
