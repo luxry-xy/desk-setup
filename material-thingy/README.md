@@ -29,7 +29,7 @@ Every piece is wood. **Nothing is 3D printed in any version.** Piece counts for 
 
 ## Build your own
 
-**[Open the builder →](https://luxry-xy.github.io/Material-thing/#build)**
+**[Open the builder →](https://luxry-xy.github.io/material-thingy/#build)**
 
 - Pick a version, add or remove mods, and change the length, width, height and wood thickness.
 - The mods resize with the base, and a 3D view shows the design as you go.
@@ -37,7 +37,7 @@ Every piece is wood. **Nothing is 3D printed in any version.** Piece counts for 
 
 ## More
 
-- [Website](https://luxry-xy.github.io/Material-thing/): every version in its own tab, plus the builder
+- [Website](https://luxry-xy.github.io/material-thingy/): every version in its own tab, plus the builder
 - [Builder source](builder/): `model.js` makes every part from the box size, and `app.js` runs the 3D view and the download
 - [Design story](docs/design-story.md): the problems and how each one was solved
 - [CAD generator](cad/organizer_v2.fs): Onshape FeatureScript that builds every part

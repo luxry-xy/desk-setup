@@ -37,8 +37,6 @@ h2{font-size:26px;letter-spacing:-.02em;margin:56px 0 6px}
 .pic img{width:100%;height:100%;object-fit:cover}
 .pic canvas{width:100%!important;height:100%!important;display:block;cursor:grab}
 .pic .hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
-.armpic{color:var(--ink);--wood:#c99e66;--wood2:#a97f50;--tpu:#cc1f24;padding:18px}
-.armpic svg{width:100%;height:auto}
 .pic .big{font-size:64px;font-weight:800;letter-spacing:-.04em;color:var(--mute);opacity:.35}
 .body{padding:22px 24px 20px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -65,6 +63,16 @@ tr.done td:not(.chk){color:var(--mute);text-decoration:line-through}
 .warn{font-size:13px;color:var(--mute);margin:10px 0 0;padding:8px 10px;background:var(--well);border-radius:8px}
 .progress{height:6px;background:var(--well);border-radius:9px;margin:14px 0 0;overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 0 12px;gap:3px;background:var(--well)}
+.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--mute);padding:6px 12px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+tr[hidden]{display:none}
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mini{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--mute)}
+.mini b{color:var(--ink);font-size:16px}
+.mini:hover{border-color:var(--ink)}
+.mini img,.mini .ph{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none;background:var(--well);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--mute)}
+@media (max-width:760px){.more{grid-template-columns:1fr}}
 footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid var(--line);margin-top:56px}
 @media (max-width:760px){
   .proj{grid-template-columns:1fr}.pic{border-right:0;border-bottom:1px solid var(--line);min-height:220px}
@@ -82,17 +90,17 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 
   <div class="totals">
     <div class="tot"><b>5</b><span>projects</span></div>
-    <div class="tot p"><b id="t-print">21</b><span>3D prints</span></div>
-    <div class="tot l"><b id="t-laser">72</b><span>laser-cut pieces</span></div>
-    <div class="tot"><b>6</b><span>sheets of 1/4″ wood</span></div>
+    <div class="tot p"><b id="t-print">24</b><span>3D prints</span></div>
+    <div class="tot l"><b id="t-laser">83</b><span>laser-cut pieces</span></div>
+    <div class="tot"><b id="t-sheets">7</b><span>sheets of 1/4″ wood</span></div>
   </div>
-  <p class="note">Tick parts off as you make them. Your checkmarks are saved in this browser.</p>
+  <p class="note">Totals count Laptop Arm Design 1; switch to Design 2 in its section and they update. Tick parts off as you make them; your checkmarks are saved in this browser.</p>
 
   <nav class="jump">
     <a href="#cable-holder">Cable Holder</a>
-    <a href="#laptop-stand">Laptop Arm + Mini Desk</a>
+    <a href="#laptop-arm">Laptop Arm + Mini Desk</a>
     <a href="#iphone-stand">iPhone MagSafe Stand</a>
-    <a href="#desk-extension">Pull Out Tray</a>
+    <a href="#pull-out-tray">Pull Out Tray</a>
     <a href="#material-thingy">Material Thingy</a>
   </nav>
 </header>
@@ -118,72 +126,43 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
   </div>
 </section>
 
-<!-- 2. Laptop Arm + Mini Desk -->
-<section class="proj" id="laptop-stand" data-proj>
-  <div class="pic armpic"><svg class="arm" viewBox="0 0 760 330" role="img">
-      <title>Side view</title>
-      <!-- shelf board -->
-      <rect x="20" y="236" width="150" height="20" fill="currentColor" opacity=".14"/>
-      <text x="20" y="228" font-size="12" fill="currentColor" opacity=".6">shelf board</text>
-      <!-- clamp -->
-      <g fill="var(--wood2)">
-        <rect x="70" y="214" width="150" height="22"/>
-        <rect x="170" y="214" width="22" height="64"/>
-        <rect x="90" y="258" width="102" height="20"/>
-      </g>
-      <!-- knobs under clamp -->
-      <rect x="108" y="280" width="34" height="12" rx="4" fill="#333"/>
-      <rect x="188" y="238" width="36" height="12" rx="4" fill="#333"/>
-      <!-- yoke -->
-      <rect x="182" y="202" width="48" height="12" rx="3" fill="#8b8f98"/>
-      <rect x="194" y="160" width="24" height="44" rx="10" fill="#8b8f98"/>
-      <!-- lower arm -->
-      <line x1="206" y1="172" x2="390" y2="62" stroke="var(--wood)" stroke-width="26" stroke-linecap="round"/>
-      <!-- upper arm -->
-      <line x1="390" y1="62" x2="560" y2="92" stroke="var(--wood2)" stroke-width="26" stroke-linecap="round"/>
-      <!-- joints -->
-      <g fill="#333"><circle cx="206" cy="172" r="11"/><circle cx="390" cy="62" r="11"/><circle cx="560" cy="92" r="11"/></g>
-      <!-- fin + tray -->
-      <rect x="530" y="56" width="60" height="40" rx="8" fill="var(--wood2)"/>
-      <rect x="420" y="46" width="300" height="10" rx="4" fill="var(--tpu)"/>
-      <rect x="424" y="47" width="292" height="8" fill="var(--wood)"/>
-      <rect x="704" y="34" width="6" height="13" fill="var(--wood)"/>
-      <rect x="440" y="18" width="8" height="29" fill="var(--wood)"/>
-      <rect x="470" y="33" width="230" height="13" rx="3" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="6 5"/>
-      <text x="585" y="26" text-anchor="middle" font-size="12" fill="currentColor" opacity=".55">MacBook</text>
-      <!-- motion labels -->
-      <g font-size="12" fill="currentColor" opacity=".7">
-        <text x="232" y="232">swing</text>
-        <text x="306" y="158">raise / lower</text>
-        <text x="420" y="110">reach</text>
-        <text x="598" y="122">tilt</text>
-      </g>
-    </svg></div>
+<!-- 2. Laptop Arm -->
+<section class="proj" id="laptop-arm" data-proj>
+  <div class="pic"><img src="laptop-arm/docs/preview.png" alt="3D model of the twin laptop arm and tray"></div>
   <div class="body">
     <div class="top">
-      <div><h3>Laptop Arm + Mini Desk</h3><p class="aka">Was "Laptop Stand + HDMI Holder" · GitHub: Desk-platform</p></div>
-      <div class="tags"><span class="tag l">25 laser cut</span><span class="tag p">14 prints</span></div>
+      <div><h3>Laptop Arm + Mini Desk</h3><p class="aka">Was "Laptop Stand + HDMI Holder" · GitHub: laptop-arm</p></div>
+      <div class="tags"><span class="tag l"><span data-count="l">36</span> laser cut</span><span class="tag p"><span data-count="p">17</span> prints</span></div>
     </div>
-    <p class="desc">One tray, two modes. A DIY friction arm clamps to a 1/2″ shelf board and swings, raises, reaches and tilts. Loosen the wrist knob and the tray lifts off onto a 6.5″ leg base as a mini desk. Includes a cradle for the UGREEN CM511 HDMI hub. Laser parts fit on three 20 × 12″ sheets.</p>
+    <p class="desc">One tray, two modes. A twin friction arm clamps to a 1/2″ shelf board and swings, raises, reaches and tilts. Loosen the wrist knobs and the tray lifts off to become a 6.5″ mini desk. Includes a cradle for the UGREEN CM511 HDMI hub.</p>
+    <div class="seg" role="group" aria-label="Pick a design">
+      <button data-design="1" aria-pressed="true">Design 1 · desk base</button>
+      <button data-design="2" aria-pressed="false">Design 2 · folding legs</button>
+    </div>
     <table>
       <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
-      <tr data-part="arm-tray"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Tray</td><td><span class="m l">Laser</span></td><td>Plate, 2 fin layers, 2 guardrails, front lip</td></tr>
-      <tr data-part="arm-arms"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Arms</td><td><span class="m l">Laser</span></td><td>2 lower layers, 2 upper plates, 2 spacer layers</td></tr>
-      <tr data-part="arm-clamp"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Shelf clamp</td><td><span class="m l">Laser</span></td><td>4 outer + 2 inner layers, glued into one</td></tr>
-      <tr data-part="arm-base"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Mini desk base</td><td><span class="m l">Laser</span></td><td>2 sides + brace</td></tr>
+      <tr data-part="arm-tray"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Tray</td><td><span class="m l">Laser</span></td><td>Plate, 4 fin layers, 2 guardrails, back rail, front lip</td></tr>
+      <tr data-part="arm-lower"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Lower arms</td><td><span class="m l">Laser</span></td><td>4 layers + rung</td></tr>
+      <tr data-part="arm-upper"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Upper arms</td><td><span class="m l">Laser</span></td><td>4 plates, 4 spacer layers, rung</td></tr>
+      <tr data-part="arm-clamp"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Shelf clamp</td><td><span class="m l">Laser</span></td><td>4 outer + 2 inner layers</td></tr>
       <tr data-part="arm-hdmi"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>HDMI hub cradle</td><td><span class="m l">Laser</span></td><td>Back, 2 spacers, front</td></tr>
-      <tr data-part="arm-m8"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Knob, M8</td><td><span class="m p">PETG</span></td><td>Swivel, shoulder, elbow, wrist</td></tr>
+      <tr data-part="arm-base" data-design="1"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Mini desk base</td><td><span class="m l">Laser</span></td><td>2 sides + brace</td></tr>
+      <tr data-part="arm-legs" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Folding legs</td><td><span class="m l">Laser</span></td><td>Glue into the hinge knuckles</td></tr>
+      <tr data-part="arm-m8"><td class="chk"><input type="checkbox"></td><td class="q">7</td><td>Knob, M8</td><td><span class="m p">PETG</span></td><td>Swivel and every arm joint</td></tr>
       <tr data-part="arm-m6"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Knob, M6</td><td><span class="m p">PETG</span></td><td>Clamp screw</td></tr>
-      <tr data-part="arm-yoke"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Swivel yoke</td><td><span class="m p">PETG</span></td><td>Print disk-side down</td></tr>
-      <tr data-part="arm-bump"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Edge bumper quarter</td><td><span class="m p">TPU 95A</span></td><td>Tree supports for the lip</td></tr>
-      <tr data-part="arm-bumpm"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Edge bumper quarter, mirrored</td><td><span class="m p">TPU 95A</span></td><td>Wraps the tray with the other 2</td></tr>
-      <tr data-part="arm-feet"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Desk base foot</td><td><span class="m p">TPU 95A</span></td><td>Print open end up</td></tr>
+      <tr data-part="arm-yoke"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Swivel yoke (twin)</td><td><span class="m p">PETG</span></td><td>Holds both arms</td></tr>
+      <tr data-part="arm-m5" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Knob, M5</td><td><span class="m p">PETG</span></td><td>Leg hinges</td></tr>
+      <tr data-part="arm-brk" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Leg hinge bracket</td><td><span class="m p">PETG</span></td><td>2 normal + 2 mirrored</td></tr>
+      <tr data-part="arm-knk" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Leg hinge knuckle</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="arm-bump"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Edge bumper quarter</td><td><span class="m p">TPU 95A</span></td><td>2 normal + 2 mirrored</td></tr>
+      <tr data-part="arm-feet"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Foot cap</td><td><span class="m p">TPU 95A</span></td><td>Print open end up</td></tr>
     </table>
-    <p class="warn">Also needs M8 and M6 bolts, nuts and washers, plus 6 rubber or cork washers for the joints. The full hardware list is in the build guide. Built for one laptop, about 1.5 kg.</p>
+    <p class="warn" data-design="1">Design 1: 36 laser parts on four 20 × 12″ sheets, 17 prints. Also needs M8 and M6 bolts, nuts and washers (full list in the build guide).</p>
+    <p class="warn" data-design="2" hidden>Design 2: 35 laser parts on three 20 × 12″ sheets, 29 prints. Also needs M8, M6 and M5 bolts, nuts and washers (full list in the build guide).</p>
     <div class="progress"><i></i></div>
     <div class="links">
-      <a class="btn main" href="laptop-stand/">Open build guide</a>
-      <a class="btn" href="https://github.com/luxry-xy/Desk-platform">GitHub repo</a>
+      <a class="btn main" href="laptop-arm/">Open build guide + 3D model</a>
+      <a class="btn" href="https://github.com/luxry-xy/laptop-arm">GitHub repo</a>
       <a class="btn" href="https://hallco.onshape.com/documents/8601fd2c75b1cdb9fc46f451">Onshape</a>
     </div>
   </div>
@@ -210,11 +189,11 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 </section>
 
 <!-- 4. Desk extension -->
-<section class="proj" id="desk-extension" data-proj>
-  <div class="pic" data-stl="desk-extension/cad/paper-tray.stl"><span class="hint">Drag to spin</span></div>
+<section class="proj" id="pull-out-tray" data-proj>
+  <div class="pic" data-stl="pull-out-tray/cad/paper-tray.stl"><span class="hint">Drag to spin</span></div>
   <div class="body">
     <div class="top">
-      <div><h3>Pull Out Tray</h3><p class="aka">The desk piece · GitHub: Desk-extension</p></div>
+      <div><h3>Pull Out Tray</h3><p class="aka">The desk piece · GitHub: pull-out-tray</p></div>
       <div class="tags"><span class="tag p">5 prints</span></div>
     </div>
     <p class="desc">A slim tray that hides under the desk and slides out 9.25 in. Two rails screw to the underside and a stop block keeps it from falling out. The website lets you resize it and download STLs for your desk.</p>
@@ -229,8 +208,8 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     <p class="warn">The repo doesn't name a filament for this one, so pick what you like (PLA or PETG both work). The tray is bigger than most print beds; print it in pieces or make it from thin plywood.</p>
     <div class="progress"><i></i></div>
     <div class="links">
-      <a class="btn main" href="desk-extension/">Open customizer</a>
-      <a class="btn" href="https://github.com/luxry-xy/Desk-extension">GitHub repo</a>
+      <a class="btn main" href="pull-out-tray/">Open customizer</a>
+      <a class="btn" href="https://github.com/luxry-xy/pull-out-tray">GitHub repo</a>
     </div>
   </div>
 </section>
@@ -240,7 +219,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
   <div class="pic"><img src="material-thingy/renders/FINAL_V4.png" alt="Material Thingy V4 render"></div>
   <div class="body">
     <div class="top">
-      <div><h3>Material Thingy</h3><p class="aka">GitHub: Material-thing · V4.1 final</p></div>
+      <div><h3>Material Thingy</h3><p class="aka">GitHub: material-thingy · V4.1 final</p></div>
       <div class="tags"><span class="tag l">47 laser cut</span></div>
     </div>
     <p class="desc">Wooden desk organizer, 9.75 × 4 × 5 in, with lift-out pen and marker sections, a drawer underneath and clip-on mods. All wood, nothing to print. Laid out on three 12 × 24″ sheets.</p>
@@ -257,10 +236,24 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     <div class="links">
       <a class="btn main" href="material-thingy/">Open site + builder</a>
       <a class="btn" href="material-thingy/download/CUT_LIST.md">Cut list</a>
-      <a class="btn" href="https://github.com/luxry-xy/Material-thing">GitHub repo</a>
+      <a class="btn" href="https://github.com/luxry-xy/material-thingy">GitHub repo</a>
     </div>
   </div>
 </section>
+
+
+<h2>More builds</h2>
+<p class="sub">Not part of the desk, so they're not in the totals above.</p>
+<div class="more">
+  <a class="mini" href="https://luxry-xy.github.io/door-stopper/">
+    <img src="https://luxry-xy.github.io/door-stopper/photos/final-installed.jpg" alt="Printed door stopper tip">
+    <span><b>Door Stopper Tip</b><br>A printed replacement foot for a door stop, and the 4 designs it took to get there.</span>
+  </a>
+  <a class="mini" href="https://github.com/luxry-xy/Lock-In">
+    <span class="ph">⌘</span>
+    <span><b>Lock In</b><br>My new-tab study planner browser extension.</span>
+  </a>
+</div>
 
 <footer>
   Designed in Onshape · laser cut on 1/4″ plywood · printed in PLA, PETG and TPU.<br>
@@ -269,28 +262,50 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 </div>
 
 <script>
-// Checklist with progress, saved per browser
+// Checklist with progress (saved per browser) + Laptop Arm design switch
 (function(){
-  const KEY='desk-setup-checks';
+  const KEY='desk-setup-checks', DKEY='desk-setup-design';
   let saved={};
   try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
-  document.querySelectorAll('[data-proj]').forEach(proj=>{
-    const rows=[...proj.querySelectorAll('tr[data-part]')];
-    const bar=proj.querySelector('.progress i');
-    const qty=r=>parseInt(r.querySelector('.q').textContent,10)||1;
-    const total=rows.reduce((s,r)=>s+qty(r),0);
-    const update=()=>{
+  const qty=r=>parseInt(r.querySelector('.q').textContent,10)||1;
+  const kind=r=>r.querySelector('.m').classList.contains('l')?'l':'p';
+  const visible=root=>[...root.querySelectorAll('tr[data-part]')].filter(r=>!r.hidden);
+  const projs=[...document.querySelectorAll('[data-proj]')];
+
+  function refresh(){
+    let P=0,L=0;
+    projs.forEach(proj=>{
+      const rows=visible(proj);
+      const total=rows.reduce((s,r)=>s+qty(r),0)||1;
       const done=rows.filter(r=>r.querySelector('input').checked).reduce((s,r)=>s+qty(r),0);
-      bar.style.width=(100*done/total)+'%';
-    };
-    rows.forEach(r=>{
-      const box=r.querySelector('input');const id=r.dataset.part;
-      box.checked=!!saved[id];r.classList.toggle('done',box.checked);
-      box.addEventListener('change',()=>{saved[id]=box.checked;r.classList.toggle('done',box.checked);save();update();});
+      proj.querySelector('.progress i').style.width=(100*done/total)+'%';
+      let p=0,l=0; rows.forEach(r=>kind(r)==='l'?l+=qty(r):p+=qty(r));
+      proj.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count==='l'?l:p);
+      P+=p;L+=l;
     });
-    update();
-  });
+    document.getElementById('t-print').textContent=P;
+    document.getElementById('t-laser').textContent=L;
+  }
+
+  projs.forEach(proj=>proj.querySelectorAll('tr[data-part]').forEach(r=>{
+    const box=r.querySelector('input');const id=r.dataset.part;
+    box.checked=!!saved[id];r.classList.toggle('done',box.checked);
+    box.addEventListener('change',()=>{saved[id]=box.checked;r.classList.toggle('done',box.checked);save();refresh();});
+  }));
+
+  const arm=document.getElementById('laptop-arm');
+  function setDesign(d){
+    arm.querySelectorAll('[data-design]:not(button)').forEach(el=>el.hidden=el.dataset.design!==d);
+    arm.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===d));
+    document.getElementById('t-sheets').textContent=d==='1'?7:6;
+    try{localStorage.setItem(DKEY,d)}catch(e){}
+    refresh();
+  }
+  arm.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setDesign(b.dataset.design)));
+  let d='1'; try{d=localStorage.getItem(DKEY)||'1'}catch(e){}
+  setDesign(d);
+  document.querySelector('.note').textContent='Totals follow the Laptop Arm design you pick in its section. Tick parts off as you make them; your checkmarks are saved in this browser.';
 })();
 </script>
 
