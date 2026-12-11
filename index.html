@@ -466,7 +466,7 @@ function view(box){
       new GLTFLoader().load(box.dataset.glb,g=>{
         const o=g.scene;o.rotation.x=-Math.PI/2;           // model is Z-up
         const holder=new THREE.Group();holder.add(o);holder.updateMatrixWorld(true);
-        scene.add(holder);current=holder;fit=()=>frame(cam,ctl,holder,.9);fit();
+        scene.add(holder);current=holder;fit=()=>frame(cam,ctl,holder,.68);fit();
       });
     }else{
       new STLLoader().load(box.dataset.stl,g=>{
