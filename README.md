@@ -19,15 +19,15 @@ The Laptop Arm comes in two designs, so the totals depend on which one you build
 
 | Project | 3D print | Laser cut | Folder here | Own repo |
 |---|---|---|---|---|
-| Cable Holder | 1 (PLA) | 0 | [`prints/`](prints/) | none |
+| Cable Holder (quick print) | 1 (PLA) | 0 | [`prints/`](prints/) | none |
 | Laptop Arm + Mini Desk | 17 (D1) or 29 (D2), PETG + TPU | 36 (D1, 4 sheets) or 35 (D2, 3 sheets) | [`laptop-arm/`](laptop-arm/) | [laptop-arm](https://github.com/luxry-xy/laptop-arm) |
-| iPhone MagSafe Stand | 1 (PLA) | 0 | [`prints/`](prints/) | none |
+| iPhone MagSafe Stand (quick print) | 1 (PLA) | 0 | [`prints/`](prints/) | none |
 | Pull Out Tray | 5 (filament not set) | 0 | [`pull-out-tray/`](pull-out-tray/) | [pull-out-tray](https://github.com/luxry-xy/pull-out-tray) |
 | Material Thingy | 0 | 47 (three 12 × 24″ sheets) | [`material-thingy/`](material-thingy/) | [material-thingy](https://github.com/luxry-xy/material-thingy) |
 
 ### Per-project print and cut lists
 
-**Cable Holder:** print 1 × `Cable-Holder-3.stl` in PLA. `cable_holder_v2.fs` is the Onshape FeatureScript version with an adjustable slot height.
+**Cable Holder:** print 1 × `Cable-Holder-smooth.stl` in PLA. It is built from `cable_holder_v2.fs` (the Onshape FeatureScript, slot height 0.5 in), so the clips come out smooth and round.
 
 **Laptop Arm + Mini Desk** (used to be the Laptop Stand + HDMI Holder)
 - Laser cut, both designs: tray ×9 (plate, 4 fin layers, 2 guardrails, back rail, front lip), lower arms ×5, upper arms ×9, shelf clamp ×6, HDMI hub cradle ×4

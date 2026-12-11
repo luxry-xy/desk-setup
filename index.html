@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desk Setup</title>
 <meta name="description" content="Everything I 3D print and laser cut for my desk, in one place.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,32 +15,38 @@
   --bg:light-dark(#fafaf9,#0f0f0f);--card:light-dark(#ffffff,#181818);--ink:light-dark(#111,#f2f2f2);
   --mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e6e6e4,#2a2a2a);--well:light-dark(#f1f1ef,#121212);
   --print:light-dark(#1d5fd1,#6c9cff);--printbg:light-dark(#e9f0fd,#17213a);
-  --laser:light-dark(#c2410c,#ff8a4c);--laserbg:light-dark(#fdeee6,#3a1f12)}
+  --laser:light-dark(#c2410c,#ff8a4c);--laserbg:light-dark(#fdeee6,#3a1f12);
+  --good:light-dark(#15803d,#4ade80);--goodbg:light-dark(#e8f6ed,#12291b)}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{padding:64px 0 28px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+header{padding:64px 0 12px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
+.eyebrow img{width:20px;height:20px}
 h1{font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:-.035em;margin:10px 0 14px;font-weight:800}
 .lede{font-size:18px;color:var(--mute);max-width:620px;margin:0}
 .totals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 12px}
 .tot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
 .tot b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:800}
 .tot span{font-size:14px;color:var(--mute)}
-.tot.p b{color:var(--print)}.tot.l b{color:var(--laser)}
+.tot.p b{color:var(--print)}.tot.l b{color:var(--laser)}.tot.g b{color:var(--good)}
 .note{font-size:14px;color:var(--mute);margin:0 0 8px}
 nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
 nav.jump a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
 nav.jump a:hover{border-color:var(--ink)}
-h2{font-size:26px;letter-spacing:-.02em;margin:56px 0 6px}
+h2{font-size:26px;letter-spacing:-.02em;margin:56px 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 small{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0}
 .sub{color:var(--mute);margin:0 0 18px}
-.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 18px;display:grid;grid-template-columns:300px 1fr}
-.pic{background:var(--well);min-height:240px;position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line)}
+
+/* Full builds */
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 18px;display:grid;grid-template-columns:320px 1fr;scroll-margin-top:20px}
+.pic{background:var(--well);min-height:260px;position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover}
-.pic canvas{width:100%!important;height:100%!important;display:block;cursor:grab}
+.pic canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.pic canvas:active{cursor:grabbing}
 .pic .hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
-.pic .big{font-size:64px;font-weight:800;letter-spacing:-.04em;color:var(--mute);opacity:.35}
 .body{padding:22px 24px 20px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 h3{font-size:22px;letter-spacing:-.02em;margin:0}
@@ -45,94 +54,142 @@ h3{font-size:22px;letter-spacing:-.02em;margin:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .tag.p{color:var(--print);background:var(--printbg)}.tag.l{color:var(--laser);background:var(--laserbg)}
+.tag.g{color:var(--good);background:var(--goodbg)}
 .desc{margin:10px 0 14px;color:var(--mute);font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-weight:600;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-bottom:1px solid var(--line)}
 td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
+tr[hidden]{display:none}
 td.q{font-weight:700;width:52px;white-space:nowrap}
 td.chk{width:28px}
-td.chk input{width:17px;height:17px;accent-color:var(--ink);margin:0}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--good);margin:0;cursor:pointer}
 tr.done td:not(.chk){color:var(--mute);text-decoration:line-through}
 .m{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;white-space:nowrap}
 .m.p{color:var(--print);background:var(--printbg)}.m.l{color:var(--laser);background:var(--laserbg)}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:10px;border:1px solid var(--line)}
+.btn{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:10px;border:1px solid var(--line);display:inline-block}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:hover{border-color:var(--ink)}
 .warn{font-size:13px;color:var(--mute);margin:10px 0 0;padding:8px 10px;background:var(--well);border-radius:8px}
 .progress{height:6px;background:var(--well);border-radius:9px;margin:14px 0 0;overflow:hidden}
-.progress i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.progress i{display:block;height:100%;width:0;background:var(--good);transition:width .25s}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 0 12px;gap:3px;background:var(--well)}
 .seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--mute);padding:6px 12px;border-radius:7px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-tr[hidden]{display:none}
+
+/* Quick prints: compact cards */
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
+.qcard .pic{border-right:0;border-bottom:1px solid var(--line);min-height:200px;height:200px}
+.qbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.qrow{display:flex;align-items:center;gap:12px}
+.qrow h3{font-size:18px}
+.qrow .aka{margin:0}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.qbody .progress,.qbody table{display:none}
+.qbody .btn{margin-top:auto;align-self:flex-start}
+.qcheck{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1}
+.qcard.isdone h3{text-decoration:line-through;color:var(--mute)}
+
+/* Completed */
+#completed{display:none}
+#completed.has{display:block}
+#completed .proj,#completed .qcard{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+#done-list{display:grid;gap:0}
+#done-list .qcard{margin-bottom:14px}
+.empty{color:var(--mute);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;display:none}
+.empty.show{display:block}
+.badge{display:none}
+.isdone .badge{display:inline-block}
+
+/* More builds */
 .more{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .mini{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;color:var(--mute)}
 .mini b{color:var(--ink);font-size:16px}
 .mini:hover{border-color:var(--ink)}
 .mini img,.mini .ph{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none;background:var(--well);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--mute)}
-@media (max-width:760px){.more{grid-template-columns:1fr}}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;transition:.3s;z-index:51;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid var(--line);margin-top:56px}
 @media (max-width:760px){
-  .proj{grid-template-columns:1fr}.pic{border-right:0;border-bottom:1px solid var(--line);min-height:220px}
+  .proj{grid-template-columns:1fr}.pic{border-right:0;border-bottom:1px solid var(--line);min-height:240px}
   .totals{grid-template-columns:repeat(2,1fr)}
+  .quick,.more{grid-template-columns:1fr}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">luxry-xy · desk setup</div>
+  <div class="eyebrow"><img src="favicon.svg" alt="">luxry-xy · desk setup</div>
   <h1>Everything on my desk.</h1>
   <p class="lede">Five projects I designed in Onshape: what to 3D print, what to laser cut, and how many of each you need to build the finished thing.</p>
 
   <div class="totals">
-    <div class="tot"><b>5</b><span>projects</span></div>
+    <div class="tot g"><b><span id="t-done">0</span>/5</b><span>projects done</span></div>
     <div class="tot p"><b id="t-print">24</b><span>3D prints</span></div>
     <div class="tot l"><b id="t-laser">83</b><span>laser-cut pieces</span></div>
     <div class="tot"><b id="t-sheets">7</b><span>sheets of 1/4″ wood</span></div>
   </div>
-  <p class="note">Totals count Laptop Arm Design 1; switch to Design 2 in its section and they update. Tick parts off as you make them; your checkmarks are saved in this browser.</p>
+  <p class="note">Totals follow the Laptop Arm design you pick. Tick parts off as you make them; your checkmarks are saved in this browser. Finish every part of a project and it moves to Completed.</p>
 
   <nav class="jump">
-    <a href="#cable-holder">Cable Holder</a>
-    <a href="#laptop-arm">Laptop Arm + Mini Desk</a>
-    <a href="#iphone-stand">iPhone MagSafe Stand</a>
-    <a href="#pull-out-tray">Pull Out Tray</a>
-    <a href="#material-thingy">Material Thingy</a>
+    <a href="#quick">One-print wonders</a>
+    <a href="#builds">Full builds</a>
+    <a href="#completed-anchor">Completed</a>
   </nav>
 </header>
 
-<!-- 1. Cable Holder -->
-<section class="proj" id="cable-holder" data-proj>
-  <div class="pic" data-stl="prints/Cable-Holder-3.stl"><span class="hint">Drag to spin</span></div>
-  <div class="body">
-    <div class="top">
-      <div><h3>Cable Holder</h3><p class="aka">Cable Holder-3.stl</p></div>
-      <div class="tags"><span class="tag p">1 print</span></div>
-    </div>
-    <p class="desc">A small clip strip that holds cables along the desk edge. 2 × 0.55 in with five snap-in clips.</p>
-    <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
-      <tr data-part="cable-1"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Cable holder</td><td><span class="m p">PLA</span></td><td>51 × 14 × 30 mm</td></tr>
-    </table>
-    <div class="progress"><i></i></div>
-    <div class="links">
-      <a class="btn main" href="prints/Cable-Holder-3.stl" download>Download STL</a>
-      <a class="btn" href="prints/cable_holder_v2.fs">Onshape FeatureScript (v2)</a>
-    </div>
-  </div>
-</section>
+<!-- ============ Quick prints ============ -->
+<h2 id="quick">One-print wonders <small>print it and you're done</small></h2>
+<p class="sub">One file, one print, no assembly.</p>
+<div class="quick" id="quick-list">
 
-<!-- 2. Laptop Arm -->
-<section class="proj" id="laptop-arm" data-proj>
-  <div class="pic"><img style="object-fit:contain" src="laptop-arm/docs/preview.png" alt="3D model of the twin laptop arm and tray"></div>
+  <article class="qcard" id="cable-holder" data-proj data-name="Cable Holder" data-home="quick-list">
+    <div class="pic" data-stl="prints/Cable-Holder-smooth.stl"><span class="hint">Drag to spin</span></div>
+    <div class="qbody">
+      <div class="qrow">
+        <label class="qcheck" data-part="cable-1"><input type="checkbox" aria-label="Cable Holder printed">
+          <span><h3>Cable Holder</h3><p class="aka">Five snap-in clips along the desk edge</p></span></label>
+        <span class="tag g badge">Done</span>
+      </div>
+      <div class="qmeta"><span class="m p">PLA</span> 1 print · 51 × 14 × 30 mm · rebuilt smooth from <a href="prints/cable_holder_v2.fs" target="_blank" rel="noopener">cable_holder_v2.fs</a></div>
+      <a class="btn main" href="prints/Cable-Holder-smooth.stl" download>Download STL</a>
+    </div>
+  </article>
+
+  <article class="qcard" id="iphone-stand" data-proj data-name="iPhone MagSafe Stand" data-home="quick-list">
+    <div class="pic" data-stl="prints/Stand-iPhone-MagSafe-Horizontal.stl"><span class="hint">Drag to spin</span></div>
+    <div class="qbody">
+      <div class="qrow">
+        <label class="qcheck" data-part="phone-1"><input type="checkbox" aria-label="iPhone MagSafe Stand printed">
+          <span><h3>iPhone MagSafe Stand</h3><p class="aka">Holds an iPhone sideways on a MagSafe charger</p></span></label>
+        <span class="tag g badge">Done</span>
+      </div>
+      <div class="qmeta"><span class="m p">PLA</span> 1 print · 67 × 68 × 72 mm</div>
+      <a class="btn main" href="prints/Stand-iPhone-MagSafe-Horizontal.stl" download>Download STL</a>
+    </div>
+  </article>
+</div>
+
+<!-- ============ Full builds ============ -->
+<h2 id="builds">Full builds <small>multiple parts and steps</small></h2>
+<p class="sub">Laser-cut wood, printed parts, hardware and assembly. Each has its own build guide.</p>
+<div id="build-list">
+
+<section class="proj" id="laptop-arm" data-proj data-name="Laptop Arm + Mini Desk" data-home="build-list">
+  <div class="pic" data-glb="laptop-arm/models/design1.glb"><span class="hint">Drag to spin</span></div>
   <div class="body">
     <div class="top">
       <div><h3>Laptop Arm + Mini Desk</h3><p class="aka">Was "Laptop Stand + HDMI Holder" · GitHub: laptop-arm</p></div>
-      <div class="tags"><span class="tag l"><span data-count="l">36</span> laser cut</span><span class="tag p"><span data-count="p">17</span> prints</span></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag l"><span data-count="l">36</span> laser cut</span><span class="tag p"><span data-count="p">17</span> prints</span></div>
     </div>
     <p class="desc">One tray, two modes. A twin friction arm clamps to a 1/2″ shelf board and swings, raises, reaches and tilts. Loosen the wrist knobs and the tray lifts off to become a 6.5″ mini desk. Includes a cradle for the UGREEN CM511 HDMI hub.</p>
     <div class="seg" role="group" aria-label="Pick a design">
@@ -161,40 +218,19 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     <p class="warn" data-design="2" hidden>Design 2: 35 laser parts on three 20 × 12″ sheets, 29 prints. Also needs M8, M6 and M5 bolts, nuts and washers (full list in the build guide).</p>
     <div class="progress"><i></i></div>
     <div class="links">
-      <a class="btn main" href="laptop-arm/">Open build guide + 3D model</a>
-      <a class="btn" href="https://github.com/luxry-xy/laptop-arm">GitHub repo</a>
-      <a class="btn" href="https://hallco.onshape.com/documents/8601fd2c75b1cdb9fc46f451">Onshape</a>
+      <a class="btn main" href="laptop-arm/" target="_blank" rel="noopener">Open build guide + 3D model</a>
+      <a class="btn" href="https://github.com/luxry-xy/laptop-arm" target="_blank" rel="noopener">GitHub repo</a>
+      <a class="btn" href="https://hallco.onshape.com/documents/8601fd2c75b1cdb9fc46f451" target="_blank" rel="noopener">Onshape</a>
     </div>
   </div>
 </section>
 
-<!-- 3. iPhone stand -->
-<section class="proj" id="iphone-stand" data-proj>
-  <div class="pic" data-stl="prints/Stand-iPhone-MagSafe-Horizontal.stl"><span class="hint">Drag to spin</span></div>
-  <div class="body">
-    <div class="top">
-      <div><h3>iPhone MagSafe Stand</h3><p class="aka">Stand iPhone Magsafe Horizontal.stl</p></div>
-      <div class="tags"><span class="tag p">1 print</span></div>
-    </div>
-    <p class="desc">Holds an iPhone sideways on a MagSafe charger. Prints as one piece.</p>
-    <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
-      <tr data-part="phone-1"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>MagSafe stand</td><td><span class="m p">PLA</span></td><td>67 × 68 × 72 mm</td></tr>
-    </table>
-    <div class="progress"><i></i></div>
-    <div class="links">
-      <a class="btn main" href="prints/Stand-iPhone-MagSafe-Horizontal.stl" download>Download STL</a>
-    </div>
-  </div>
-</section>
-
-<!-- 4. Desk extension -->
-<section class="proj" id="pull-out-tray" data-proj>
+<section class="proj" id="pull-out-tray" data-proj data-name="Pull Out Tray" data-home="build-list">
   <div class="pic" data-stl="pull-out-tray/cad/paper-tray.stl"><span class="hint">Drag to spin</span></div>
   <div class="body">
     <div class="top">
-      <div><h3>Pull Out Tray</h3><p class="aka">The desk piece · GitHub: pull-out-tray</p></div>
-      <div class="tags"><span class="tag p">5 prints</span></div>
+      <div><h3>Pull Out Tray</h3><p class="aka">Was "Desk Extension" · GitHub: pull-out-tray</p></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag p"><span data-count="p">5</span> prints</span></div>
     </div>
     <p class="desc">A slim tray that hides under the desk and slides out 9.25 in. Two rails screw to the underside and a stop block keeps it from falling out. The website lets you resize it and download STLs for your desk.</p>
     <table>
@@ -208,19 +244,18 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     <p class="warn">The repo doesn't name a filament for this one, so pick what you like (PLA or PETG both work). The tray is bigger than most print beds; print it in pieces or make it from thin plywood.</p>
     <div class="progress"><i></i></div>
     <div class="links">
-      <a class="btn main" href="pull-out-tray/">Open customizer</a>
-      <a class="btn" href="https://github.com/luxry-xy/pull-out-tray">GitHub repo</a>
+      <a class="btn main" href="pull-out-tray/" target="_blank" rel="noopener">Open customizer</a>
+      <a class="btn" href="https://github.com/luxry-xy/pull-out-tray" target="_blank" rel="noopener">GitHub repo</a>
     </div>
   </div>
 </section>
 
-<!-- 5. Material Thingy -->
-<section class="proj" id="material-thingy" data-proj>
+<section class="proj" id="material-thingy" data-proj data-name="Material Thingy" data-home="build-list">
   <div class="pic"><img src="material-thingy/renders/FINAL_V4.png" alt="Material Thingy V4 render"></div>
   <div class="body">
     <div class="top">
       <div><h3>Material Thingy</h3><p class="aka">GitHub: material-thingy · V4.1 final</p></div>
-      <div class="tags"><span class="tag l">47 laser cut</span></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag l"><span data-count="l">47</span> laser cut</span></div>
     </div>
     <p class="desc">Wooden desk organizer, 9.75 × 4 × 5 in, with lift-out pen and marker sections, a drawer underneath and clip-on mods. All wood, nothing to print. Laid out on three 12 × 24″ sheets.</p>
     <table>
@@ -234,22 +269,31 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </table>
     <div class="progress"><i></i></div>
     <div class="links">
-      <a class="btn main" href="material-thingy/">Open site + builder</a>
-      <a class="btn" href="material-thingy/download/CUT_LIST.md">Cut list</a>
-      <a class="btn" href="https://github.com/luxry-xy/material-thingy">GitHub repo</a>
+      <a class="btn main" href="material-thingy/" target="_blank" rel="noopener">Open site + builder</a>
+      <a class="btn" href="material-thingy/download/CUT_LIST.md" target="_blank" rel="noopener">Cut list</a>
+      <a class="btn" href="https://github.com/luxry-xy/material-thingy" target="_blank" rel="noopener">GitHub repo</a>
     </div>
   </div>
 </section>
+</div>
+<p class="empty" id="todo-empty">Everything's built. Nice.</p>
 
+<!-- ============ Completed ============ -->
+<div id="completed-anchor"></div>
+<section id="completed">
+  <h2>Completed <small id="done-count"></small></h2>
+  <p class="sub">Finished projects land here. Uncheck a part to send it back.</p>
+  <div id="done-list"></div>
+</section>
 
 <h2>More builds</h2>
 <p class="sub">Not part of the desk, so they're not in the totals above.</p>
 <div class="more">
-  <a class="mini" href="https://luxry-xy.github.io/door-stopper/">
+  <a class="mini" href="https://luxry-xy.github.io/door-stopper/" target="_blank" rel="noopener">
     <img src="https://luxry-xy.github.io/door-stopper/photos/final-installed.jpg" alt="Printed door stopper tip">
     <span><b>Door Stopper Tip</b><br>A printed replacement foot for a door stop, and the 4 designs it took to get there.</span>
   </a>
-  <a class="mini" href="https://github.com/luxry-xy/Lock-In">
+  <a class="mini" href="https://github.com/luxry-xy/Lock-In" target="_blank" rel="noopener">
     <span class="ph">⌘</span>
     <span><b>Lock In</b><br>My new-tab study planner browser extension.</span>
   </a>
@@ -257,55 +301,119 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 
 <footer>
   Designed in Onshape · laser cut on 1/4″ plywood · printed in PLA, PETG and TPU.<br>
-  Source for this page: <a href="https://github.com/luxry-xy/desk-setup">github.com/luxry-xy/desk-setup</a>
+  Source for this page: <a href="https://github.com/luxry-xy/desk-setup" target="_blank" rel="noopener">github.com/luxry-xy/desk-setup</a>
 </footer>
 </div>
 
 <script>
-// Checklist with progress (saved per browser) + Laptop Arm design switch
+// Any link that leaves this page opens in a new tab (downloads and #jumps stay put)
+document.querySelectorAll('a[href]').forEach(a=>{
+  const h=a.getAttribute('href');
+  if(h.startsWith('#')||a.hasAttribute('download'))return;
+  a.target='_blank';a.rel='noopener';
+});
+</script>
+
+<script>
+// Confetti (no library)
+const Confetti=(()=>{
+  const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],raf=0;
+  const cols=['#1d5fd1','#c2410c','#15803d','#eab308','#db2777','#111111'];
+  function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+  addEventListener('resize',size);size();
+  function burst(x,y){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const d=devicePixelRatio;
+    for(let i=0;i<160;i++){const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.1,s=(6+Math.random()*10)*d;
+      parts.push({x:x*d,y:y*d,vx:Math.cos(a)*s,vy:Math.sin(a)*s,w:(5+Math.random()*6)*d,h:(8+Math.random()*8)*d,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:0});}
+    if(!raf)raf=requestAnimationFrame(tick);
+  }
+  function tick(){
+    cx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio;
+    parts.forEach(p=>{p.vy+=.35*d;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.life/160);
+      cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));cx.restore();});
+    parts=parts.filter(p=>p.life<160&&p.y<cv.height+50);
+    raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+  }
+  return {burst};
+})();
+
+// Checklist, totals, Laptop Arm design switch, completed section
 (function(){
   const KEY='desk-setup-checks', DKEY='desk-setup-design';
   let saved={};
   try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
-  const qty=r=>parseInt(r.querySelector('.q').textContent,10)||1;
-  const kind=r=>r.querySelector('.m').classList.contains('l')?'l':'p';
-  const visible=root=>[...root.querySelectorAll('tr[data-part]')].filter(r=>!r.hidden);
   const projs=[...document.querySelectorAll('[data-proj]')];
+  const items=p=>[...p.querySelectorAll('[data-part]')].filter(r=>!r.hidden);
+  const qty=r=>{const q=r.querySelector('.q');return q?parseInt(q.textContent,10):1};
+  const kind=r=>{const m=r.querySelector('.m')||r.closest('[data-proj]').querySelector('.qmeta .m');return m.classList.contains('l')?'l':'p'};
+  const isDone=p=>items(p).every(r=>r.querySelector('input').checked);
+  const doneList=document.getElementById('done-list');
+  const toast=document.getElementById('toast');let tt;
+
+  function place(p,celebrate){
+    const done=isDone(p), inDone=p.parentElement===doneList;
+    p.classList.toggle('isdone',done);
+    if(done&&!inDone){
+      doneList.append(p);
+      if(celebrate){
+        const r=p.getBoundingClientRect();
+        Confetti.burst(innerWidth/2,Math.min(innerHeight*.6,Math.max(80,r.top+40)));
+        toast.textContent=p.dataset.name+' complete!';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600);
+        setTimeout(()=>{p.scrollIntoView({block:'start'});setTimeout(()=>Confetti.burst(innerWidth/2,innerHeight*.35),500)},700);
+      }
+    }else if(!done&&inDone){
+      const home=document.getElementById(p.dataset.home);
+      const order=projs.filter(x=>x.dataset.home===p.dataset.home);
+      const next=order.slice(order.indexOf(p)+1).find(x=>x.parentElement===home);
+      home.insertBefore(p,next||null);
+    }
+  }
 
   function refresh(){
-    let P=0,L=0;
-    projs.forEach(proj=>{
-      const rows=visible(proj);
+    let P=0,L=0,D=0;
+    projs.forEach(p=>{
+      const rows=items(p);
       const total=rows.reduce((s,r)=>s+qty(r),0)||1;
-      const done=rows.filter(r=>r.querySelector('input').checked).reduce((s,r)=>s+qty(r),0);
-      proj.querySelector('.progress i').style.width=(100*done/total)+'%';
-      let p=0,l=0; rows.forEach(r=>kind(r)==='l'?l+=qty(r):p+=qty(r));
-      proj.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count==='l'?l:p);
-      P+=p;L+=l;
+      const got=rows.filter(r=>r.querySelector('input').checked).reduce((s,r)=>s+qty(r),0);
+      const bar=p.querySelector('.progress i');if(bar)bar.style.width=(100*got/total)+'%';
+      let pp=0,ll=0;rows.forEach(r=>kind(r)==='l'?ll+=qty(r):pp+=qty(r));
+      p.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count==='l'?ll:pp);
+      P+=pp;L+=ll;if(isDone(p))D++;
     });
     document.getElementById('t-print').textContent=P;
     document.getElementById('t-laser').textContent=L;
+    document.getElementById('t-done').textContent=D;
+    const n=doneList.children.length;
+    document.getElementById('completed').classList.toggle('has',n>0);
+    document.getElementById('done-count').textContent=n?n+' of '+projs.length:'';
+    document.getElementById('todo-empty').classList.toggle('show',
+      !document.getElementById('build-list').children.length);
   }
 
-  projs.forEach(proj=>proj.querySelectorAll('tr[data-part]').forEach(r=>{
-    const box=r.querySelector('input');const id=r.dataset.part;
+  projs.forEach(p=>p.querySelectorAll('[data-part]').forEach(r=>{
+    const box=r.querySelector('input'),id=r.dataset.part;
     box.checked=!!saved[id];r.classList.toggle('done',box.checked);
-    box.addEventListener('change',()=>{saved[id]=box.checked;r.classList.toggle('done',box.checked);save();refresh();});
+    box.addEventListener('change',()=>{saved[id]=box.checked;r.classList.toggle('done',box.checked);save();place(p,true);refresh();});
   }));
 
   const arm=document.getElementById('laptop-arm');
-  function setDesign(d){
+  function setDesign(d,celebrate){
     arm.querySelectorAll('[data-design]:not(button)').forEach(el=>el.hidden=el.dataset.design!==d);
     arm.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===d));
     document.getElementById('t-sheets').textContent=d==='1'?7:6;
     try{localStorage.setItem(DKEY,d)}catch(e){}
-    refresh();
+    const pic=arm.querySelector('.pic');pic.dataset.glb='laptop-arm/models/design'+d+'.glb';
+    pic.dispatchEvent(new Event('modelchange'));
+    place(arm,celebrate);refresh();
   }
-  arm.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setDesign(b.dataset.design)));
-  let d='1'; try{d=localStorage.getItem(DKEY)||'1'}catch(e){}
-  setDesign(d);
-  document.querySelector('.note').textContent='Totals follow the Laptop Arm design you pick in its section. Tick parts off as you make them; your checkmarks are saved in this browser.';
+  arm.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setDesign(b.dataset.design,true)));
+  let d='1';try{d=localStorage.getItem(DKEY)||'1'}catch(e){}
+  setDesign(d,false);
+  projs.forEach(p=>place(p,false));
+  refresh();
 })();
 </script>
 
@@ -315,35 +423,77 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 <script type="module">
 import * as THREE from 'three';
 import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
 const dark=matchMedia('(prefers-color-scheme: dark)').matches;
-document.querySelectorAll('.pic[data-stl]').forEach(box=>{
+document.querySelectorAll('.pic[data-stl],.pic[data-glb]').forEach(box=>{
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();view(box)}},{rootMargin:'200px'});
   io.observe(box);
 });
+
+function frame(cam,ctl,obj,dist=1){
+  const b=new THREE.Box3().setFromObject(obj),c=b.getCenter(new THREE.Vector3());
+  obj.position.sub(c);
+  const r=b.getSize(new THREE.Vector3()).length()/2;
+  cam.near=r/100;cam.far=r*50;cam.updateProjectionMatrix();
+  cam.position.set(r*1.5*dist,r*1.0*dist,r*1.8*dist);ctl.target.set(0,0,0);ctl.update();
+}
 
 function view(box){
   const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
   r.setPixelRatio(Math.min(devicePixelRatio,2));
   box.prepend(r.domElement);
   const scene=new THREE.Scene();
-  const cam=new THREE.PerspectiveCamera(35,1,0.1,5000);
-  scene.add(new THREE.HemisphereLight(0xffffff,dark?0x222222:0x999999,2.2));
-  const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(1,2,1.5);scene.add(sun);
+  const cam=new THREE.PerspectiveCamera(32,1,0.1,5000);
+  scene.add(new THREE.HemisphereLight(0xffffff,dark?0x222222:0x8a8a8a,2.4));
+  const sun=new THREE.DirectionalLight(0xffffff,1.8);sun.position.set(1,2,1.5);scene.add(sun);
+  const fill=new THREE.DirectionalLight(0xffffff,.6);fill.position.set(-1.5,.5,-1);scene.add(fill);
   const ctl=new OrbitControls(cam,r.domElement);
   ctl.enableZoom=false;ctl.enablePan=false;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;ctl.enableDamping=true;
   ctl.addEventListener('start',()=>ctl.autoRotate=false);
-  new STLLoader().load(box.dataset.stl,g=>{
-    g.computeVertexNormals();g.center();
-    const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:dark?0xdddddd:0x2a2a2a,roughness:.55,metalness:.05}));
-    mesh.rotation.x=-Math.PI/2;scene.add(mesh);
-    g.computeBoundingSphere();const rad=g.boundingSphere.radius;
-    cam.position.set(rad*1.9,rad*1.4,rad*2.2);ctl.target.set(0,0,0);ctl.update();
-  });
+  let current=null;
+  const mat=new THREE.MeshStandardMaterial({color:dark?0xe4e4e4:0x2b2b2b,roughness:.5,metalness:.05});
+
+  function load(){
+    if(current){scene.remove(current);current=null}
+    if(box.dataset.glb){
+      new GLTFLoader().load(box.dataset.glb,g=>{
+        const o=g.scene;o.rotation.x=-Math.PI/2;           // model is Z-up
+        const holder=new THREE.Group();holder.add(o);holder.updateMatrixWorld(true);
+        scene.add(holder);current=holder;frame(cam,ctl,holder,.78);
+      });
+    }else{
+      new STLLoader().load(box.dataset.stl,g=>{
+        g.deleteAttribute('normal');
+        const geo=mergeSmooth(g);                         // smooth curved faces, keep sharp edges
+        const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;
+        const holder=new THREE.Group();holder.add(m);holder.updateMatrixWorld(true);
+        scene.add(holder);current=holder;frame(cam,ctl,holder,.95);
+      });
+    }
+  }
+  box.addEventListener('modelchange',load);
+  load();
   const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
   new ResizeObserver(size).observe(box);size();
-  (function loop(){requestAnimationFrame(loop);ctl.update();r.render(scene,cam)})();
+  let on=true;new IntersectionObserver(es=>on=es[0].isIntersecting).observe(box);
+  (function loop(){requestAnimationFrame(loop);if(!on)return;ctl.update();r.render(scene,cam)})();
+}
+
+// Weld vertices and use crease-angle normals so round parts look round, flat parts stay crisp
+function mergeSmooth(g){
+  const pos=g.getAttribute('position');const n=pos.count;const nrm=new Float32Array(n*3);
+  const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),fn=[];
+  for(let i=0;i<n;i+=3){a.fromBufferAttribute(pos,i);b.fromBufferAttribute(pos,i+1);c.fromBufferAttribute(pos,i+2);
+    fn.push(new THREE.Vector3().subVectors(c,b).cross(new THREE.Vector3().subVectors(a,b)).normalize());}
+  const key=i=>Math.round(pos.getX(i)*1e3)+','+Math.round(pos.getY(i)*1e3)+','+Math.round(pos.getZ(i)*1e3);
+  const map=new Map();for(let i=0;i<n;i++){const k=key(i);(map.get(k)||map.set(k,[]).get(k)).push(i);}
+  const cos=Math.cos(35*Math.PI/180);
+  for(let i=0;i<n;i++){const f=fn[(i/3)|0];const s=new THREE.Vector3();
+    for(const j of map.get(key(i))){const g2=fn[(j/3)|0];if(f.dot(g2)>=cos)s.add(g2);}
+    s.normalize();nrm[i*3]=s.x;nrm[i*3+1]=s.y;nrm[i*3+2]=s.z;}
+  g.setAttribute('normal',new THREE.BufferAttribute(nrm,3));return g;
 }
 </script>
 </body>
