@@ -78,6 +78,7 @@ tr.done td:not(.chk){color:var(--mute);text-decoration:line-through}
 .seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--mute);padding:6px 12px;border-radius:7px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
+.proj>.pic{position:sticky;top:16px;align-self:start;height:360px;border-bottom:1px solid var(--line)}
 /* Quick prints: compact cards */
 .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
@@ -433,11 +434,14 @@ document.querySelectorAll('.pic[data-stl],.pic[data-glb]').forEach(box=>{
 });
 
 function frame(cam,ctl,obj,dist=1){
+  obj.position.set(0,0,0);obj.updateMatrixWorld(true);
   const b=new THREE.Box3().setFromObject(obj),c=b.getCenter(new THREE.Vector3());
   obj.position.sub(c);
   const r=b.getSize(new THREE.Vector3()).length()/2;
-  cam.near=r/100;cam.far=r*50;cam.updateProjectionMatrix();
-  cam.position.set(r*1.5*dist,r*1.0*dist,r*1.8*dist);ctl.target.set(0,0,0);ctl.update();
+  const v=THREE.MathUtils.degToRad(cam.fov)/2, h=Math.atan(Math.tan(v)*cam.aspect);
+  const L=r/Math.sin(Math.min(v,h))*dist;                // fits the model in the narrower side
+  cam.near=L/100;cam.far=L*10;cam.updateProjectionMatrix();
+  cam.position.copy(new THREE.Vector3(1.5,1,1.8).normalize().multiplyScalar(L));ctl.target.set(0,0,0);ctl.update();
 }
 
 function view(box){
@@ -452,7 +456,7 @@ function view(box){
   const ctl=new OrbitControls(cam,r.domElement);
   ctl.enableZoom=false;ctl.enablePan=false;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;ctl.enableDamping=true;
   ctl.addEventListener('start',()=>ctl.autoRotate=false);
-  let current=null;
+  let current=null,fit=null;
   const mat=new THREE.MeshStandardMaterial({color:dark?0xe4e4e4:0x2b2b2b,roughness:.5,metalness:.05});
 
   function load(){
@@ -461,7 +465,7 @@ function view(box){
       new GLTFLoader().load(box.dataset.glb,g=>{
         const o=g.scene;o.rotation.x=-Math.PI/2;           // model is Z-up
         const holder=new THREE.Group();holder.add(o);holder.updateMatrixWorld(true);
-        scene.add(holder);current=holder;frame(cam,ctl,holder,.78);
+        scene.add(holder);current=holder;fit=()=>frame(cam,ctl,holder,.9);fit();
       });
     }else{
       new STLLoader().load(box.dataset.stl,g=>{
@@ -469,13 +473,13 @@ function view(box){
         const geo=mergeSmooth(g);                         // smooth curved faces, keep sharp edges
         const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2;
         const holder=new THREE.Group();holder.add(m);holder.updateMatrixWorld(true);
-        scene.add(holder);current=holder;frame(cam,ctl,holder,.95);
+        scene.add(holder);current=holder;fit=()=>frame(cam,ctl,holder,.92);fit();
       });
     }
   }
   box.addEventListener('modelchange',load);
   load();
-  const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(fit)fit();};
   new ResizeObserver(size).observe(box);size();
   let on=true;new IntersectionObserver(es=>on=es[0].isIntersecting).observe(box);
   (function loop(){requestAnimationFrame(loop);if(!on)return;ctl.update();r.render(scene,cam)})();
