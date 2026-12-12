@@ -79,6 +79,7 @@ tr.done td:not(.chk){color:var(--mute);text-decoration:line-through}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
 .proj>.pic{position:sticky;top:16px;align-self:start;height:360px;border-bottom:1px solid var(--line)}
+.pickers{display:flex;gap:8px;flex-wrap:wrap}
 /* Quick prints: compact cards */
 .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
@@ -140,7 +141,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     <div class="tot l"><b id="t-laser">83</b><span>laser-cut pieces</span></div>
     <div class="tot"><b id="t-sheets">7</b><span>sheets of 1/4″ wood</span></div>
   </div>
-  <p class="note">Totals follow the Laptop Arm design you pick. Tick parts off as you make them; your checkmarks are saved in this browser. Finish every part of a project and it moves to Completed.</p>
+  <p class="note">Totals follow the Laptop Arm design and arm sections you pick. Tick parts off as you make them; your checkmarks are saved in this browser. Finish every part of a project and it moves to Completed.</p>
 
   <nav class="jump">
     <a href="#quick">One-print wonders</a>
@@ -187,27 +188,38 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 <div id="build-list">
 
 <section class="proj" id="laptop-arm" data-proj data-name="Laptop Arm + Mini Desk" data-home="build-list">
-  <div class="pic" data-glb="laptop-arm/models/design1.glb"><span class="hint">Drag to spin</span></div>
+  <div class="pic" data-glb="models/arm-d1-n2.glb"><span class="hint">Drag to spin</span></div>
   <div class="body">
     <div class="top">
       <div><h3>Laptop Arm + Mini Desk</h3><p class="aka">Was "Laptop Stand + HDMI Holder" · GitHub: laptop-arm</p></div>
       <div class="tags"><span class="tag g badge">Done</span><span class="tag l"><span data-count="l">36</span> laser cut</span><span class="tag p"><span data-count="p">17</span> prints</span></div>
     </div>
-    <p class="desc">One tray, two modes. A twin friction arm clamps to a 1/2″ shelf board and swings, raises, reaches and tilts. Loosen the wrist knobs and the tray lifts off to become a 6.5″ mini desk. Includes a cradle for the UGREEN CM511 HDMI hub.</p>
-    <div class="seg" role="group" aria-label="Pick a design">
-      <button data-design="1" aria-pressed="true">Design 1 · desk base</button>
-      <button data-design="2" aria-pressed="false">Design 2 · folding legs</button>
+    <p class="desc">One tray, two modes. A twin friction arm clamps to a 1/2″ shelf board and swings, raises, reaches and tilts. Loosen the wrist knobs and the tray lifts off to become a 6.5″ mini desk. Includes a cradle for the UGREEN CM511 HDMI hub. The build guide now lets you resize everything, pick 2 to 4 arm sections, watch it switch modes and click through the assembly.</p>
+    <div class="pickers">
+      <div class="seg" role="group" aria-label="Pick a design">
+        <button data-design="1" aria-pressed="true">Design 1 · desk base</button>
+        <button data-design="2" aria-pressed="false">Design 2 · folding legs</button>
+      </div>
+      <div class="seg" role="group" aria-label="Arm sections">
+        <button data-n="2" aria-pressed="true">2 sections</button>
+        <button data-n="3" aria-pressed="false">3</button>
+        <button data-n="4" aria-pressed="false">4</button>
+      </div>
     </div>
     <table>
       <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr data-part="arm-tray"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Tray</td><td><span class="m l">Laser</span></td><td>Plate, 4 fin layers, 2 guardrails, back rail, front lip</td></tr>
-      <tr data-part="arm-lower"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Lower arms</td><td><span class="m l">Laser</span></td><td>4 layers + rung</td></tr>
-      <tr data-part="arm-upper"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Upper arms</td><td><span class="m l">Laser</span></td><td>4 plates, 4 spacer layers, rung</td></tr>
+      <tr data-part="arm-lower"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Lower arm</td><td><span class="m l">Laser</span></td><td>4 layers + rung</td></tr>
+      <tr data-part="arm-mid3" data-n="3"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Middle arm</td><td><span class="m l">Laser</span></td><td>4 plates, 4 spacer layers, rung</td></tr>
+      <tr data-part="arm-lmid4" data-n="4"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Lower-middle arm</td><td><span class="m l">Laser</span></td><td>4 plates, 4 spacer layers, rung</td></tr>
+      <tr data-part="arm-umid4" data-n="4"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Upper-middle arm</td><td><span class="m l">Laser</span></td><td>4 layers + rung</td></tr>
+      <tr data-part="arm-upper" data-n="2 4"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Upper arm</td><td><span class="m l">Laser</span></td><td>4 plates, 4 spacer layers, rung</td></tr>
+      <tr data-part="arm-upper3" data-n="3"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Upper arm</td><td><span class="m l">Laser</span></td><td>4 layers + rung</td></tr>
       <tr data-part="arm-clamp"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Shelf clamp</td><td><span class="m l">Laser</span></td><td>4 outer + 2 inner layers</td></tr>
       <tr data-part="arm-hdmi"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>HDMI hub cradle</td><td><span class="m l">Laser</span></td><td>Back, 2 spacers, front</td></tr>
       <tr data-part="arm-base" data-design="1"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Mini desk base</td><td><span class="m l">Laser</span></td><td>2 sides + brace</td></tr>
       <tr data-part="arm-legs" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Folding legs</td><td><span class="m l">Laser</span></td><td>Glue into the hinge knuckles</td></tr>
-      <tr data-part="arm-m8"><td class="chk"><input type="checkbox"></td><td class="q">7</td><td>Knob, M8</td><td><span class="m p">PETG</span></td><td>Swivel and every arm joint</td></tr>
+      <tr data-part="arm-m8" data-qn="7,9,11"><td class="chk"><input type="checkbox"></td><td class="q">7</td><td>Knob, M8</td><td><span class="m p">PETG</span></td><td>Swivel and every arm joint</td></tr>
       <tr data-part="arm-m6"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Knob, M6</td><td><span class="m p">PETG</span></td><td>Clamp screw</td></tr>
       <tr data-part="arm-yoke"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Swivel yoke (twin)</td><td><span class="m p">PETG</span></td><td>Holds both arms</td></tr>
       <tr data-part="arm-m5" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Knob, M5</td><td><span class="m p">PETG</span></td><td>Leg hinges</td></tr>
@@ -216,11 +228,10 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
       <tr data-part="arm-bump"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Edge bumper quarter</td><td><span class="m p">TPU 95A</span></td><td>2 normal + 2 mirrored</td></tr>
       <tr data-part="arm-feet"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Foot cap</td><td><span class="m p">TPU 95A</span></td><td>Print open end up</td></tr>
     </table>
-    <p class="warn" data-design="1">Design 1: 36 laser parts on four 20 × 12″ sheets, 17 prints. Also needs M8 and M6 bolts, nuts and washers (full list in the build guide).</p>
-    <p class="warn" data-design="2" hidden>Design 2: 35 laser parts on three 20 × 12″ sheets, 29 prints. Also needs M8, M6 and M5 bolts, nuts and washers (full list in the build guide).</p>
+    <p class="warn" id="arm-note"></p>
     <div class="progress"><i></i></div>
     <div class="links">
-      <a class="btn main" href="laptop-arm/" target="_blank" rel="noopener">Open build guide + 3D model</a>
+      <a class="btn main" href="laptop-arm/" target="_blank" rel="noopener">Open build guide + 3D</a>
       <a class="btn" href="https://github.com/luxry-xy/laptop-arm" target="_blank" rel="noopener">GitHub repo</a>
       <a class="btn" href="https://hallco.onshape.com/documents/8601fd2c75b1cdb9fc46f451" target="_blank" rel="noopener">Onshape</a>
     </div>
@@ -402,18 +413,27 @@ const Confetti=(()=>{
   }));
 
   const arm=document.getElementById('laptop-arm');
-  function setDesign(d,celebrate){
-    arm.querySelectorAll('[data-design]:not(button)').forEach(el=>el.hidden=el.dataset.design!==d);
-    arm.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===d));
-    document.getElementById('t-sheets').textContent=d==='1'?7:6;
-    try{localStorage.setItem(DKEY,d)}catch(e){}
-    const pic=arm.querySelector('.pic');pic.dataset.glb='laptop-arm/models/design'+d+'.glb';
+  const SHEETS={2:4,3:5,4:5};               // arm laser sheets (20 × 12″), from the build guide's own nesting
+  let D='1',N='2';
+  try{D=localStorage.getItem(DKEY)||'1';N=localStorage.getItem(DKEY+'-n')||'2'}catch(e){}
+  function applyArm(celebrate){
+    arm.querySelectorAll('tr[data-design]').forEach(el=>el.hidden=el.dataset.design!==D);
+    arm.querySelectorAll('tr[data-n]').forEach(el=>{if(!el.dataset.n.split(' ').includes(N))el.hidden=true;else if(!el.dataset.design||el.dataset.design===D)el.hidden=false;});
+    arm.querySelectorAll('tr[data-qn]').forEach(el=>el.querySelector('.q').textContent=el.dataset.qn.split(',')[N-2]);
+    arm.querySelectorAll('[data-design]:is(button)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===D));
+    arm.querySelectorAll('button[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===N));
+    document.getElementById('t-sheets').textContent=SHEETS[N]+3;
+    try{localStorage.setItem(DKEY,D);localStorage.setItem(DKEY+'-n',N)}catch(e){}
+    const pic=arm.querySelector('.pic');pic.dataset.glb='models/arm-d'+D+'-n'+N+'.glb';
     pic.dispatchEvent(new Event('modelchange'));
     place(arm,celebrate);refresh();
+    let l=0,p=0;items(arm).forEach(r=>kind(r)==='l'?l+=qty(r):p+=qty(r));
+    const bolts=D==='1'?'M8 and M6':'M8, M6 and M5';
+    document.getElementById('arm-note').textContent=`Design ${D} with ${N} arm sections: ${l} laser parts on ${SHEETS[N]} sheets of 20 × 12″, ${p} prints. Also needs ${bolts} bolts, nuts and washers. Counts are for the default size (15 × 9.25″ tray); the build guide redoes them if you resize.`;
   }
-  arm.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setDesign(b.dataset.design,true)));
-  let d='1';try{d=localStorage.getItem(DKEY)||'1'}catch(e){}
-  setDesign(d,false);
+  arm.querySelectorAll('button[data-design]').forEach(b=>b.addEventListener('click',()=>{D=b.dataset.design;applyArm(true)}));
+  arm.querySelectorAll('button[data-n]').forEach(b=>b.addEventListener('click',()=>{N=b.dataset.n;applyArm(true)}));
+  applyArm(false);
   projs.forEach(p=>place(p,false));
   refresh();
 })();
