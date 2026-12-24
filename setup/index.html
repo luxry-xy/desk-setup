@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Desk layouts in 3D</title>
-<meta name="description" content="Four ways to arrange two desks with every project from the desk setup in place.">
+<title>Desk setup in 3D</title>
+<meta name="description" content="Two desks side by side with every project from the desk setup in place.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,9 +22,6 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 #back{display:inline-flex;align-items:center;min-height:44px;padding:0 max(3vw,16px);color:#dccbb9;font-size:15px}
 #head{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:space-between;padding:2px max(3vw,16px) 14px}
 #head h1{font-size:clamp(26px,3.4vw,38px)}#head p{color:#dccbb9;max-width:62ch}
-#vers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 max(3vw,16px) 14px}
-#vers button{min-height:58px;text-align:left;padding:9px 14px;border-radius:10px;border:1px solid #6b5148;background:none;color:inherit;font-size:14px;line-height:1.3}#vers b{display:block;font-size:17px}#vers button:hover{background:#3d2b25}
-#vers button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}@media(max-width:760px){#vers{grid-template-columns:1fr 1fr}}
 #stage{position:relative;height:min(68vh,760px);min-height:380px;background:#d9cdb2 url(overview.jpg) center/cover;overflow:hidden;touch-action:pan-y}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s;cursor:grab}#stage.on canvas{opacity:1}#stage canvas:active{cursor:grabbing}
 #load{position:absolute;left:16px;bottom:16px;background:#fffdf8;color:#1f1512;padding:8px 14px;border-radius:8px;font-size:14px}
@@ -44,25 +41,11 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 </style>
 <section id="top">
 <a id="back" href="../">Desk Setup home</a>
-<div id="head"><h1>Two desks, two computers, four screens</h1><p>Pick a version, then drag to look around. Tap a label to see why it's there.</p></div>
-<div id="vers" role="group" aria-label="Desk versions"></div>
+<div id="head"><h1>Two desks, two computers, four screens</h1><p>Drag to look around, scroll or pinch to zoom, and tap a label to see why it's there.</p></div>
 <div id="stage"><div id="tags"></div><div id="card" hidden><button id="cx" aria-label="Close">×</button><h3 id="ct"></h3><p id="cp"></p></div><div id="load">Loading the 3D room…</div></div>
 <div id="bar"></div>
 <div id="ctl"><div><h3>Monitor arm, black desk</h3><div id="c1"></div></div><div><h3>Laptop arm, brown desk</h3><div id="c2"></div></div></div>
 </section>
-
-<style>
-#four .v{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,4vw,48px) clamp(20px,3vw,40px);margin-top:28px}
-#four img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:10px;background:#d9cdb2}#four h3{font-size:24px;margin:16px 0 4px}#four p{margin-top:8px}#four .m{color:var(--dim)}
-#four a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;color:light-dark(#b01c24,#ff8a86)}#four .in>p{max-width:68ch;margin-top:12px;font-size:18px}
-@media(max-width:700px){#four .v{grid-template-columns:1fr}}
-</style>
-<section id="four" class="band"><div class="in"><h2>Start with Side by side, and keep it like Clean tops</h2><p>Side by side leaves more open floor than the U-shape and keeps the drawers between both desks. Clean tops uses the same furniture spots, so you can switch to it any time without moving a desk.</p><div class="v">
-<article><img src="overview.jpg" alt="Black desk, drawer tower and brown desk along one wall and corner" loading="lazy"><h3>Side by side</h3><p>Both desks share the drawer tower, and you turn a quarter to switch.</p><p><b>Best for</b> everyday homework plus projects.</p><p><b>Catch:</b> the monitor clamp needs a 2 cm gap behind the black desk.</p><p class="m">Needs about 2.9 m (9½ ft) of wall from the corner.</p><a href="#top" data-l="side">See it in 3D</a></article>
-<article><img src="u.jpg" alt="Black desk turned to face the brown desk with a chair between them" loading="lazy"><h3>U-shape</h3><p>The black desk turns to face the brown one, with the chair in the middle. Spin around to switch computers.</p><p><b>Best for</b> using both computers at once. The monitor clamp is also easiest to fit and adjust here.</p><p><b>Catch:</b> the back of the black desk and its cables face the room, so they have to stay tidy.</p><p class="m">Needs the same wall, plus the black desk sticking out about 1.25 m (4 ft).</p><a href="#top" data-l="u">See it in 3D</a></article>
-<article><img src="zones.jpg" alt="Brown desk in the corner and black desk on the other wall with a cart between" loading="lazy"><h3>Two zones</h3><p>The black desk moves to the other wall and is only for studying. Material Thingy moves to the brown desk, which becomes the build desk.</p><p><b>Best for</b> focus. Half-finished projects stay off my homework desk.</p><p><b>Catch:</b> the drawers are out of reach from the black desk, so keep a few pens there.</p><p class="m">Needs about 2.9 m (9½ ft) of clear wall on the right side.</p><a href="#top" data-l="zones">See it in 3D</a></article>
-<article><img src="clean.jpg" alt="Both desks with nearly empty tops" loading="lazy"><h3>Clean tops</h3><p>Same spots as Side by side with far less out. Only screens, keyboards, a lamp and my builds stay visible. Material Thingy sits on the drawers, where both desks can reach it.</p><p><b>Best for</b> a minimalist look and a quick reset each night.</p><p><b>Catch:</b> papers and cart items need a home in the drawers or closet first.</p><p class="m">Needs the least floor, since the wire cart leaves.</p><a href="#top" data-l="clean">See it in 3D</a></article>
-</div></div></section>
 
 <style>
 #plan{background:var(--cream);color:#1f1512}
@@ -71,7 +54,7 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 .cols li{padding:9px 0;border-bottom:1px solid #cdbb95}.cols ul{list-style:none;padding:0}.cols b{font-weight:600}
 @media(max-width:900px){.cols{grid-template-columns:1fr}}
 </style>
-<section id="plan" class="band"><div class="in"><h2>Where everything goes in Side by side</h2><div class="cols">
+<section id="plan" class="band"><div class="in"><h2>Each desk gets one computer and one job</h2><div class="cols">
 <div><h3>Black desk: MacBook</h3><p class="s">Schoolwork and writing.</p><ul>
 <li><b>15.6 in TV on my monitor arm.</b> Folded at the elbow, so the screen sits over the desk instead of sticking out 34 cm.</li>
 <li><b>MacBook on the mini desk base</b> instead of a wire rack. Both screens end up side by side.</li>
@@ -97,7 +80,7 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 #pics img{width:100%;aspect-ratio:8/5;object-fit:cover;display:block;border-radius:10px}#pics figcaption{font-size:15px;color:var(--dim);padding:8px 2px 0}
 @media(max-width:700px){#pics figure:nth-child(n){grid-column:1/-1}}
 </style>
-<section id="pics" class="band"><div class="in"><h2>Close-ups of Side by side</h2><div class="g">
+<section id="pics" class="band"><div class="in"><h2>Rendered views</h2><div class="g">
 <figure><img src="black.jpg" alt="Black desk with a TV on a pole arm and a MacBook on a wooden mini desk" loading="lazy"><figcaption>Black desk, seated view</figcaption></figure>
 <figure><img src="brown.jpg" alt="Brown corner desk with a laptop on a wooden arm beside a large monitor" loading="lazy"><figcaption>Brown desk, seated view</figcaption></figure>
 <figure><img src="tvarm.jpg" alt="Monitor arm seen from behind the TV" loading="lazy"><figcaption>Behind the TV: arm folded, one cable down the pole</figcaption></figure>
@@ -117,10 +100,11 @@ button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid
 <div><dt>150 mm, not 220</dt><dd><b>Laptop arm section length</b>The default 220 mm sections put the laptop about 13 cm further out, in front of the desk. At 150 mm it sits at the desk's edge, and the build guide's shoulder safety margin rises from 1.9× to 2.7×. Set both lengths in <a href="../laptop-arm/">the build guide</a> before cutting.</dd></div>
 <div><dt>240 mm (9½ in)</dt><dd><b>Left shelf height above the brown desk</b>This is an estimate. The level tray can't go much below its shelf because the wrist stops at −26°, so a higher shelf means a higher laptop.</dd></div>
 <div><dt>366 × 435 mm</dt><dd><b>Room for the Pull Out Tray</b>That's how wide and deep it is with its rails. It's hidden behind the brown desk's curved front, between the two cabinets. It's also bigger than most print beds, so print it in pieces.</dd></div>
+<div><dt>2.9 m (9½ ft)</dt><dd><b>Wall from the corner</b>That fits the brown desk, the drawer tower and the black desk in a row. It's an estimate, so measure before moving anything.</dd></div>
 <div><dt>2 cm</dt><dd><b>Gap behind the black desk</b>The monitor clamp wraps around the back edge, so pull the desk out this far. Swing the arm toward the MacBook side to keep the collar knob off the wall.</dd></div>
 </dl></div></section>
 
-<section class="band"><div class="in"><h2>What's exact and what isn't</h2><p style="max-width:68ch;margin-top:16px">Both arms, the mini desk, the hub cradle, Material Thingy, the Pull Out Tray, the MagSafe stand and the Cable Holder are the real design files. The Gridfinity bins and car holders are simplified. The furniture is sized by eye, so measure your own desks first.</p></div></section>
+<section class="band"><div class="in"><h2>What's exact and what isn't</h2><p style="max-width:68ch;margin-top:16px">Both arms, the mini desk, the hub cradle, Material Thingy, the Pull Out Tray, the MagSafe stand and the Cable Holder are the real design files. The Gridfinity bins and car holders are simplified here, but their real print files are on the main page. The furniture is sized by eye, so measure your own desks first.</p></div></section>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
@@ -157,11 +141,6 @@ const TAGS=[
  ['Pressure clamp',P(40,-2460,745),'TV arm','Needs about 60 mm of clear depth under the back edge. Check the board under the desk top first.']];
 const J1=[['h','Height',125,330,262,'mm'],['s','Swing',-90,90,60,'°'],['e','Elbow',-140,140,-120,'°'],['d','Turn',-90,90,70,'°']];
 const J2=[['sw','Swivel',-90,90,2,'°'],['sh','Shoulder',-80,10,5,'°'],['el','Elbow',-60,145,20,'°']];
-const LAY={"side":{"move":{},"hide":[],"cam":[[3050,-2980,1950],[330,-1230,880]]},"u":{"move":{"black_desk":[640,-2850,742,180],"chair":[1230,-1830,0,40]},"hide":[],"cam":[[3330,-2060,2080],[430,-1590,790]]},"zones":{"move":{"black_desk":[2310,-27,742,0],"wall_items":[2310,0,0,0],"material_thingy":[305,-1200,807,90],"chair":[1560,-1420,0,20]},"hide":[],"cam":[[1800,-3560,1900],[1400,-420,840]]},"clean":{"move":{"material_thingy":[200,-1589,945,90],"lamp":[137,-2745,742,90]},"hide":["flowers","paper_tray","desk_piece","bottle","daily_tray","wire_cart"],"shut":true,"cam":[[2900,-2850,1850],[320,-1330,880]]}};
-const NAMES={side:['Side by side','Shared drawers in the middle'],u:['U-shape','Spin to switch computers'],zones:['Two zones','Study here, build there'],clean:['Clean tops','Only the essentials out']};
-// tags and views that travel with a piece of furniture; spots are given for the first version
-const OWN={'TV on monitor arm':'black_desk','MacBook on mini desk':'black_desk','Pressure clamp':'black_desk','Material Thingy':'material_thingy','Wall hangers':'wall_items'},VOWN={'Black desk':'black_desk','TV arm':'black_desk'};
-let lay='side',mv=[];
 const S={};let view='Room',labels=true,evening=false,drawers=false,N={},dirty=true,fly=null,pick=null;
 
 const mk=(t,on)=>{const b=document.createElement('button');b.textContent=t;b.onclick=on;return b};
@@ -169,9 +148,7 @@ const vb=Object.keys(VIEWS).map(k=>{const b=mk(k,()=>go(k));$('bar').append(b);r
 const gap=document.createElement('span');gap.className='gap';$('bar').append(gap);
 const lb=mk('Labels',()=>{labels=!labels;sync()}),eb=mk('Evening light',()=>{evening=!evening;light();sync()}),db=mk('Open all drawers',()=>{drawers=!drawers;sync();dirty=true}),rb=mk('Reset arms',()=>{for(const j of[...J1,...J2])set(j,j[4])});
 $('bar').append(lb,eb,db,rb);
-const lbs=Object.entries(NAMES).map(([k,[a,b]])=>{const e=document.createElement('button'),h=document.createElement('b');h.textContent=a;e.append(h,b);e.onclick=()=>{layout(k);try{history.replaceState(null,'','#'+SLUG[k])}catch(e){}};e.k=k;$('vers').append(e);return e});
-document.querySelectorAll('[data-l]').forEach(a=>a.onclick=e=>{e.preventDefault();layout(a.dataset.l);$('top').scrollIntoView({behavior:still?'auto':'smooth'})});
-function sync(){lbs.forEach(b=>b.setAttribute('aria-pressed',b.k===lay));vb.forEach(b=>b.setAttribute('aria-pressed',b.textContent===view));lb.setAttribute('aria-pressed',labels);eb.setAttribute('aria-pressed',evening);db.setAttribute('aria-pressed',drawers);dirty=true}
+function sync(){vb.forEach(b=>b.setAttribute('aria-pressed',b.textContent===view));lb.setAttribute('aria-pressed',labels);eb.setAttribute('aria-pressed',evening);db.setAttribute('aria-pressed',drawers);dirty=true}
 function set(j,v){S[j[0]]=+v;j.i.value=v;j.o.textContent=Math.round(v)+(j[5]==='°'?'°':' mm');pose();dirty=true}
 for(const[J,box]of[[J1,'c1'],[J2,'c2']])for(const j of J){const l=document.createElement('label'),s=document.createElement('span');s.textContent=j[1];j.i=Object.assign(document.createElement('input'),{type:'range',min:j[2],max:j[3],id:'r-'+j[0]});j.o=document.createElement('output');l.append(s,j.i,j.o);$(box).append(l);j.i.oninput=()=>set(j,j.i.value)}
 function pose(){if(!N.ma_slide)return;
@@ -189,16 +166,7 @@ oc.addEventListener('change',()=>dirty=true);oc.addEventListener('start',()=>fly
 const sun=new THREE.DirectionalLight('#fff1dc',2.6);sun.position.set(3.4,3.6,1.6);sun.target.position.set(.4,.6,1.3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-2.6,right:2.6,top:2.4,bottom:-2.4,near:.5,far:8});sun.shadow.bias=-.0004;sun.shadow.normalBias=.012;sun.shadow.radius=5;
 const hemi=new THREE.HemisphereLight('#fff7ea','#6b5a4a',.9),bar=new THREE.PointLight('#ffe2b0',0,2.2,1.6),lamp=new THREE.PointLight('#ffdca3',0,2.6,1.6);bar.position.copy(P(500,-500,1230));lamp.position.copy(P(230,-1560,1190));sc.add(sun,sun.target,hemi,bar,lamp);
 function light(){const e=evening;sun.intensity=e?.12:2.5;hemi.intensity=e?.1:.35;sc.environmentIntensity=e?.09:.32;bar.intensity=e?.55:.05;lamp.intensity=e?1:.05;R.toneMappingExposure=e?1.05:.98;sc.background.set(e?'#4a4032':'#d9cdb2');dirty=true}light();
-const carry=(k,q)=>{const o=mv.find(m=>m.k===VOWN[k]);return o?q.clone().applyMatrix4(o.inv).applyMatrix4(o.goal):q};
-function layout(k){lay=k;const L=LAY[k];for(const m of mv){const g=L.move[m.k];m.to=g?{p:P(g[0],g[1],g[2]),q:new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),g[3]*D)}:m.home;m.goal.compose(m.to.p,m.to.q,m.o.scale)}
- // small things ride along with their desk unless a version gives them their own spot
- for(const m of mv)if(m.on&&!L.move[m.k]&&L.move[m.on]){const o=mv.find(x=>x.k===m.on);m.goal.multiplyMatrices(o.goal,o.inv).multiply(m.inv.clone().invert());m.to={p:new THREE.Vector3(),q:new THREE.Quaternion()};m.goal.decompose(m.to.p,m.to.q,new THREE.Vector3())}
- for(const n of new Set(Object.values(LAY).flatMap(l=>l.hide)))if(N[n])N[n].visible=!L.hide.includes(n);
- if(N.dr)for(const d of N.dr)if(d.closed!==undefined&&d.o===N.clear_drawer_1)d.shut=L.shut?d.closed:d.ajar;
- VIEWS.Room={p:P(...L.cam[0]),t:P(...L.cam[1])};go('Room')}
-const SLUG={side:'side-by-side',u:'u-shape',zones:'two-zones',clean:'clean-tops'},fromHash=()=>Object.keys(SLUG).find(k=>'#'+SLUG[k]===location.hash);
-addEventListener('hashchange',()=>{const k=fromHash();if(k&&N.ready)layout(k)});
-function fit(k){const v={p:carry(k,VIEWS[k].p),t:carry(k,VIEWS[k].t)},d=v.p.clone().sub(v.t),a=cam.aspect,f=k==='Room'?Math.max(1,1.45/a):Math.max(1,1.25/a);return{p:v.t.clone().add(d.multiplyScalar(k==='Room'?Math.min(f*.86,1.3):Math.min(f,1.7))),t:v.t}}
+function fit(k){const v=VIEWS[k],d=v.p.clone().sub(v.t),a=cam.aspect,f=k==='Room'?Math.max(1,1.45/a):Math.max(1,1.25/a);return{p:v.t.clone().add(d.multiplyScalar(k==='Room'?Math.min(f*.86,1.3):Math.min(f,1.7))),t:v.t}}
 function go(k,now){view=k;show(null);const e=fit(k);if(now||still){cam.position.copy(e.p);oc.target.copy(e.t);oc.update()}else fly={a:cam.position.clone(),b:oc.target.clone(),...e,s:performance.now()};if(N.chair)N.chair.visible=k==='Room';sync()}
 const tb=TAGS.map(t=>{const b=mk(t[0],()=>show(pick===t?null:t));$('tags').append(b);return b});
 function show(t){pick=t;$('card').hidden=!t;if(t){$('ct').textContent=t[0];$('cp').textContent=t[3]}tb.forEach((b,i)=>b.setAttribute('aria-pressed',TAGS[i]===t));dirty=true}
@@ -206,24 +174,22 @@ $('cx').onclick=()=>show(null);
 function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!fly&&!size.done){go(view,true);size.done=true}dirty=true}
 const ro=new ResizeObserver(size);ro.observe(stage);
 const v3=new THREE.Vector3();
-function tags(){const w=stage.clientWidth,h=stage.clientHeight,used=[];TAGS.forEach((t,i)=>{const b=tb[i];v3.copy(t[1]);const own=mv.find(m=>m.k===OWN[t[0]]);if(own)v3.applyMatrix4(own.inv).applyMatrix4(own.o.matrixWorld);v3.project(cam);let ok=labels&&t[2].split('|').includes(view)&&v3.z<1&&Math.abs(v3.x)<.98&&Math.abs(v3.y)<.98;b.hidden=false;
+function tags(){const w=stage.clientWidth,h=stage.clientHeight,used=[];TAGS.forEach((t,i)=>{const b=tb[i];v3.copy(t[1]);v3.project(cam);let ok=labels&&t[2].split('|').includes(view)&&v3.z<1&&Math.abs(v3.x)<.98&&Math.abs(v3.y)<.98;b.hidden=false;
   if(ok){const bw=b.offsetWidth||120,bh=30;let x=Math.min(w-bw-6,Math.max(6,(v3.x+1)/2*w-bw/2)),y=Math.max(4,(1-v3.y)/2*h-bh-12);for(const u of used)if(x<u.x+u.w+4&&x+bw+4>u.x&&y<u.y+bh+14&&y+bh+14>u.y)ok=false;if(ok){used.push({x,y,w:bw});b.style.transform=`translate(${x}px,${y}px)`}}
   b.style.visibility=ok?'visible':'hidden'})}
 function frame(n){if(fly){const k=Math.min(1,(n-fly.s)/900),e=k*k*(3-2*k);cam.position.lerpVectors(fly.a,fly.p,e);oc.target.lerpVectors(fly.b,fly.t,e);if(k===1)fly=null;dirty=true}
- oc.update();for(const m of mv)if(m.to&&(m.o.position.distanceTo(m.to.p)>.0008||m.o.quaternion.angleTo(m.to.q)>.0008)){const f=still?1:.11;m.o.position.lerp(m.to.p,f);m.o.quaternion.slerp(m.to.q,f);dirty=true}
- if(N.dr)for(const d of N.dr){const g=drawers?d.open:d.shut,q=d.o.position,a=d.ax||'z';if(Math.abs(q[a]-g)>.0005){q[a]+=(g-q[a])*(still?1:.14);dirty=true}}
+ oc.update();if(N.dr)for(const d of N.dr){const g=drawers?d.open:d.shut,q=d.o.position,a=d.ax||'z';if(Math.abs(q[a]-g)>.0005){q[a]+=(g-q[a])*(still?1:.14);dirty=true}}
  if(dirty&&N.ready){dirty=false;R.render(sc,cam);tags()}requestAnimationFrame(frame)}
 try{
  const r=await fetch('desk.glb');if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),ch=[];let got=0;
  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('load').textContent=`Loading the 3D room… ${(got/1e6).toFixed(1)} MB`}
  const g=await new GLTFLoader().parseAsync(await new Blob(ch).arrayBuffer(),'');
  g.scene.traverse(o=>{N[o.name]??=o;if(o.isMesh){const m=o.material;o.castShadow=!/clear|wall|carpet|scr_|bulb|lightbar/.test(m.name);o.receiveShadow=!/scr_|bulb/.test(m.name);if(m.map)m.map.anisotropy=8;if(m.transparent)m.depthWrite=false}});
- N.dr=[];for(const[n,op]of[['clear_drawer_1',.2],['clear_drawer_2',.14],['clear_drawer_3',.08],['weave_drawer_1',.22],['weave_drawer_2',.17],['weave_drawer_3',.12],['weave_drawer_4',.07]]){const o=N[n];if(o)N.dr.push({o,shut:o.position.z,ajar:o.position.z,closed:o.position.z-(n==='clear_drawer_1'?.15:0),open:n==='clear_drawer_1'?Math.max(op,o.position.z):o.position.z+op})}
+ N.dr=[];for(const[n,op]of[['clear_drawer_1',.2],['clear_drawer_2',.14],['clear_drawer_3',.08],['weave_drawer_1',.22],['weave_drawer_2',.17],['weave_drawer_3',.12],['weave_drawer_4',.07]]){const o=N[n];if(o)N.dr.push({o,shut:o.position.z,open:n==='clear_drawer_1'?Math.max(op,o.position.z):o.position.z+op})}
  N.dr.push({o:N.pull_tray,ax:'x',shut:0,open:.235});
  sc.add(g.scene);g.scene.updateMatrixWorld(true);
- for(const k of new Set(Object.values(LAY).flatMap(l=>Object.keys(l.move)))){const o=N[k],on=o.parent.name;sc.attach(o);mv.push({k,o,on,home:{p:o.position.clone(),q:o.quaternion.clone()},inv:o.matrixWorld.clone().invert(),goal:o.matrixWorld.clone()})}
  for(const k of['wall','carpet'])g.scene.traverse(o=>{if(o.isMesh&&o.material.name===k)o.material.side=THREE.FrontSide});
- pose();N.ready=true;layout(fromHash()||'side');for(const m of mv)if(m.to){m.o.position.copy(m.to.p);m.o.quaternion.copy(m.to.q)}go('Room',true);R.render(sc,cam);stage.classList.add('on');$('load').remove();
+ pose();N.ready=true;go('Room',true);R.render(sc,cam);stage.classList.add('on');$('load').remove();
 }catch(e){$('load').textContent='The 3D room could not load. The picture shows the same layout.';console.error(e)}
-requestAnimationFrame(frame);window.__t={layout,go,cam,R,sc,set,J1,J2};
+requestAnimationFrame(frame);window.__t={go,cam,R,sc,set,J1,J2};
 </script></body></html>

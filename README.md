@@ -1,21 +1,16 @@
 # Desk Setup
 
-All of my desk projects in one place. Each one was designed in Onshape and is 3D printed, laser cut from 1/4″ wood, or both.
+All of my desk projects in one place. Each one is 3D printed, laser cut from 1/4″ wood, or both.
 
 **Website:** https://luxry-xy.github.io/desk-setup/
 
 ## See it all together
 
-[![Both desks with every project in place](layouts/overview.jpg)](https://luxry-xy.github.io/desk-setup/layouts/)
+[![Both desks with every project in place](setup/overview.jpg)](https://luxry-xy.github.io/desk-setup/setup/)
 
-**[Open the 3D setup](https://luxry-xy.github.io/desk-setup/layouts/)** to switch between four layouts, move both arms and slide the drawers open.
+**[Open the 3D setup](https://luxry-xy.github.io/desk-setup/setup/)** to look around, move both arms and slide the drawers open.
 
-| Layout | Best for | Catch |
-|---|---|---|
-| Side by side | Everyday homework plus projects | The monitor clamp needs a 2 cm gap behind the desk |
-| U-shape | Using both computers at once | The back of the black desk and its cables face the room |
-| Two zones | Focus: study at one desk, build at the other | The drawers are out of reach from the black desk |
-| Clean tops | A minimalist look and quick resets | Papers and cart items need another home first |
+The black desk has the monitor arm, the brown desk has the laptop arm, and they share the drawer tower between them.
 
 The furniture sizes are estimates. The laptop arm is shown with 150 mm sections instead of the default 220 mm, so the laptop sits closer to the shelf.
 
@@ -25,12 +20,12 @@ The Laptop Arm comes in two designs and with 2, 3 or 4 arm sections, so the tota
 
 | Laptop Arm option | 3D prints (all projects) | Laser-cut pieces (all projects) | Sheets of 1/4″ wood |
 |---|---|---|---|
-| Design 1, 2 sections | **60** | **83** | 7 |
-| Design 1, 3 sections | 66 | 88 | 8 |
-| Design 1, 4 sections | 72 | 97 | 8 |
-| Design 2, 2 sections | **80** | **82** | 7 |
-| Design 2, 3 sections | 86 | 87 | 8 |
-| Design 2, 4 sections | 92 | 96 | 8 |
+| Design 1, 2 sections | **129** | **109** | 10 |
+| Design 1, 3 sections | 135 | 114 | 11 |
+| Design 1, 4 sections | 141 | 123 | 11 |
+| Design 2, 2 sections | **149** | **108** | 10 |
+| Design 2, 3 sections | 155 | 113 | 11 |
+| Design 2, 4 sections | 161 | 122 | 11 |
 
 ## The projects
 
@@ -41,6 +36,8 @@ The Laptop Arm comes in two designs and with 2, 3 or 4 arm sections, so the tota
 | Monitor Arm | 22, PETG + TPU | 0 | [`laptop-arm/files/monitor/`](laptop-arm/files/monitor/) | [laptop-arm](https://github.com/luxry-xy/laptop-arm) |
 | iPhone MagSafe Stand (quick print) | 1 (PLA) | 0 | [`prints/`](prints/) | none |
 | Pull Out Tray | 5 (filament not set) | 0 | [`pull-out-tray/`](pull-out-tray/) | [pull-out-tray](https://github.com/luxry-xy/pull-out-tray) |
+| Gridfinity Drawer Bins | 62 (PLA) | 26 dividers, on 3 sheets | [`gridfinity/`](gridfinity/) | none |
+| Speed Champions Car Holders | 7 (PLA), one stand and one hanger | 0 | [`car-holders/`](car-holders/) | none |
 | Material Thingy | 0 | 47 (three 12 × 24″ sheets) | [`material-thingy/`](material-thingy/) | [material-thingy](https://github.com/luxry-xy/material-thingy) |
 
 ### Per-project print and cut lists
@@ -73,12 +70,19 @@ The Laptop Arm comes in two designs and with 2, 3 or 4 arm sections, so the tota
 - Laser cut (47): drawer story ×16, main box ×5, marker section ×8, pen/pencil section ×8, sticky-note mod ×4, tray mod ×6
 - Nothing to print. Full list in [`material-thingy/download/CUT_LIST.md`](material-thingy/download/CUT_LIST.md).
 
+**Gridfinity Drawer Bins**
+- Clear 3-drawer unit: print 22 (6 baseplate halves, 3 long trays, 13 bins), laser cut 8 dividers on 1 sheet
+- 4-drawer weave tower: print 40 (16 baseplate quarters, 18 bins, 2 paper tray halves, 4 tray keys), laser cut 18 dividers on 2 sheets
+- Folders: `3mf-plates/` is laid out for a 256 mm bed, `stl/` has one file per part with the quantity in its name, and `laser-dxf/` has the dividers
+
+**Speed Champions Car Holders** (one stand and one hanger)
+- Print (7): base, height slide, tilt arm, angle key, hinge pin, tilting top, wall hanger. The `-line` files are the red accents, for a second color.
+
 ## More builds (not in the totals)
 
-- Gridfinity drawer bins and Speed Champions car holders: designed and shown in the 3D setup, but their print files aren't in this repo yet
 - [Door Stopper Tip](https://github.com/luxry-xy/door-stopper): a printed replacement foot for a door stop
 - [Lock In](https://github.com/luxry-xy/Lock-In): new-tab study planner browser extension
 
 ## How this repo is laid out
 
-`layouts/` is the 3D setup page: `desk.glb` is the model and the JPGs are renders of it. `models/` holds the 3D models shown on the main page: the Laptop Arm (one per design and section count, made from the arm's own code) and the Monitor Arm. `laptop-arm/`, `pull-out-tray/` and `material-thingy/` are copies of each project's own repo, so their websites work inside this one. If you change a project in its own repo, copy the changes here too.
+`setup/` is the 3D setup page: `desk.glb` is the model and the JPGs are renders of it. `models/` holds the 3D models shown on the main page: the Laptop Arm (one per design and section count, made from the arm's own code) and the Monitor Arm. `laptop-arm/`, `pull-out-tray/` and `material-thingy/` are copies of each project's own repo, so their websites work inside this one. If you change a project in its own repo, copy the changes here too.

@@ -43,9 +43,6 @@ h2 small{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0}
 /* Whole setup */
 .hero3d{display:block;position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .hero3d img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.hero3d .btn{position:absolute;left:18px;bottom:18px}
-.lays{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
-.lays a{text-decoration:none;font-size:14px;color:var(--mute)}.lays img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
-.lays a:hover img{border-color:var(--ink)}.lays b{display:block;color:var(--ink);font-size:15px}
 
 /* Full builds */
 .proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 18px;display:grid;grid-template-columns:320px 1fr;scroll-margin-top:20px}
@@ -128,7 +125,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
   .proj>.pic{position:relative;top:auto;height:280px}
   .totals{grid-template-columns:repeat(2,1fr)}
   .quick,.more{grid-template-columns:1fr}
-  .lays{grid-template-columns:repeat(2,1fr)}.hero3d img{aspect-ratio:4/3}
+  .hero3d img{aspect-ratio:4/3}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -141,13 +138,13 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 <header>
   <div class="eyebrow"><img src="favicon.svg" alt="">luxry-xy · desk setup</div>
   <h1>Everything on my desk.</h1>
-  <p class="lede">Six projects I designed in Onshape: what to 3D print, what to laser cut, how many of each you need, and how they all fit together on two desks.</p>
+  <p class="lede">Eight projects I designed: what to 3D print, what to laser cut, how many of each you need, and how they all fit together on two desks.</p>
 
   <div class="totals">
-    <div class="tot g"><b><span id="t-done">0</span>/6</b><span>projects done</span></div>
-    <div class="tot p"><b id="t-print">60</b><span>3D prints</span></div>
-    <div class="tot l"><b id="t-laser">83</b><span>laser-cut pieces</span></div>
-    <div class="tot"><b id="t-sheets">7</b><span>sheets of 1/4″ wood</span></div>
+    <div class="tot g"><b><span id="t-done">0</span>/8</b><span>projects done</span></div>
+    <div class="tot p"><b id="t-print">129</b><span>3D prints</span></div>
+    <div class="tot l"><b id="t-laser">109</b><span>laser-cut pieces</span></div>
+    <div class="tot"><b id="t-sheets">10</b><span>sheets of 1/4″ wood</span></div>
   </div>
   <p class="note">Totals follow the Laptop Arm design and arm sections you pick. Tick parts off as you make them; your checkmarks are saved in this browser. Finish every part of a project and it moves to Completed.</p>
 
@@ -160,15 +157,9 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 </header>
 
 <!-- ============ The whole setup ============ -->
-<h2 id="together">See it together <small>two desks, four layouts</small></h2>
-<p class="sub">Every project below, placed in a 3D model of both desks. Switch layouts, move both arms and slide the drawers open.</p>
-<a class="hero3d" href="layouts/"><img src="layouts/overview.jpg" alt="3D render of a black desk, a drawer tower and a brown corner desk with all the projects in place"><span class="btn main">Open the 3D setup</span></a>
-<div class="lays">
-  <a href="layouts/#side-by-side"><img src="layouts/overview.jpg" alt="" loading="lazy"><b>Side by side</b><span>Shared drawers in the middle</span></a>
-  <a href="layouts/#u-shape"><img src="layouts/u.jpg" alt="" loading="lazy"><b>U-shape</b><span>Spin to switch computers</span></a>
-  <a href="layouts/#two-zones"><img src="layouts/zones.jpg" alt="" loading="lazy"><b>Two zones</b><span>Study here, build there</span></a>
-  <a href="layouts/#clean-tops"><img src="layouts/clean.jpg" alt="" loading="lazy"><b>Clean tops</b><span>Only the essentials out</span></a>
-</div>
+<h2 id="together">See it together <small>two desks, side by side</small></h2>
+<p class="sub">Every project below, placed in a 3D model of both desks. Look around, move both arms and slide the drawers open.</p>
+<a class="hero3d" href="setup/"><img src="setup/overview.jpg" alt="3D render of a black desk, a drawer tower and a brown corner desk with all the projects in place"><span class="btn main">Open the 3D setup</span></a>
 
 <!-- ============ Quick prints ============ -->
 <h2 id="quick">One-print wonders <small>print it and you're done</small></h2>
@@ -340,6 +331,67 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
   </div>
 </section>
+
+<section class="proj" id="gridfinity" data-proj data-name="Gridfinity Drawer Bins" data-home="build-list">
+  <div class="pic"><img src="setup/drawers.jpg" alt="Bins in an open clear drawer"></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Gridfinity Drawer Bins</h3><p class="aka">Sets for two drawer units</p></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag l"><span data-count="l">26</span> laser cut</span><span class="tag p"><span data-count="p">62</span> prints</span></div>
+    </div>
+    <p class="desc">Baseplates and bins that fill every drawer in a Sterilite 3-drawer unit and a 4-drawer weave tower. The bins have slots, so the plywood dividers lift out and move. Everything fits a 256 mm print bed.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th colspan="5">Clear 3-drawer unit</th></tr>
+      <tr data-part="gf-c-plates"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Baseplates</td><td><span class="m p">PLA</span></td><td>3 drawers, each in a front and a back half</td></tr>
+      <tr data-part="gf-c-trays"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Long trays</td><td><span class="m p">PLA</span></td><td>Pens, along one side of each drawer</td></tr>
+      <tr data-part="gf-c-bins"><td class="chk"><input type="checkbox"></td><td class="q">13</td><td>Bins</td><td><span class="m p">PLA</span></td><td>7 divider bins, 4 label bins, 1 notebook bin, 1 open bin</td></tr>
+      <tr data-part="gf-c-div"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Dividers</td><td><span class="m l">Laser</span></td><td>1/4″ plywood, slide into the bins, 1 sheet</td></tr>
+      <tr><th colspan="5">4-drawer weave tower</th></tr>
+      <tr data-part="gf-w-plates"><td class="chk"><input type="checkbox"></td><td class="q">16</td><td>Baseplates</td><td><span class="m p">PLA</span></td><td>4 drawers, each in 4 pieces</td></tr>
+      <tr data-part="gf-w-low"><td class="chk"><input type="checkbox"></td><td class="q">10</td><td>Bins, small drawers</td><td><span class="m p">PLA</span></td><td>32 and 60 mm tall</td></tr>
+      <tr data-part="gf-w-paper"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Paper tray</td><td><span class="m p">PLA</span></td><td>2 halves + 4 joining keys</td></tr>
+      <tr data-part="gf-w-tall"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Bins, big drawers</td><td><span class="m p">PLA</span></td><td>102 mm tall</td></tr>
+      <tr data-part="gf-w-div"><td class="chk"><input type="checkbox"></td><td class="q">18</td><td>Dividers</td><td><span class="m l">Laser</span></td><td>1/4″ plywood, 2 sheets</td></tr>
+    </table>
+    <p class="warn">Made for my drawers: 9 × 11.5 in inside for the clear unit, and two sizes for the tower. Measure yours first. Slots are cut for 6.35 mm plywood, so test one divider before cutting them all.</p>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="gridfinity/clear-drawers.zip" download>Clear drawers (zip)</a>
+      <a class="btn main" href="gridfinity/weave-tower.zip" download>Weave tower (zip)</a>
+      <a class="btn" href="https://github.com/luxry-xy/desk-setup/tree/main/gridfinity">Single files</a>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="car-holders" data-proj data-name="Speed Champions Car Holders" data-home="build-list">
+  <div class="pic" data-glb="models/car-holders.glb"><span class="hint">Drag to spin</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Speed Champions Car Holders</h3><p class="aka">A shelf stand and a wall hanger</p></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag p"><span data-count="p">7</span> prints</span></div>
+    </div>
+    <p class="desc">Two ways to show off 8-stud-wide Speed Champions cars. The stand tilts the nose toward you and adjusts for height. The hanger holds a car nose up on the wall. Both grip the tires, so the car stays on show.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th colspan="5">Shelf stand</th></tr>
+      <tr data-part="sc-base"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Base</td><td><span class="m p">PLA</span></td><td>The red line is a separate file for a second color</td></tr>
+      <tr data-part="sc-yoke"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Height slide</td><td><span class="m p">PLA</span></td><td>3 height settings</td></tr>
+      <tr data-part="sc-arm"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Tilt arm</td><td><span class="m p">PLA</span></td><td>0 to 45°, in steps of 5°</td></tr>
+      <tr data-part="sc-key"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Angle key</td><td><span class="m p">PLA</span></td><td>Locks the height and tilt</td></tr>
+      <tr data-part="sc-pin"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Hinge pin</td><td><span class="m p">PLA</span></td><td>100% infill</td></tr>
+      <tr data-part="sc-top"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Tilting top</td><td><span class="m p">PLA</span></td><td>The wheels sit in it</td></tr>
+      <tr><th colspan="5">Wall hanger</th></tr>
+      <tr data-part="sc-hang"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Nose-up wall hanger</td><td><span class="m p">PLA</span></td><td>Goes up with removable adhesive strips</td></tr>
+    </table>
+    <p class="warn">Counts are for one of each. Print one stand or hanger per car. Tire size is an estimate, so test one with a car before printing more, and check that the wall strips hold before you leave a car up.</p>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="car-holders.zip" download>Download prints (zip)</a>
+      <a class="btn" href="https://github.com/luxry-xy/desk-setup/tree/main/car-holders">Single files</a>
+    </div>
+  </div>
+</section>
 </div>
 <p class="empty" id="todo-empty">Everything's built. Nice.</p>
 
@@ -350,13 +402,6 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
   <p class="sub">Finished projects land here. Uncheck a part to send it back.</p>
   <div id="done-list"></div>
 </section>
-
-<h2>Also on the desks</h2>
-<p class="sub">Designed and shown in the 3D setup. Their print files aren't in this repo yet, so they're not in the totals.</p>
-<div class="more">
-  <a class="mini" href="layouts/"><img src="layouts/drawers.jpg" alt="Bins in an open clear drawer" loading="lazy"><span><b>Gridfinity drawer bins</b><br>Bins with movable dividers for the clear drawers and the weave tower.</span></a>
-  <a class="mini" href="layouts/"><img src="layouts/brown.jpg" alt="Small brick-built cars on tilting stands" loading="lazy" style="object-position:55% 0"><span><b>Speed Champions car holders</b><br>A tilting shelf stand and a nose-up wall hanger that grip the tires.</span></a>
-</div>
 
 <h2>More builds</h2>
 <p class="sub">Not part of the desk, so they're not in the totals above.</p>
@@ -372,7 +417,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 </div>
 
 <footer>
-  Designed in Onshape · laser cut on 1/4″ plywood · printed in PLA, PETG and TPU.<br>
+  Most of these were designed in Onshape · laser cut on 1/4″ plywood · printed in PLA, PETG and TPU.<br>
   Source for this page: <a href="https://github.com/luxry-xy/desk-setup" target="_blank" rel="noopener">github.com/luxry-xy/desk-setup</a>
 </footer>
 </div>
@@ -481,7 +526,7 @@ const Confetti=(()=>{
     arm.querySelectorAll('tr[data-qn]').forEach(el=>el.querySelector('.q').textContent=el.dataset.qn.split(',')[N-2]);
     arm.querySelectorAll('[data-design]:is(button)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===D));
     arm.querySelectorAll('button[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===N));
-    document.getElementById('t-sheets').textContent=SHEETS[N]+3;
+    document.getElementById('t-sheets').textContent=SHEETS[N]+6;
     try{localStorage.setItem(DKEY,D);localStorage.setItem(DKEY+'-n',N)}catch(e){}
     const pic=arm.querySelector('.pic');pic.dataset.glb='models/arm-d'+D+'-n'+N+'.glb';
     pic.dispatchEvent(new Event('modelchange'));
