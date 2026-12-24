@@ -31,7 +31,7 @@ h1{font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:-.035em;margin:10
 .tot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
 .tot b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:800}
 .tot span{font-size:14px;color:var(--mute)}
-.tot.p b{color:var(--print)}.tot.l b{color:var(--laser)}.tot.g b{color:var(--good)}
+#t-done{font-size:inherit;color:inherit}.tot.p b{color:var(--print)}.tot.l b{color:var(--laser)}.tot.g b{color:var(--good)}
 .note{font-size:14px;color:var(--mute);margin:0 0 8px}
 nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
 nav.jump a{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
@@ -43,6 +43,32 @@ h2 small{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0}
 /* Whole setup */
 .hero3d{display:block;position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .hero3d img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.hero3d .btn{position:absolute;left:18px;bottom:18px}
+
+/* Partly done counts */
+.stp{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13px;color:var(--mute);white-space:nowrap}
+.stp button,.stp input{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;height:30px;padding:0;text-align:center}
+.stp button{width:30px;font-size:17px;line-height:1;cursor:pointer}.stp button:hover:not(:disabled){border-color:var(--ink)}.stp button:disabled{opacity:.35;cursor:default}
+.stp input{width:40px;appearance:textfield;-moz-appearance:textfield}.stp input::-webkit-inner-spin-button{appearance:none;margin:0}
+.stp span{margin-left:4px}.stp :focus-visible{outline:2px solid var(--print);outline-offset:1px}
+@media (pointer:coarse){.stp button{width:40px}.stp button,.stp input{height:40px}.stp input{font-size:16px;width:48px}}
+
+/* Part previews */
+.pv{font:inherit;color:inherit;letter-spacing:inherit;text-align:left;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--mute);text-decoration-thickness:1px;text-underline-offset:4px}
+.pv:hover{text-decoration-style:solid;text-decoration-color:currentColor}
+tr.done .pv{text-decoration:line-through}
+.pv:focus-visible,#pv button:focus-visible{outline:2px solid var(--print);outline-offset:3px;border-radius:4px}
+#pv{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);overflow:auto}
+#pv::backdrop{background:rgba(0,0,0,.6)}
+.pvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 12px 12px 20px}
+.pvh h3{outline:none}
+.pvh button{width:44px;height:44px;flex:none;border:0;border-radius:10px;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}.pvh button:hover{background:var(--well)}
+.pvs{position:relative;height:min(56dvh,440px);background:var(--well)}
+.pvs canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:none}.pvs canvas:active{cursor:grabbing}
+.pvs p{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--mute);pointer-events:none}
+.pvf{padding:14px 20px 18px;display:grid;gap:12px}
+.pvc{display:flex;flex-wrap:wrap;gap:8px}.pvc:empty{display:none}
+.pvc button{font:inherit;font-size:14px;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}.pvc button:hover{border-color:var(--ink)}.pvc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pvi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute);min-height:38px}.pvi .btn{color:var(--ink)}
 
 /* Full builds */
 .proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 18px;display:grid;grid-template-columns:320px 1fr;scroll-margin-top:20px}
@@ -121,11 +147,15 @@ tr.done td:not(.chk){color:var(--mute);text-decoration:line-through}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid var(--line);margin-top:56px}
 @media (max-width:760px){
-  .proj{grid-template-columns:1fr}.pic{border-right:0;border-bottom:1px solid var(--line);min-height:240px}
+  .proj{grid-template-columns:minmax(0,1fr)}.pic{border-right:0;border-bottom:1px solid var(--line);min-height:240px}
   .proj>.pic{position:relative;top:auto;height:280px}
   .totals{grid-template-columns:repeat(2,1fr)}
   .quick,.more{grid-template-columns:1fr}
   .hero3d img{aspect-ratio:4/3}
+  .body{padding:20px 16px 18px}
+  table,tbody{display:block}tr:has(th:nth-child(2)){display:none}tr:has(th[colspan]),th[colspan]{display:block}
+  tr[data-part]:not([hidden]){display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto;border-bottom:1px solid var(--line);padding:8px 0}
+  tr[data-part] td{border:0;padding:2px 4px;width:auto}tr[data-part] td:last-child{grid-column:3/-1;color:var(--mute)}tr[data-part] td:last-child:empty{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -133,6 +163,11 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 <body>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
+<dialog id="pv" aria-labelledby="pvt">
+  <div class="pvh"><div><h3 id="pvt" tabindex="-1" autofocus></h3><p class="aka" id="pvp"></p></div><button type="button" id="pvx" aria-label="Close">×</button></div>
+  <div class="pvs" id="pvs"><p id="pvm" role="status"></p></div>
+  <div class="pvf"><div class="pvc" id="pvc"></div><div class="pvi"><span id="pvi"></span><a class="btn" id="pvd" download>Download STL</a></div></div>
+</dialog>
 <div class="wrap">
 
 <header>
@@ -142,11 +177,11 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 
   <div class="totals">
     <div class="tot g"><b><span id="t-done">0</span>/11</b><span>projects done</span></div>
-    <div class="tot p"><b id="t-print">134</b><span>3D prints</span></div>
-    <div class="tot l"><b id="t-laser">159</b><span>laser-cut pieces</span></div>
-    <div class="tot"><b id="t-sheets">17</b><span>sheets of 1/4″ wood</span></div>
+    <div class="tot p"><b id="t-print">134</b><span>3D prints left <span id="t-print-n"></span></span></div>
+    <div class="tot l"><b id="t-laser">159</b><span>laser-cut pieces left <span id="t-laser-n"></span></span></div>
+    <div class="tot"><b id="t-sheets">17</b><span>sheets of 1/4″ wood in total</span></div>
   </div>
-  <p class="note">Totals follow the Laptop Arm design and arm sections you pick. Tick parts off as you make them; your checkmarks are saved in this browser. Finish every part of a project and it moves to Completed.</p>
+  <p class="note">Totals follow the Laptop Arm design and arm sections you pick. Click a part’s name to see it in 3D. Made only some of them? Type how many you’ve done, or use + and −. Checking the box marks them all done. Your progress is saved in this browser. Finish every part of a project and it moves to Completed.</p>
 
   <nav class="jump">
     <a href="#together">See it together</a>
@@ -219,7 +254,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
       </div>
     </div>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr data-part="arm-tray"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Tray</td><td><span class="m l">Laser</span></td><td>Plate, 4 fin layers, 2 guardrails, back rail, front lip</td></tr>
       <tr data-part="arm-lower"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Lower arm</td><td><span class="m l">Laser</span></td><td>4 layers + rung</td></tr>
       <tr data-part="arm-mid3" data-n="3"><td class="chk"><input type="checkbox"></td><td class="q">9</td><td>Middle arm</td><td><span class="m l">Laser</span></td><td>4 plates, 4 spacer layers, rung</td></tr>
@@ -263,14 +298,28 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
     <p class="desc">A printed pole arm that clamps to the back edge of a desk and holds a 15.6″ TV. It slides up and down, swings, folds at the elbow, turns and tilts. Uses steel M8 bolts and about 0.87 kg of filament.</p>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
-      <tr data-part="ma-clamp"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Desk clamp + pressure pad</td><td><span class="m p">PETG</span></td><td>The clamp needs supports under its socket</td></tr>
-      <tr data-part="ma-pole"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Pole</td><td><span class="m p">PETG</span></td><td>Lower, upper and cap; the halves glue with epoxy</td></tr>
-      <tr data-part="ma-collar"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Stop collar</td><td><span class="m p">PETG</span></td><td>Holds the height if the arm knob slips</td></tr>
-      <tr data-part="ma-links"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Arm links</td><td><span class="m p">PETG</span></td><td>Collar with link 1, and link 2</td></tr>
-      <tr data-part="ma-head"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Tilt head + VESA plate</td><td><span class="m p">PETG</span></td><td>Both need supports</td></tr>
-      <tr data-part="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">7</td><td>Knobs</td><td><span class="m p">PETG</span></td><td>Clamp, socket, stop collar, collar, elbow, head, tilt</td></tr>
-      <tr data-part="ma-tpu"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Grip + friction washers</td><td><span class="m p">TPU 95A</span></td><td>1 clamp grip, 4 washers</td></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="ma-p-desk-clamp" data-was="ma-clamp"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Desk clamp</td><td><span class="m p">PETG</span></td><td>Needs supports: under the socket</td></tr>
+      <tr data-part="ma-p-clamp-pressure-pad" data-was="ma-clamp"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Clamp pressure pad</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-clamp-pad-grip" data-was="ma-tpu"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Clamp pad grip</td><td><span class="m p">TPU 95A</span></td><td></td></tr>
+      <tr data-part="ma-p-clamp-knob" data-was="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Clamp knob</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-socket-bolt-knob" data-was="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Socket bolt knob</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-pole-lower" data-was="ma-pole"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Pole, lower</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-pole-upper" data-was="ma-pole"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Pole, upper</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-pole-cap" data-was="ma-pole"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Pole cap</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-stop-collar" data-was="ma-collar"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Stop collar</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-stop-collar-knob" data-was="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Stop collar knob</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-arm-collar-link-1" data-was="ma-links"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Arm collar + link 1</td><td><span class="m p">PETG</span></td><td>Needs supports: under link 1</td></tr>
+      <tr data-part="ma-p-collar-knob" data-was="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Collar knob</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-link-2" data-was="ma-links"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Link 2</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-elbow-knob" data-was="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Elbow knob</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-elbow-friction-washer" data-was="ma-tpu"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Elbow friction washer</td><td><span class="m p">TPU 95A</span></td><td></td></tr>
+      <tr data-part="ma-p-tilt-head" data-was="ma-head"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Tilt head</td><td><span class="m p">PETG</span></td><td>Needs supports: under the hinge cheeks</td></tr>
+      <tr data-part="ma-p-head-knob" data-was="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Head knob</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-head-friction-washer" data-was="ma-tpu"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Head friction washer</td><td><span class="m p">TPU 95A</span></td><td></td></tr>
+      <tr data-part="ma-p-tilt-knob" data-was="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Tilt knob</td><td><span class="m p">PETG</span></td><td></td></tr>
+      <tr data-part="ma-p-tilt-friction-washer" data-was="ma-tpu"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Tilt friction washer</td><td><span class="m p">TPU 95A</span></td><td></td></tr>
+      <tr data-part="ma-p-vesa-plate" data-was="ma-head"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>VESA plate</td><td><span class="m p">PETG</span></td><td>Needs supports: under the tongue</td></tr>
     </table>
     <p class="warn">Before printing, check under the desk's back edge. The clamp needs about 60 mm of clear depth and 90 mm of height. Also needs M8 bolts, nuts and washers, four M4 screws and 2-part epoxy.</p>
     <div class="progress"><i></i></div>
@@ -291,7 +340,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
     <p class="desc">A slim tray that hides under the desk and slides out 9.25 in. Two rails screw to the underside and a stop block keeps it from falling out. The website lets you resize it and download STLs for your desk.</p>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr data-part="de-tray"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Paper tray</td><td><span class="m p">Print</span></td><td>366 × 435 mm</td></tr>
       <tr data-part="de-handle"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Handle</td><td><span class="m p">Print</span></td><td>Pushes onto the tray's studs</td></tr>
       <tr data-part="de-lrail"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Left rail</td><td><span class="m p">Print</span></td><td>3 × #8 wood screws</td></tr>
@@ -316,7 +365,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
     <p class="desc">Wooden desk organizer, 9.75 × 4 × 5 in, with lift-out pen and marker sections, a drawer underneath and clip-on mods. All wood, nothing to print. Laid out on three 12 × 24″ sheets.</p>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr data-part="mt-story"><td class="chk"><input type="checkbox"></td><td class="q">16</td><td>Drawer story</td><td><span class="m l">Laser</span></td><td>Drawer (7) + story shell (5) + 4 locator tabs</td></tr>
       <tr data-part="mt-box"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Main box</td><td><span class="m l">Laser</span></td><td>Bottom, 2 long sides, 2 short sides</td></tr>
       <tr data-part="mt-marker"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Marker section</td><td><span class="m l">Laser</span></td><td>Lift-out</td></tr>
@@ -342,7 +391,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
     <p class="desc">Baseplates and bins that fill every drawer in a Sterilite 3-drawer unit and a 4-drawer weave tower. The bins have slots, so the plywood dividers lift out and move. Everything fits a 256 mm print bed.</p>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr><th colspan="5">Clear 3-drawer unit</th></tr>
       <tr data-part="gf-c-plates"><td class="chk"><input type="checkbox"></td><td class="q">6</td><td>Baseplates</td><td><span class="m p">PLA</span></td><td>3 drawers, each in a front and a back half</td></tr>
       <tr data-part="gf-c-trays"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Long trays</td><td><span class="m p">PLA</span></td><td>Pens, along one side of each drawer</td></tr>
@@ -374,7 +423,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
     <p class="desc">Two ways to show off 8-stud-wide Speed Champions cars. The stand tilts the nose toward you and adjusts for height. The hanger holds a car nose up on the wall. Both grip the tires, so the car stays on show.</p>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr><th colspan="5">Shelf stand</th></tr>
       <tr data-part="sc-base"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Base</td><td><span class="m p">PLA</span></td><td>The red line is a separate file for a second color</td></tr>
       <tr data-part="sc-yoke"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Height slide</td><td><span class="m p">PLA</span></td><td>3 height settings</td></tr>
@@ -409,7 +458,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
     <p class="desc">Heavy tools go low and hand tools go up top. Eight wedges lock it together, so it comes apart flat. It is 25.7 × 14 × 13.75 in.</p>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr data-part="ts-panel"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>End panels</td><td><span class="m l">Laser</span></td><td>One left, one right</td></tr>
       <tr data-part="ts-deck"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Shelves</td><td><span class="m l">Laser</span></td><td>The lower and upper levels</td></tr>
       <tr data-part="ts-rail"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Rails</td><td><span class="m l">Laser</span></td><td>3 tall, plus 1 short one for the lower front</td></tr>
@@ -434,7 +483,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
     <p class="desc">The rack holds four pairs, with slots in the shelves so damp shoes can dry. The cubby has six bays for folded clothes. Both use the same wedges as the tool shelf.</p>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr><th colspan="5">Shoe rack</th></tr>
       <tr data-part="sr-panel"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>End panels</td><td><span class="m l">Laser</span></td><td>One left, one right</td></tr>
       <tr data-part="sr-deck"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Shelves</td><td><span class="m l">Laser</span></td><td>Slotted for air</td></tr>
@@ -466,7 +515,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     </div>
     <p class="desc">Clips that hold a duster pole or umbrella on the wall, a caddy for spray cans, caulk tubes and flashlights, and a sink caddy that drains.</p>
     <table>
-      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th></th><th>Left</th><th>Part</th><th>How</th><th>Notes</th></tr>
       <tr data-part="bp-clip"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Pole clips</td><td><span class="m p">PETG</span></td><td>Fit a 28 mm round pole. Screw into wood or wall anchors</td></tr>
       <tr data-part="bp-can"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Can and tube caddy</td><td><span class="m p">PETG</span></td><td>Six bays, about 204 × 123 mm</td></tr>
       <tr data-part="bp-sink"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Sink caddy</td><td><span class="m p">PETG</span></td><td>Toothbrushes, toothpaste and a comb</td></tr>
@@ -552,9 +601,10 @@ const Confetti=(()=>{
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
   const projs=[...document.querySelectorAll('[data-proj]')];
   const items=p=>[...p.querySelectorAll('[data-part]')].filter(r=>!r.hidden);
-  const qty=r=>{const q=r.querySelector('.q');return q?parseInt(q.textContent,10):1};
+  const qty=r=>+r.dataset.qty||1;                                          // how many the project needs
+  const have=r=>{const v=saved[r.dataset.part];return v===true?qty(r):Math.min(Math.max(0,v|0),qty(r))};   // how many are made
   const kind=r=>{const m=r.querySelector('.m')||r.closest('[data-proj]').querySelector('.qmeta .m');return m.classList.contains('l')?'l':'p'};
-  const isDone=p=>items(p).every(r=>r.querySelector('input').checked);
+  const isDone=p=>items(p).every(r=>have(r)>=qty(r));
   const doneList=document.getElementById('done-list');
   const toast=document.getElementById('toast');let tt;
 
@@ -578,18 +628,23 @@ const Confetti=(()=>{
   }
 
   function refresh(){
-    let P=0,L=0,D=0;
+    let P=0,L=0,D=0,PA=0,LA=0;
     projs.forEach(p=>{
       const rows=items(p);
       const total=rows.reduce((s,r)=>s+qty(r),0)||1;
-      const got=rows.filter(r=>r.querySelector('input').checked).reduce((s,r)=>s+qty(r),0);
+      const got=rows.reduce((s,r)=>s+have(r),0);
       const bar=p.querySelector('.progress i');if(bar)bar.style.width=(100*got/total)+'%';
-      let pp=0,ll=0;rows.forEach(r=>kind(r)==='l'?ll+=qty(r):pp+=qty(r));
-      p.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count==='l'?ll:pp);
-      P+=pp;L+=ll;if(isDone(p))D++;
+      const all={p:0,l:0},left={p:0,l:0};
+      rows.forEach(r=>{show(r);const k=kind(r);all[k]+=qty(r);left[k]+=qty(r)-have(r)});
+      p.querySelectorAll('[data-count]').forEach(el=>{
+        const k=el.dataset.count,t=el.nextSibling;if(el._t===undefined)el._t=t.textContent;
+        const part=left[k]&&left[k]<all[k];el.textContent=part?left[k]+' of '+all[k]:all[k];t.textContent=el._t+(part?' left':'');
+      });
+      P+=left.p;L+=left.l;PA+=all.p;LA+=all.l;if(isDone(p))D++;
     });
     document.getElementById('t-print').textContent=P;
     document.getElementById('t-laser').textContent=L;
+    document.getElementById('t-print-n').textContent='of '+PA;document.getElementById('t-laser-n').textContent='of '+LA;
     document.getElementById('t-done').textContent=D;
     const n=doneList.children.length;
     document.getElementById('completed').classList.toggle('has',n>0);
@@ -598,10 +653,28 @@ const Confetti=(()=>{
       !document.getElementById('build-list').children.length);
   }
 
+  function show(r){
+    const n=have(r),t=qty(r),q=r.querySelector('.q'),box=r.querySelector('input'),s=r._stp;
+    box.checked=n>=t;box.indeterminate=n>0&&n<t;r.classList.toggle('done',n>=t);
+    if(q)q.textContent=n>=t?t:t-n;
+    if(s){if(document.activeElement!==s.num||+s.num.value!==n)s.num.value=n;s.num.max=t;s.less.disabled=n<=0;s.more.disabled=n>=t;s.of.textContent='of '+t+' done'}
+  }
+  function setHave(r,n){saved[r.dataset.part]=Math.min(Math.max(0,Math.round(n)||0),qty(r));save();show(r);place(r.closest('[data-proj]'),true);refresh()}
   projs.forEach(p=>p.querySelectorAll('[data-part]').forEach(r=>{
-    const box=r.querySelector('input'),id=r.dataset.part;
-    box.checked=!!saved[id];r.classList.toggle('done',box.checked);
-    box.addEventListener('change',()=>{saved[id]=box.checked;r.classList.toggle('done',box.checked);save();place(p,true);refresh();});
+    const was=r.dataset.was,id=r.dataset.part;
+    if(was&&saved[was]===true&&saved[id]===undefined)saved[id]=true;         // checkmarks from the older, grouped list
+    const q=r.querySelector('.q');if(q)r.dataset.qty=parseInt(q.textContent,10);
+    r.querySelector('input').addEventListener('change',e=>setHave(r,e.target.checked?qty(r):0));
+    if(!q)return;
+    const td=r.children[2],pn=document.createElement('span');pn.className='pn';pn.append(...td.childNodes);td.append(pn);
+    r.querySelector('input').setAttribute('aria-label',pn.textContent+', all done');
+    if(qty(r)<2)return;
+    const mk=(t,l,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l+' '+pn.textContent);b.onclick=f;return b};
+    const s={less:mk('−','One fewer done:',()=>setHave(r,have(r)-1)),more:mk('+','One more done:',()=>setHave(r,have(r)+1)),num:document.createElement('input'),of:document.createElement('span')};
+    Object.assign(s.num,{type:'number',min:0,inputMode:'numeric'});s.num.setAttribute('aria-label','How many done: '+pn.textContent);
+    s.num.addEventListener('change',()=>{setHave(r,+s.num.value);s.num.value=have(r)});s.num.addEventListener('focus',()=>s.num.select());
+    s.num.addEventListener('keydown',e=>{if(e.key==='Enter')s.num.blur()});
+    const w=document.createElement('div');w.className='stp';w.append(s.less,s.num,s.more,s.of);td.append(document.createElement('br'),w);r._stp=s;
   }));
 
   const arm=document.getElementById('laptop-arm');
@@ -611,7 +684,7 @@ const Confetti=(()=>{
   function applyArm(celebrate){
     arm.querySelectorAll('tr[data-design]').forEach(el=>el.hidden=el.dataset.design!==D);
     arm.querySelectorAll('tr[data-n]').forEach(el=>{if(!el.dataset.n.split(' ').includes(N))el.hidden=true;else if(!el.dataset.design||el.dataset.design===D)el.hidden=false;});
-    arm.querySelectorAll('tr[data-qn]').forEach(el=>el.querySelector('.q').textContent=el.dataset.qn.split(',')[N-2]);
+    arm.querySelectorAll('tr[data-qn]').forEach(el=>el.dataset.qty=el.dataset.qn.split(',')[N-2]);
     arm.querySelectorAll('[data-design]:is(button)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===D));
     arm.querySelectorAll('button[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===N));
     document.getElementById('t-sheets').textContent=SHEETS[N]+13;
@@ -698,6 +771,89 @@ function view(box){
   (function loop(){requestAnimationFrame(loop);if(!on)return;ctl.update();r.render(scene,cam)})();
 }
 
+// ---------- part previews: click a name to see it in 3D ----------
+const $=id=>document.getElementById(id),dlg=$('pv');
+let data=null,pv=null,job=0;
+const getParts=()=>data||(data=fetch('models/parts.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(e=>{data=null;throw e}));
+const wood=new THREE.MeshStandardMaterial({color:0xdcb988,roughness:.8}),wood2=new THREE.MeshStandardMaterial({color:0xc79f6b,roughness:.8});
+const plastic={PETG:dark?0xb9bec6:0x7b828d,TPU:0xd8453b,PLA:dark?0x7fa6ff:0x3f73d8};
+const solid=m=>new THREE.MeshStandardMaterial({color:plastic[m]||plastic.PETG,roughness:.55,metalness:.03});
+const slab=(polys,t)=>new THREE.ExtrudeGeometry(polys.map(([o,...hs])=>{
+  const v=r=>r.map(p=>new THREE.Vector2(p[0],p[1])),s=new THREE.Shape(v(o));s.holes=hs.map(x=>new THREE.Path(v(x)));return s;
+}),{depth:t,bevelEnabled:false,curveSegments:1});
+async function build(it,mat){
+  const g=new THREE.Group();
+  if(it.g)return (await new GLTFLoader().loadAsync(it.g)).scene;
+  if(it.f){const s=await new STLLoader().loadAsync(it.f);s.deleteAttribute('normal');g.add(new THREE.Mesh(mergeSmooth(s),solid(mat)));}
+  else if(it.p)g.add(new THREE.Mesh(slab(it.p,it.t),wood));
+  else it.b.forEach((b,i)=>{
+    const m=new THREE.Mesh(slab(b.p,b.t),b.pl?(i%2?wood2:wood):solid(mat));
+    if(b.pl){const V=a=>new THREE.Vector3(...a);m.applyMatrix4(new THREE.Matrix4().makeBasis(V(b.pl.x),V(b.pl.y),V(b.pl.n)).setPosition(V(b.pl.o)));}
+    else m.position.z=b.z;
+    g.add(m);
+  });
+  return g;
+}
+function stage(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true}),box=$('pvs');r.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(r.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,5000);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x777777,2));
+  const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(1,2,1.5);const back=new THREE.DirectionalLight(0xffffff,.8);back.position.set(-1.5,.4,-1);scene.add(sun,back);
+  const ctl=new OrbitControls(cam,r.domElement);ctl.enablePan=false;ctl.enableDamping=true;ctl.autoRotateSpeed=1.6;ctl.addEventListener('start',()=>ctl.autoRotate=false);
+  let cur=null;
+  const fit=()=>{if(cur){frame(cam,ctl,cur,cam.aspect<1?1:.86);const d=cam.position.length();ctl.minDistance=d*.25;ctl.maxDistance=d*2}};
+  const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit()};
+  new ResizeObserver(size).observe(box);
+  (function loop(){requestAnimationFrame(loop);if(dlg.open){ctl.update();r.render(scene,cam)}})();
+  return{show(o){
+    if(cur){scene.remove(cur);cur.traverse(m=>m.geometry&&m.geometry.dispose())}
+    cur=null;if(!o)return;
+    o.rotation.x=-Math.PI/2;cur=new THREE.Group();cur.add(o);cur.updateMatrixWorld(true);scene.add(cur);
+    ctl.minDistance=0;ctl.maxDistance=Infinity;ctl.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;size();
+    return new THREE.Box3().setFromObject(o,true).getSize(new THREE.Vector3());
+  }};
+}
+async function pick(it,ctx){
+  const me=++job;
+  [...$('pvc').children].forEach(b=>b.setAttribute('aria-pressed',b._it===it));
+  $('pvm').textContent='Loading…';$('pvi').textContent='';$('pvd').hidden=!it.f;$('pvd').style.display=it.f?'':'none';if(it.f)$('pvd').href=it.f;
+  try{
+    pv=pv||stage();pv.show(null);
+    const o=await build(it,ctx.mat);if(me!==job)return;
+    const s=pv.show(o),n=x=>x<10?+x.toFixed(1):Math.round(x);                       // the model is Z-up, shown Y-up
+    $('pvm').textContent='';
+    const q=it.q||(ctx.items.length===1?ctx.qty:0);
+    $('pvi').textContent=[q&&'Make '+q,`${n(s.x)} × ${n(s.z)} × ${n(s.y)} mm`,it.p&&'laser cut'].filter(Boolean).join(' · ');
+  }catch(e){if(me===job)$('pvm').textContent="This model couldn't load. Check your connection and try again."}
+}
+async function openPart(ctx,items){
+  $('pvt').textContent=ctx.name;$('pvp').textContent=ctx.sub;$('pvc').replaceChildren();$('pvi').textContent='';$('pvd').style.display='none';$('pvm').textContent='Loading…';
+  const me=++job;if(pv)pv.show(null);
+  dlg.showModal();dlg.scrollTop=0;
+  try{ctx.items=await items()}catch(e){if(me===job)$('pvm').textContent="This model couldn't load. Check your connection and try again.";return}
+  if(me!==job||!dlg.open)return;
+  if(ctx.items.length>1)$('pvc').append(...ctx.items.map(it=>{const b=document.createElement('button');b.type='button';b._it=it;b.textContent=it.n+(it.q>1?' ×'+it.q:'');b.onclick=()=>pick(it,ctx);return b}));
+  pick(ctx.items[0],ctx);
+}
+$('pvx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()});
+dlg.addEventListener('close',()=>{if(!dlg.open)job++});
+function link(el,go){
+  const b=document.createElement('button');b.type='button';b.className='pv';b.title='See it in 3D';b.setAttribute('aria-haspopup','dialog');
+  b.append(...el.childNodes);el.append(b);b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go()});
+}
+document.querySelectorAll('tr[data-part]').forEach(tr=>{
+  const td=tr.querySelector('.pn'),name=td.textContent,m=tr.querySelector('.m').textContent,p=tr.closest('[data-proj]');
+  link(td,()=>openPart({name,sub:p.dataset.name+' · '+m,mat:m.split(' ')[0],qty:+tr.dataset.qty},async()=>{
+    const d=document.querySelector('#laptop-arm button[data-design][aria-pressed=true]').dataset.design;
+    return (await getParts())[tr.dataset.part].filter(x=>!x.d||x.d==d);
+  }));
+});
+document.querySelectorAll('[data-proj]').forEach(p=>{
+  const pic=p.querySelector('.pic'),quick=p.classList.contains('qcard');if(!pic.dataset.glb&&!quick)return;
+  link(p.querySelector('h3'),()=>openPart({name:p.dataset.name,sub:quick?'One print · PLA':'The whole build',mat:'PLA',qty:quick?1:0},async()=>[quick?{f:pic.dataset.stl}:{g:pic.dataset.glb}]));
+});
+
 // Weld vertices and use crease-angle normals so round parts look round, flat parts stay crisp
 function mergeSmooth(g){
   const pos=g.getAttribute('position');const n=pos.count;const nrm=new Float32Array(n*3);
@@ -707,8 +863,10 @@ function mergeSmooth(g){
   const key=i=>Math.round(pos.getX(i)*1e3)+','+Math.round(pos.getY(i)*1e3)+','+Math.round(pos.getZ(i)*1e3);
   const map=new Map();for(let i=0;i<n;i++){const k=key(i);(map.get(k)||map.set(k,[]).get(k)).push(i);}
   const cos=Math.cos(35*Math.PI/180);
-  for(let i=0;i<n;i++){const f=fn[(i/3)|0];const s=new THREE.Vector3();
-    for(const j of map.get(key(i))){const g2=fn[(j/3)|0];if(f.dot(g2)>=cos)s.add(g2);}
+  const memo=new Map();                                 // same corner + same facing = same answer, so big flat fans stay fast
+  for(let i=0;i<n;i++){const f=fn[(i/3)|0],k=key(i),mk=k+'|'+f.x.toFixed(3)+','+f.y.toFixed(3)+','+f.z.toFixed(3);let s=memo.get(mk);
+    if(s){nrm[i*3]=s.x;nrm[i*3+1]=s.y;nrm[i*3+2]=s.z;continue}s=new THREE.Vector3();memo.set(mk,s);
+    for(const j of map.get(k)){const g2=fn[(j/3)|0];if(f.dot(g2)>=cos)s.add(g2);}
     s.normalize();nrm[i*3]=s.x;nrm[i*3+1]=s.y;nrm[i*3+2]=s.z;}
   g.setAttribute('normal',new THREE.BufferAttribute(nrm,3));return g;
 }
