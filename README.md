@@ -1,6 +1,6 @@
 # Desk Setup
 
-All of my desk projects in one place. Each one is 3D printed, laser cut from 1/4″ wood, or both.
+All of my desk and bathroom projects in one place. Each one is 3D printed, laser cut from 1/4″ wood, or both.
 
 **Website:** https://luxry-xy.github.io/desk-setup/
 
@@ -20,12 +20,16 @@ The Laptop Arm comes in two designs and with 2, 3 or 4 arm sections, so the tota
 
 | Laptop Arm option | 3D prints (all projects) | Laser-cut pieces (all projects) | Sheets of 1/4″ wood |
 |---|---|---|---|
-| Design 1, 2 sections | **129** | **109** | 10 |
-| Design 1, 3 sections | 135 | 114 | 11 |
-| Design 1, 4 sections | 141 | 123 | 11 |
-| Design 2, 2 sections | **149** | **108** | 10 |
-| Design 2, 3 sections | 155 | 113 | 11 |
-| Design 2, 4 sections | 161 | 122 | 11 |
+| Design 1, 2 sections | **134** | **159** | 17 |
+| Design 1, 3 sections | 140 | 164 | 18 |
+| Design 1, 4 sections | 146 | 173 | 18 |
+| Design 2, 2 sections | **154** | **158** | 17 |
+| Design 2, 3 sections | 160 | 163 | 18 |
+| Design 2, 4 sections | 166 | 172 | 18 |
+
+The bathroom builds are 5 prints, 50 laser-cut pieces and 7 of those sheets. Their sheets are 36 × 24 in. The desk ones are 20 × 12 in and 12 × 24 in.
+
+**[Build list spreadsheet](desk-setup-build-list.xlsx):** the counts with a status for each project, plus what to test first. It doesn't list the bathroom prints.
 
 ## The projects
 
@@ -39,6 +43,9 @@ The Laptop Arm comes in two designs and with 2, 3 or 4 arm sections, so the tota
 | Gridfinity Drawer Bins | 62 (PLA) | 26 dividers, on 3 sheets | [`gridfinity/`](gridfinity/) | none |
 | Speed Champions Car Holders | 7 (PLA), one stand and one hanger | 0 | [`car-holders/`](car-holders/) | none |
 | Material Thingy | 0 | 47 (three 12 × 24″ sheets) | [`material-thingy/`](material-thingy/) | [material-thingy](https://github.com/luxry-xy/material-thingy) |
+| Under-Sink Tool Shelf | 0 | 16, on 3 sheets | [`bathroom/tool-shelf/`](bathroom/tool-shelf/) | none |
+| Shoe Rack + Clothes Cubby | 0 | 34, on 4 sheets | [`bathroom/shoe-rack-and-cubby/`](bathroom/shoe-rack-and-cubby/) | none |
+| Bathroom Organizers | 5 (PETG) | 0 | [`bathroom/prints/`](bathroom/prints/) | none |
 
 ### Per-project print and cut lists
 
@@ -78,6 +85,13 @@ The Laptop Arm comes in two designs and with 2, 3 or 4 arm sections, so the tota
 **Speed Champions Car Holders** (one stand and one hanger)
 - Print (7): base, height slide, tilt arm, angle key, hinge pin, tilting top, wall hanger. The `-line` files are the red accents, for a second color.
 
+**Bathroom builds** (build steps and settings in [`bathroom/`](bathroom/))
+- Tool shelf, laser cut (16): end panels ×2, shelves ×2, rails ×4, wedges ×8
+- Shoe rack, laser cut (16): end panels ×2, shelves ×2, rails ×4, wedges ×8
+- Clothes cubby, laser cut (18): end panels ×2, shelves ×2, rails ×4, dividers ×2, wedges ×8
+- Print (5): pole clip ×3, can and tube caddy ×1, sink caddy ×1
+- Check first: the laser cutter has to fit 36 × 24 in sheets, and the slots are made for 6 mm plywood
+
 ## More builds (not in the totals)
 
 - [Door Stopper Tip](https://github.com/luxry-xy/door-stopper): a printed replacement foot for a door stop
@@ -85,4 +99,4 @@ The Laptop Arm comes in two designs and with 2, 3 or 4 arm sections, so the tota
 
 ## How this repo is laid out
 
-`setup/` is the 3D setup page: `desk.glb` is the model and the JPGs are renders of it. `models/` holds the 3D models shown on the main page: the Laptop Arm (one per design and section count, made from the arm's own code) and the Monitor Arm. `laptop-arm/`, `pull-out-tray/` and `material-thingy/` are copies of each project's own repo, so their websites work inside this one. If you change a project in its own repo, copy the changes here too.
+`setup/` is the 3D setup page: `desk.glb` is the model and the JPGs are renders of it. `models/` holds the 3D models shown on the main page: the Laptop Arm (one per design and section count, made from the arm's own code), the Monitor Arm, the car holders and the bathroom builds. `laptop-arm/`, `pull-out-tray/` and `material-thingy/` are copies of each project's own repo, so their websites work inside this one. If you change a project in its own repo, copy the changes here too.
