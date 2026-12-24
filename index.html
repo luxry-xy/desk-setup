@@ -138,13 +138,13 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 <header>
   <div class="eyebrow"><img src="favicon.svg" alt="">luxry-xy · desk setup</div>
   <h1>Everything on my desk.</h1>
-  <p class="lede">Eight projects I designed: what to 3D print, what to laser cut, how many of each you need, and how they all fit together on two desks.</p>
+  <p class="lede">Eleven projects I designed for my desks and bathroom: what to 3D print, what to laser cut, how many of each you need, and how the desk ones all fit together.</p>
 
   <div class="totals">
-    <div class="tot g"><b><span id="t-done">0</span>/8</b><span>projects done</span></div>
-    <div class="tot p"><b id="t-print">129</b><span>3D prints</span></div>
-    <div class="tot l"><b id="t-laser">109</b><span>laser-cut pieces</span></div>
-    <div class="tot"><b id="t-sheets">10</b><span>sheets of 1/4″ wood</span></div>
+    <div class="tot g"><b><span id="t-done">0</span>/11</b><span>projects done</span></div>
+    <div class="tot p"><b id="t-print">134</b><span>3D prints</span></div>
+    <div class="tot l"><b id="t-laser">159</b><span>laser-cut pieces</span></div>
+    <div class="tot"><b id="t-sheets">17</b><span>sheets of 1/4″ wood</span></div>
   </div>
   <p class="note">Totals follow the Laptop Arm design and arm sections you pick. Tick parts off as you make them; your checkmarks are saved in this browser. Finish every part of a project and it moves to Completed.</p>
 
@@ -152,13 +152,14 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
     <a href="#together">See it together</a>
     <a href="#quick">One-print wonders</a>
     <a href="#builds">Full builds</a>
+    <a href="#bathroom">Bathroom builds</a>
     <a href="#completed-anchor">Completed</a>
   </nav>
 </header>
 
 <!-- ============ The whole setup ============ -->
 <h2 id="together">See it together <small>two desks, side by side</small></h2>
-<p class="sub">Every project below, placed in a 3D model of both desks. Look around, move both arms and slide the drawers open.</p>
+<p class="sub">Every desk project below, placed in a 3D model of both desks. Look around, move both arms and slide the drawers open.</p>
 <a class="hero3d" href="setup/"><img src="setup/overview.jpg" alt="3D render of a black desk, a drawer tower and a brown corner desk with all the projects in place"><span class="btn main">Open the 3D setup</span></a>
 
 <!-- ============ Quick prints ============ -->
@@ -393,7 +394,93 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
   </div>
 </section>
 </div>
-<p class="empty" id="todo-empty">Everything's built. Nice.</p>
+<p class="empty" id="todo-empty">Every desk build is done. Nice.</p>
+
+<!-- ============ Bathroom ============ -->
+<h2 id="bathroom">Bathroom builds <small>laser-cut shelves and small prints</small></h2>
+<p class="sub">Storage that wedges together and comes apart flat. Counted in the totals above.</p>
+<div id="bath-list">
+<section class="proj" id="tool-shelf" data-proj data-name="Under-Sink Tool Shelf" data-home="bath-list">
+  <div class="pic" data-glb="models/tool-shelf.glb" data-fit="1"><span class="hint">Drag to spin</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Under-Sink Tool Shelf</h3><p class="aka">Two levels, no glue or screws</p></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag l"><span data-count="l">16</span> laser cut</span></div>
+    </div>
+    <p class="desc">Heavy tools go low and hand tools go up top. Eight wedges lock it together, so it comes apart flat. It is 25.7 × 14 × 13.75 in.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="ts-panel"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>End panels</td><td><span class="m l">Laser</span></td><td>One left, one right</td></tr>
+      <tr data-part="ts-deck"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Shelves</td><td><span class="m l">Laser</span></td><td>The lower and upper levels</td></tr>
+      <tr data-part="ts-rail"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Rails</td><td><span class="m l">Laser</span></td><td>3 tall, plus 1 short one for the lower front</td></tr>
+      <tr data-part="ts-wedge"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Wedges</td><td><span class="m l">Laser</span></td><td>Cut one first to test the fit</td></tr>
+    </table>
+    <p class="warn">Uses 3 sheets of 36 × 24 in plywood, so check that your laser cutter fits them. Slots are made for 6 mm wood: measure your sheet before cutting.</p>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="bathroom/tool-shelf.zip" download>Download files (zip)</a>
+      <a class="btn" href="https://github.com/luxry-xy/desk-setup/tree/main/bathroom/tool-shelf">Single files</a>
+      <a class="btn" href="https://github.com/luxry-xy/desk-setup/tree/main/bathroom/#readme">How to build it</a>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="shoe-rack-cubby" data-proj data-name="Shoe Rack + Clothes Cubby" data-home="bath-list">
+  <div class="pic" data-glb="models/shoe-rack-cubby.glb" data-fit="1"><span class="hint">Drag to spin</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Shoe Rack + Clothes Cubby</h3><p class="aka">Two pieces that share sheets</p></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag l"><span data-count="l">34</span> laser cut</span></div>
+    </div>
+    <p class="desc">The rack holds four pairs, with slots in the shelves so damp shoes can dry. The cubby has six bays for folded clothes. Both use the same wedges as the tool shelf.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr><th colspan="5">Shoe rack</th></tr>
+      <tr data-part="sr-panel"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>End panels</td><td><span class="m l">Laser</span></td><td>One left, one right</td></tr>
+      <tr data-part="sr-deck"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Shelves</td><td><span class="m l">Laser</span></td><td>Slotted for air</td></tr>
+      <tr data-part="sr-rail"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Rails</td><td><span class="m l">Laser</span></td><td>All the same</td></tr>
+      <tr data-part="sr-wedge"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Wedges</td><td><span class="m l">Laser</span></td><td>Same part as the cubby’s</td></tr>
+      <tr><th colspan="5">Clothes cubby</th></tr>
+      <tr data-part="cc-panel"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>End panels</td><td><span class="m l">Laser</span></td><td>One left, one right</td></tr>
+      <tr data-part="cc-deck"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Shelves</td><td><span class="m l">Laser</span></td><td>About 33 in long</td></tr>
+      <tr data-part="cc-rail"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Rails</td><td><span class="m l">Laser</span></td><td>All the same</td></tr>
+      <tr data-part="cc-div"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Dividers</td><td><span class="m l">Laser</span></td><td>Make three bays on each level</td></tr>
+      <tr data-part="cc-wedge"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Wedges</td><td><span class="m l">Laser</span></td><td>Same part as the shoe rack’s</td></tr>
+    </table>
+    <p class="warn">Uses 4 sheets of 36 × 24 in plywood. The cubby shelves are about 33 in long, so they need a big laser cutter. Slots are made for 6 mm wood.</p>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="bathroom/shoe-rack-and-cubby.zip" download>Download files (zip)</a>
+      <a class="btn" href="https://github.com/luxry-xy/desk-setup/tree/main/bathroom/shoe-rack-and-cubby">Single files</a>
+      <a class="btn" href="https://github.com/luxry-xy/desk-setup/tree/main/bathroom/#readme">How to build it</a>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="bathroom-prints" data-proj data-name="Bathroom Organizers" data-home="bath-list">
+  <div class="pic" data-glb="models/bathroom-prints.glb" data-fit="1"><span class="hint">Drag to spin</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Bathroom Organizers</h3><p class="aka">Three small prints</p></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag p"><span data-count="p">5</span> prints</span></div>
+    </div>
+    <p class="desc">Clips that hold a duster pole or umbrella on the wall, a caddy for spray cans, caulk tubes and flashlights, and a sink caddy that drains.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="bp-clip"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Pole clips</td><td><span class="m p">PETG</span></td><td>Fit a 28 mm round pole. Screw into wood or wall anchors</td></tr>
+      <tr data-part="bp-can"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Can and tube caddy</td><td><span class="m p">PETG</span></td><td>Six bays, about 204 × 123 mm</td></tr>
+      <tr data-part="bp-sink"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Sink caddy</td><td><span class="m p">PETG</span></td><td>Toothbrushes, toothpaste and a comb</td></tr>
+    </table>
+    <p class="warn">Pole, can and tube sizes are estimates. Measure yours, and print one clip first as a fit test.</p>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="bathroom/prints.zip" download>Download files (zip)</a>
+      <a class="btn" href="https://github.com/luxry-xy/desk-setup/tree/main/bathroom/prints">Single files</a>
+      <a class="btn" href="https://github.com/luxry-xy/desk-setup/tree/main/bathroom/#readme">How to build it</a>
+    </div>
+  </div>
+</section>
+</div>
 
 <!-- ============ Completed ============ -->
 <div id="completed-anchor"></div>
@@ -404,7 +491,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 </section>
 
 <h2>More builds</h2>
-<p class="sub">Not part of the desk, so they're not in the totals above.</p>
+<p class="sub">Separate projects, so they're not in the totals above.</p>
 <div class="more">
   <a class="mini" href="https://luxry-xy.github.io/door-stopper/" target="_blank" rel="noopener">
     <img src="https://luxry-xy.github.io/door-stopper/photos/final-installed.jpg" alt="Printed door stopper tip">
@@ -417,6 +504,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 </div>
 
 <footer>
+  <a href="desk-setup-build-list.xlsx" download>Download the build list spreadsheet</a><br>
   Most of these were designed in Onshape · laser cut on 1/4″ plywood · printed in PLA, PETG and TPU.<br>
   Source for this page: <a href="https://github.com/luxry-xy/desk-setup" target="_blank" rel="noopener">github.com/luxry-xy/desk-setup</a>
 </footer>
@@ -526,7 +614,7 @@ const Confetti=(()=>{
     arm.querySelectorAll('tr[data-qn]').forEach(el=>el.querySelector('.q').textContent=el.dataset.qn.split(',')[N-2]);
     arm.querySelectorAll('[data-design]:is(button)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.design===D));
     arm.querySelectorAll('button[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===N));
-    document.getElementById('t-sheets').textContent=SHEETS[N]+6;
+    document.getElementById('t-sheets').textContent=SHEETS[N]+13;
     try{localStorage.setItem(DKEY,D);localStorage.setItem(DKEY+'-n',N)}catch(e){}
     const pic=arm.querySelector('.pic');pic.dataset.glb='models/arm-d'+D+'-n'+N+'.glb';
     pic.dispatchEvent(new Event('modelchange'));
@@ -590,7 +678,7 @@ function view(box){
       new GLTFLoader().load(box.dataset.glb,g=>{
         const o=g.scene;o.rotation.x=-Math.PI/2;           // model is Z-up
         const holder=new THREE.Group();holder.add(o);holder.updateMatrixWorld(true);
-        scene.add(holder);current=holder;fit=()=>frame(cam,ctl,holder,.68);fit();
+        scene.add(holder);current=holder;fit=()=>frame(cam,ctl,holder,+box.dataset.fit||.68);fit();
       });
     }else{
       new STLLoader().load(box.dataset.stl,g=>{
