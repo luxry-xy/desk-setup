@@ -1,0 +1,317 @@
+[
+ {
+  "name": "Desk clamp",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Light grey",
+  "size": [
+   106,
+   71,
+   62
+  ],
+  "grams": 156,
+  "supports": "Yes, under the socket",
+  "note": "Holds everything. 6 walls, 50% gyroid.",
+  "file": "print/MA_PETG_Desk-clamp_print-x1.stl"
+ },
+ {
+  "name": "Clamp pressure pad",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Light grey",
+  "size": [
+   36,
+   36,
+   6
+  ],
+  "grams": 5,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Clamp-pressure-pad_print-x1.stl"
+ },
+ {
+  "name": "Clamp pad grip",
+  "mat": "TPU",
+  "qty": 1,
+  "color": "Red",
+  "size": [
+   34,
+   34,
+   1
+  ],
+  "grams": 1,
+  "supports": "No",
+  "note": "100% infill, slow (20 mm/s).",
+  "file": "print/MA_TPU_Clamp-pad-grip_print-x1.stl"
+ },
+ {
+  "name": "Clamp knob",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Black",
+  "size": [
+   48,
+   48,
+   14
+  ],
+  "grams": 18,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Clamp-knob_print-x1.stl"
+ },
+ {
+  "name": "Socket bolt knob",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Black",
+  "size": [
+   24,
+   24,
+   12
+  ],
+  "grams": 3,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Socket-bolt-knob_print-x1.stl"
+ },
+ {
+  "name": "Pole, lower",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Light grey",
+  "size": [
+   40,
+   40,
+   219
+  ],
+  "grams": 105,
+  "supports": "No",
+  "note": "Upright. 5 walls, 40% gyroid.",
+  "file": "print/MA_PETG_Pole-lower_print-x1.stl"
+ },
+ {
+  "name": "Pole, upper",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Light grey",
+  "size": [
+   40,
+   40,
+   230
+  ],
+  "grams": 113,
+  "supports": "No",
+  "note": "Upright, spigot up. 5 walls, 40% gyroid.",
+  "file": "print/MA_PETG_Pole-upper_print-x1.stl"
+ },
+ {
+  "name": "Pole cap",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Black",
+  "size": [
+   40,
+   40,
+   13
+  ],
+  "grams": 8,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Pole-cap_print-x1.stl"
+ },
+ {
+  "name": "Stop collar",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Red",
+  "size": [
+   72,
+   60,
+   26
+  ],
+  "grams": 33,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Stop-collar_print-x1.stl"
+ },
+ {
+  "name": "Stop collar knob",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Black",
+  "size": [
+   24,
+   24,
+   12
+  ],
+  "grams": 3,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Stop-collar-knob_print-x1.stl"
+ },
+ {
+  "name": "Arm collar + link 1",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Light grey",
+  "size": [
+   74,
+   186,
+   60
+  ],
+  "grams": 166,
+  "supports": "Yes, under link 1",
+  "note": "Carries the TV's weight. 6 walls, 50% gyroid.",
+  "file": "print/MA_PETG_Arm-collar-and-link-1_print-x1.stl"
+ },
+ {
+  "name": "Collar knob",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Black",
+  "size": [
+   32,
+   32,
+   14
+  ],
+  "grams": 7,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Collar-knob_print-x1.stl"
+ },
+ {
+  "name": "Link 2",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Light grey",
+  "size": [
+   50,
+   160,
+   18
+  ],
+  "grams": 101,
+  "supports": "No",
+  "note": "6 walls, 50% gyroid.",
+  "file": "print/MA_PETG_Link-2_print-x1.stl"
+ },
+ {
+  "name": "Elbow knob",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Black",
+  "size": [
+   32,
+   32,
+   13
+  ],
+  "grams": 7,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Elbow-knob_print-x1.stl"
+ },
+ {
+  "name": "Elbow friction washer",
+  "mat": "TPU",
+  "qty": 1,
+  "color": "Red",
+  "size": [
+   40,
+   40,
+   1
+  ],
+  "grams": 1,
+  "supports": "No",
+  "note": "100% infill, slow (20 mm/s).",
+  "file": "print/MA_TPU_Elbow-friction-washer_print-x1.stl"
+ },
+ {
+  "name": "Tilt head",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Light grey",
+  "size": [
+   50,
+   89,
+   36
+  ],
+  "grams": 49,
+  "supports": "Yes, under the hinge cheeks",
+  "note": "6 walls, 50% gyroid.",
+  "file": "print/MA_PETG_Tilt-head_print-x1.stl"
+ },
+ {
+  "name": "Head knob",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Black",
+  "size": [
+   32,
+   32,
+   13
+  ],
+  "grams": 7,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Head-knob_print-x1.stl"
+ },
+ {
+  "name": "Head friction washer",
+  "mat": "TPU",
+  "qty": 1,
+  "color": "Red",
+  "size": [
+   40,
+   40,
+   1
+  ],
+  "grams": 1,
+  "supports": "No",
+  "note": "100% infill, slow (20 mm/s).",
+  "file": "print/MA_TPU_Head-friction-washer_print-x1.stl"
+ },
+ {
+  "name": "Tilt knob",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Black",
+  "size": [
+   32,
+   32,
+   14
+  ],
+  "grams": 7,
+  "supports": "No",
+  "note": "4 walls, 30% infill.",
+  "file": "print/MA_PETG_Tilt-knob_print-x1.stl"
+ },
+ {
+  "name": "Tilt friction washer",
+  "mat": "TPU",
+  "qty": 2,
+  "color": "Red",
+  "size": [
+   24,
+   24,
+   1
+  ],
+  "grams": 1,
+  "supports": "No",
+  "note": "100% infill, slow (20 mm/s).",
+  "file": "print/MA_TPU_Tilt-friction-washer_print-x2.stl"
+ },
+ {
+  "name": "VESA plate",
+  "mat": "PETG",
+  "qty": 1,
+  "color": "Light grey",
+  "size": [
+   100,
+   100,
+   38
+  ],
+  "grams": 76,
+  "supports": "Yes, under the tongue",
+  "note": "Plate flat on the bed. 5 walls, 50% gyroid.",
+  "file": "print/MA_PETG_VESA-plate_print-x1.stl"
+ }
+]

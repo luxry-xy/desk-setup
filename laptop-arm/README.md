@@ -4,7 +4,11 @@
 
 [![Click to open the interactive 3D model](docs/preview.png)](https://luxry-xy.github.io/laptop-arm/)
 
-Resize it, move the arm in 3D, press **Start** to watch it go from arm mode to mini desk, click through the assembly steps, and download every part to laser cut or 3D print.
+Resize it, move the arm in 3D, press **Start** to watch it go from arm mode to mini desk, play the step-by-step assembly animation, and download every part to laser cut or 3D print.
+
+**Two versions of each design:** *Free*, 3D printed top to bottom (printed threaded pins and knobs, nothing to buy, lighter laptops), or *Paid*, with store-bought steel bolts, laser-cut plywood and glue (stronger). Switch on the website.
+
+**Assembly videos:** [Design 1](files/video/Assembly_Design-1.mp4) · [Design 2](files/video/Assembly_Design-2.mp4)
 
 ---
 

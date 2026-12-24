@@ -1,5 +1,5 @@
 // Live checks for the chosen sizes. Rough engineering estimates, written for a student builder.
-import { K, LIMITS, polyArea, bbox, laserParts, bumperQuarter, lengths } from "./geom.js";
+import { K, LIMITS, polyArea, bbox, laserParts, bumperQuarter, lengths, freeBoardParts } from "./geom.js";
 
 const G = 9.81, RHO = 680e-9;            // birch plywood, kg per mm³
 const fmt = (x, d = 1) => Number(x).toFixed(d);
@@ -7,6 +7,9 @@ const fmt = (x, d = 1) => Number(x).toFixed(d);
 // Hand-tight M8 knob (about 2.5 N·m on a 40 mm knob) clamps roughly 1.5 kN.
 // Two rubber-washer faces per bolt, two bolts per joint, μ ≈ 0.45, effective radius ≈ 7.5 mm.
 export const JOINT_HOLD = 2 * 2 * 0.45 * 1560 * 0.0075;   // ≈ 21 N·m per joint
+// Free version: printed Ø12 pin + printed Ø40 knob. ~2.5 N·m by hand with plastic-on-plastic threads (K ≈ 0.3) clamps
+// about 700 N; the TPU washers' effective radius is ≈ 9.6 mm. Roughly half the steel version, and PETG creeps, so re-tighten now and then.
+export const JOINT_HOLD_FREE = 2 * 2 * 0.45 * 700 * 0.0096;   // ≈ 12 N·m per joint
 
 export function runChecks(info, P) {
   const out = [];
@@ -26,9 +29,10 @@ export function runChecks(info, P) {
   const momentAt = (L) => { let x = 0, M = 0; L.forEach((Li, i) => { M += (mass.arm[i] * Li / Ls[i]) * (x + Li / 2) / 1000; x += Li; }); return G * (M + load * (x / 1000 + wb)); };
   const Msh = momentAt(Ls);
   const reach = Ls.reduce((a, b) => a + b, 0) + WB;
-  const sf = JOINT_HOLD / Msh;
+  const FREE = !!info.free, HOLD = FREE ? JOINT_HOLD_FREE : JOINT_HOLD;
+  const sf = HOLD / Msh;
   const res = { Msh, sf, mass, reach };
-  const shoulderSF = (L) => JOINT_HOLD / momentAt(L);
+  const shoulderSF = (L) => HOLD / momentAt(L);
   const TARGET = 1.75;
   const keys = Ls.map((_, i) => "L" + (i + 1));
   const fixShoulder = (edited) => {
@@ -53,8 +57,14 @@ export function runChecks(info, P) {
   const fixedShoulder = fixShoulder;
 
   // 1. holding power at the shoulder
-  const loadTxt = `${N} arm sections, ${Math.round(reach - WB)} mm long, straight out with a ${fmt(P.kg)} kg laptop: about ${fmt(Msh)} N·m on the shoulder. Two hand-tight knobs hold roughly ${fmt(JOINT_HOLD, 0)} N·m (≈${fmt(sf)}× margin).`;
-  if (sf >= 1.7) add("ok", "Shoulder holds the load", loadTxt);
+  // heaviest laptop this arm holds with a 1.7× margin, straight out
+  const kgMax = Math.max(0, (HOLD / 1.7 / G - (momentAt(Ls) / G - load * (reach / 1000))) / (reach / 1000) - mass.tray);
+  const loadTxt = `${N} arm sections, ${Math.round(reach - WB)} mm long, straight out with a ${fmt(P.kg)} kg laptop: about ${fmt(Msh)} N·m on the shoulder. Two hand-tight ${FREE ? "printed knobs" : "knobs"} hold roughly ${fmt(HOLD, 0)} N·m (≈${fmt(sf)}× margin).` +
+    (FREE ? ` In the free version this arm holds up to about ${fmt(kgMax)} kg straight out.` : "");
+  res.kgMax = kgMax;
+  // free version: the weight limit is the trade-off you chose, so the arm is only shortened when you press the button
+  if (FREE) { if (sf >= 1.7) add("ok", "Shoulder holds the load", loadTxt); else { add(sf >= 1 ? "warn" : "stop", sf >= 1 ? "Heavy for the printed joints" : "Too heavy for the printed joints", loadTxt + " Use a lighter laptop or tablet, keep the arm raised, or shorten it.", fixShoulder); out.at(-1).manual = "Shorten the arm for me"; } }
+  else if (sf >= 1.7) add("ok", "Shoulder holds the load", loadTxt);
   else if (sf >= 1.25) add("warn", "Shoulder is near its limit", loadTxt + " Tighten firmly, avoid reaching fully out flat, or shorten the arm.", fixedShoulder);
   else add("stop", "Shoulder will likely sag", loadTxt + " Shorten the arm, use a lighter laptop, or keep the arm raised (it gets much easier the more upright the lower arm is).", fixShoulder);
 
@@ -63,19 +73,21 @@ export function runChecks(info, P) {
   if (N > 2) add("info", `${N}-section arm`, `More sections let you reach further with parts that fit your laser bed, but every extra joint is another knob pair to tighten and another place that can sag. The tray stays level only when the angles add up to zero, so you'll adjust ${N + 1} joints instead of 3.`);
   if (armMax > 300) add("warn", "Long arm sections", `At ${fmt(armMax, 0)} mm the plywood arms bounce more when you type. Use Baltic birch and check for any wobble before trusting it.`);
   // flex estimate (cantilever, both arms, E ≈ 9 GPa)
-  const I = 2 * (12.7 * 30 ** 3) / 12, E = 9000, Lmm = reach - WB;
+  const I = 2 * (12.7 * 30 ** 3) / 12, E = FREE ? 1800 : 9000, Lmm = reach - WB;   // printed PETG at 40% infill is far floppier than birch
   const flex = (load * G * Lmm ** 3) / (3 * E * I);
   if (flex > 4) add("warn", "Tray will bounce", `Estimated flex at the tray is about ${fmt(flex)} mm with the arm flat out (plus any play in the joints).`);
 
   // 3. shelf / clamp
   const Mshelf = Msh + G * load * 0.05;
   add(Mshelf > 16 ? "warn" : "info", "Shelf must be fixed down", `The clamp pushes about ${fmt(Mshelf)} N·m into the shelf, like hanging ${fmt(Mshelf / (G * 0.1))} kg on the front edge 10 cm out. Shelves sitting loose on pins can tip: screw the shelf down or use a solid desk edge.`);
-  if (P.B > 25) add("warn", "Thick shelf", "For a board over 25 mm use an M6 × 50 clamp screw instead of M6 × 40.");
+  if (P.B > 25) add("warn", "Thick shelf", FREE ? "The printed clamp screw reaches boards up to about 30 mm. Past that, scale the screw's length up in your slicer (Z only)." : "For a board over 25 mm use an M6 × 50 clamp screw instead of M6 × 40.");
 
-  // 4. laser bed fit
-  const bedLong = Math.max(P.bedW, P.bedH) - 10, bedShort = Math.min(P.bedW, P.bedH) - 10;
-  const tooBig = laserParts(info).filter((t) => { const b = bbox(t.poly); return Math.max(b.w, b.h) > bedLong || Math.min(b.w, b.h) > bedShort; });
-  if (tooBig.length) add("stop", "Part bigger than your laser bed", `${tooBig.map((t) => t.name).join(", ")} won't fit a ${fmt(P.bedW, 0)} × ${fmt(P.bedH, 0)} mm bed. Make it smaller or use a bigger laser.`, () => {
+  // 4. bed fit: the laser bed for the store-bought version, the print bed for the free version
+  const bedLong = FREE ? P.printBed - 6 : Math.max(P.bedW, P.bedH) - 10, bedShort = FREE ? P.printBed - 6 : Math.min(P.bedW, P.bedH) - 10;
+  const tooBig = (FREE ? freeBoardParts(info, P) : laserParts(info)).filter((t) => {
+    const b = bbox(FREE ? t.slabs.flatMap((s) => s.poly) : t.poly); return Math.max(b.w, b.h) > bedLong || Math.min(b.w, b.h) > bedShort; })
+    .map((t) => ({ ...t, id: t.id.replace(/_\d+$/, ""), section: t.section || (/^(core|inner|outer|rung)(\d)/.exec(t.id) || [])[2] }));
+  if (tooBig.length) add("stop", FREE ? "Part bigger than your print bed" : "Part bigger than your laser bed", `${[...new Set(tooBig.map((t) => t.name))].join(", ")} won't fit a ${FREE ? `${fmt(P.printBed, 0)} mm print` : `${fmt(P.bedW, 0)} × ${fmt(P.bedH, 0)} mm`} bed. ${FREE ? "Wide parts are split automatically; parts that are too deep or too long can't be." : "Make it smaller or use a bigger laser."}`, () => {
     const ch = {}, ids = new Set(tooBig.map((t) => t.id)), fl = (x) => Math.floor(x);
     // arm pieces too long: add another arm section (same total reach), or shorten once there are 4
     const longSec = tooBig.filter((t) => t.section);
@@ -86,11 +98,13 @@ export function runChecks(info, P) {
       else for (const t of longSec) ch["L" + t.section] = maxL;
     }
     if (["trayPlate", "backRail", "baseBrace", "rail", "baseSide", "leg"].some((i) => ids.has(i))) {
-      if (P.W > bedLong - 2) ch.W = fl(bedLong - 2);
+      if (!FREE && P.W > bedLong - 2) ch.W = fl(bedLong - 2);
       if (P.D > bedShort - 2) ch.D = fl(bedShort - 2);
       if (ids.has("baseSide") && P.H > bedShort - 4) ch.H = fl(bedShort - 4);
     }
-    return { changes: ch, why: ch.N ? "so every arm piece fits your laser bed (same reach, more sections)" : "so every part fits your laser bed" };
+    const bedName = FREE ? "print bed" : "laser bed";
+    if (FREE && ids.has("clamp") && P.B > 40) ch.B = 40;
+    return { changes: ch, why: ch.N ? `so every arm piece fits your ${bedName} (same reach, more sections)` : `so every part fits your ${bedName}` };
   });
   // printer bed fit (bumper quarters are made to the tray size)
   const q = bumperQuarter(P, false);
@@ -124,8 +138,10 @@ export function runChecks(info, P) {
   // 7. desk height
   if (P.H < 120) add("info", "Low mini desk", "Under about 12 cm there's little room for your hands or a mouse under the screen. Fine on a bed or lap.");
   if (P.H > 190) add("warn", "Tall mini desk", "Over about 19 cm the legs get tippy sideways. Keep the laptop centred and don't lean on it.");
-  // 8. plywood thickness
-  if (Math.abs(P.T - 6.35) > 0.3) add("info", "Plywood thickness changed", `Slots and tabs are sized for ${fmt(P.T, 2)} mm plywood. Cut a test fin tab first. Bolt lengths stay the same down to about 5.5 mm.`);
+  // 8. free version
+  if (FREE) add("info", "Print-only version", `No bolts, plywood or glue: printed threaded pins and knobs hold every joint. The trade-offs: about half the holding power of steel bolts (this arm: up to ${fmt(kgMax)} kg straight out), more bounce, and PETG slowly relaxes, so re-snug the knobs every week or two. Print arms and clamp in PETG with 5 walls and 40% infill, pins and knobs at 100%.`);
+  // 9. plywood thickness
+  if (!FREE && Math.abs(P.T - 6.35) > 0.3) add("info", "Plywood thickness changed", `Slots and tabs are sized for ${fmt(P.T, 2)} mm plywood. Cut a test fin tab first. Bolt lengths stay the same down to about 5.5 mm.`);
   res.list = out;
   return res;
 }

@@ -84,7 +84,11 @@ export const CATALOG = {
   cradleFront: { name: "HDMI cradle front", kind: "laser", optional: true, note: "Optional. Lips hold the hub; ports stay open on top." },
 
   knobM8:   { name: "Knob, M8", kind: "print", mat: "PETG", qty: 7, file: "PETG_Knob-M8_print-x7.stl", size: "Ø40 × 14", note: "Swivel + shoulder, elbow and wrist on both arms. An M8 nut presses into the hex pocket." },
-  knobM6:   { name: "Knob, M6", kind: "print", mat: "PETG", qty: 1, file: "PETG_Knob-M6_print-x1.stl", size: "Ø36 × 14", note: "Clamp screw. The M6 bolt head presses into the hex pocket." },
+  knobM6:   { name: "Clamp knob, M6 (round grip)", kind: "print", mat: "PETG", qty: 1, file: "PETG_Knob-M6_print-x1.stl", size: "Ø50 × 16", note: "Round knob with 30 fine ridges, so you can spin it with a thumb from any side. The M6 bolt head presses into the hex pocket. Print pocket side up." },
+  clampPad: { name: "Clamp pressure pad", kind: "print", mat: "PETG", qty: 1, file: "PETG_Clamp-pressure-pad_print-x1.stl", size: "44 × 40 × 20", note: "The screw pushes this up against the shelf instead of digging in with its tip. Its side walls wrap the clamp's bottom bar so it can't spin or fall out. Print plate side down." },
+  padGrip:  { name: "Clamp pad grip", kind: "print", mat: "TPU", qty: 1, file: "TPU_Clamp-pad-grip_print-x1.stl", size: "42 × 38 × 1.5", note: "Glue on top of the pressure pad. A scrap of rubber or cork works too." },
+  washerM8: { name: "Joint washer, M8 (rubber)", kind: "print", mat: "TPU", qty: 12, file: "TPU_Washer-M8_print-x1.stl", size: "Ø20 × 1", note: "The friction washers that make the joints hold. Two on each side of every joint. Or buy rubber/cork ones." },
+  washerM5: { name: "Hinge washer, M5 (rubber)", kind: "print", mat: "TPU", qty: 8, d: 2, file: "TPU_Washer-M5_print-x1.stl", size: "Ø14 × 1", note: "Two at each leg hinge. Or buy rubber ones." },
   yoke:     { name: "Swivel yoke (twin)", kind: "print", mat: "PETG", qty: 1, file: "PETG_Swivel-yoke-twin_print-x1.stl", size: "137 × 50 × 63", note: "Carries both lower arms. Print disk-side down." },
   bumper:   { name: "Edge bumper quarter", kind: "print", mat: "TPU", qty: 2, gen: "bumper", note: "Wraps the tray edge. Made to your tray size." },
   bumperM:  { name: "Edge bumper quarter (mirrored)", kind: "print", mat: "TPU", qty: 2, gen: "bumperM", note: "The other two corners." },
@@ -92,6 +96,22 @@ export const CATALOG = {
   knobM5:   { name: "Knob, M5", kind: "print", mat: "PETG", qty: 4, d: 2, file: "PETG_Knob-M5_print-x4.stl", size: "Ø24 × 14", note: "Friction knob on each leg hinge." },
   knuckle:  { name: "Leg hinge knuckle", kind: "print", mat: "PETG", qty: 4, d: 2, file: "PETG_Leg-hinge-knuckle_print-x4.stl", size: "Ø18 × 16", note: "Glue onto the leg top tabs. Print standing up." },
   bracket:  { name: "Leg hinge bracket", kind: "print", mat: "PETG", qty: 2, d: 2, file: "PETG_Leg-hinge-bracket_print-x2.stl", size: "28 × 28 × 40", note: "Bolts under the tray. The outer wall stops the leg at straight down." },
+  // ----- free (print-only) version: hardware and the parts whose holes change; static files in files/free -----
+  fPin:       { name: "Joint pin (threaded)", kind: "fprint", mat: "PETG", file: "Free_PETG_Joint-pin_print-xN.stl", size: "Ø22 × 45", note: "Replaces the M8 bolts. Print standing on its head, 0.16 mm layers, 4 walls, 100% infill." },
+  fSwivelPin: { name: "Swivel pin (countersunk)", kind: "fprint", mat: "PETG", file: "Free_PETG_Swivel-pin_print-x1.stl", size: "Ø21 × 46", note: "Sits flush in the yoke. Print head down, 100% infill." },
+  fKnob:      { name: "Knob (threaded)", kind: "fprint", mat: "PETG", file: "Free_PETG_Knob-12_print-xN.stl", size: "Ø40 × 14", note: "Screws straight onto the pins, no nut needed." },
+  fWasher:    { name: "Washer (PETG)", kind: "fprint", mat: "PETG", file: "Free_PETG_Washer-12_print-xN.stl", size: "Ø24 × 2", note: "Replaces the steel washers: under every pin head and knob." },
+  fWasherT:   { name: "Friction washer (TPU)", kind: "fprint", mat: "TPU", file: "Free_TPU_Washer-12_print-xN.stl", size: "Ø24 × 1.2", note: "Two on each side of every joint. These are what make the joints hold." },
+  fClampScrew:{ name: "Clamp screw with knob", kind: "fprint", mat: "PETG", file: "Free_PETG_Clamp-screw_print-x1.stl", size: "Ø50 × 60", note: "Knob and threaded shaft in one piece. Print knob down so the thread prints vertical." },
+  fBlock:     { name: "Clamp screw block", kind: "fprint", mat: "PETG", file: "Free_PETG_Clamp-screw-block_print-x1.stl", size: "38 × 30 × 20", note: "Slides sideways into the window in the clamp's bottom bar. The clamp screw threads through it." },
+  fYoke:      { name: "Swivel yoke (twin)", kind: "fprint", mat: "PETG", file: "Free_PETG_Swivel-yoke-twin_print-x1.stl", size: "137 × 50 × 63", note: "Same yoke with Ø12 holes for the printed pins. Print disk-side down." },
+  fPinS:      { name: "Hinge pin (threaded)", kind: "fprint", mat: "PETG", d: 2, file: "Free_D2_PETG_Hinge-pin_print-x4.stl", size: "Ø17 × 39", note: "Replaces the M5 bolts on the leg hinges." },
+  fKnobS:     { name: "Hinge knob (threaded)", kind: "fprint", mat: "PETG", d: 2, file: "Free_D2_PETG_Knob-10_print-x4.stl", size: "Ø28 × 14", note: "Friction knob on each leg hinge." },
+  fWasherTS:  { name: "Hinge washer (TPU)", kind: "fprint", mat: "TPU", d: 2, file: "Free_D2_TPU_Washer-10_print-x8.stl", size: "Ø16 × 1.2", note: "Two at each leg hinge." },
+  fPeg:       { name: "Bracket peg", kind: "fprint", mat: "PETG", d: 2, file: "Free_D2_PETG_Bracket-peg_print-x8.stl", size: "Ø4 × 13", note: "Replaces the M3 screws: press through the bracket into the tray." },
+  fKnuckle:   { name: "Leg hinge knuckle", kind: "fprint", mat: "PETG", d: 2, file: "Free_D2_PETG_Leg-hinge-knuckle_print-x4.stl", size: "Ø18 × 16", note: "Tight slot: the leg tab presses in. Print standing up." },
+  fBracket:   { name: "Leg hinge bracket", kind: "fprint", mat: "PETG", d: 2, file: "Free_D2_PETG_Leg-hinge-bracket_print-x2.stl", size: "28 × 28 × 40", note: "Pegs under the tray." },
+  fBracketM:  { name: "Leg hinge bracket (mirrored)", kind: "fprint", mat: "PETG", d: 2, file: "Free_D2_PETG_Leg-hinge-bracket-MIRRORED_print-x2.stl", size: "28 × 28 × 40", note: "For the other side." },
   bracketM: { name: "Leg hinge bracket (mirrored)", kind: "print", mat: "PETG", qty: 2, d: 2, file: "PETG_Leg-hinge-bracket-MIRRORED_print-x2.stl", size: "28 × 28 × 40", note: "For the other side." },
 };
 
@@ -110,42 +130,82 @@ export function build(design, P) {
   const SLOT = T + C, ZS = JAW + 48, P1 = SWY, P3 = J[N], TY = P3 + WB, TZ = ZS + ZP;
   const finStraddle = N % 2 === 1;      // odd number of sections: the fins sit outside the last section instead of inside
   const out = [];   // instances
-  const info = { ZS, P1, P3, J, N, TY, TZ, design, finStraddle, notes: [] };
+  const FREE = P.mode === "free";   // print-only version: printed threaded pins replace the bolts, every board part is printed
+  const HR8 = FREE ? 6.2 : 4.2, HR5 = FREE ? 5.2 : 2.65, PEG = FREE ? 2.1 : 1.7;   // hole radii: joint pins, hinge pins, bracket screws/pegs
+  const info = { ZS, P1, P3, J, N, TY, TZ, design, finStraddle, free: FREE, notes: [] };
   const part = (tpl, tag, group, pl, adds, cuts, depth, color, meta) => {
     const poly = shape(adds, cuts);
+    if (FREE && (color === "wood" || color === "wood2")) color = color === "wood" ? "print" : "print2";   // printed board parts: light grey PETG
     out.push({ tpl, tag, group, plane: pl, poly, depth, color, meta });
   };
   // hardware helpers
-  const washer = (tag, group, o, n, od, id, t, col) => part(null, tag, group, axisPlane(o, n), [circ(0, 0, od / 2, 20)], [circ(0, 0, id / 2, 14)], t, col);
+  const washer0 = (tag, group, o, n, od, id, t, col, tpl = null) => part(tpl, tag, group, axisPlane(o, n), [circ(0, 0, od / 2, 20)], [circ(0, 0, id / 2, 14)], t, col);
+  const washer = (tag, group, o, n, od, id, t, col, tpl = null) => {
+    if (!FREE) return washer0(tag, group, o, n, od, id, t, col, tpl);
+    // printed: PETG washers in place of steel, TPU friction washers sized for the printed pins
+    const small = id < 6;
+    if (col === "steel") return washer0(tag, group, o, n, 24, 12.8, 2, "petg", "fWasher");
+    return washer0(tag, group, o, n, small ? 16 : 24, small ? 10.8 : 12.8, 1.2, "rubber", small ? "fWasherTS" : "fWasherT");
+  };
   const bolt = (tag, group, o, n, len, dia, af, ht) => {
+    if (FREE) {
+      // printed threaded pin: round head + Ø12 (Ø10 on the leg hinges) shaft
+      const d = dia === 5 ? 10 : 12, hr = dia === 5 ? 8.5 : 11, tpl = dia === 5 ? "fPinS" : len === 45 ? "fSwivelPin" : "fPin";
+      if (ht > 0.1) part(null, tag, group, axisPlane(add3(o, n, -ht), n), [circ(0, 0, hr, 28)], [], ht, "petg");
+      part(tpl, tag, group, axisPlane(o, n), [circ(0, 0, d / 2, 20)], [], len, "petg");
+      return;
+    }
     part(null, tag, group, axisPlane(add3(o, n, -ht), n), [hexa(0, 0, af / Math.sqrt(3))], [], ht, "steel");
     part(null, tag, group, axisPlane(o, n), [circ(0, 0, dia / 2, 14)], [], len, "steel");
   };
+  // clamp knob: round Ø50 with 30 fine ridges, hex pocket on the side facing the clamp
+  const gripKnob = (tpl, tag, group, o, n, af, hole) => {
+    const ridges = Array.from({ length: 30 }, (_, i) => circ(25.4 * Math.cos((i * 12 * Math.PI) / 180), 25.4 * Math.sin((i * 12 * Math.PI) / 180), 1.6, 12));
+    part(tpl, tag, group, axisPlane(o, n), [circ(0, 0, 25, 60)], [...ridges, ...(af ? [hexa(0, 0, af / Math.sqrt(3) + 0.1)] : [])], 8, "dark");
+    part(null, tag, group, axisPlane(add3(o, n, 8), n), [circ(0, 0, 25, 60)], [...ridges, ...(hole ? [circ(0, 0, hole / 2, 16)] : [])], 8, "dark");
+  };
   const knob = (tpl, tag, group, o, n, af, hole, rad) => {
+    if (FREE) { tpl = rad > 15 ? "fKnob" : "fKnobS"; hole = rad > 15 ? 12.8 : 10.8; rad = rad > 15 ? 20 : 14; af = 0; }
     const cuts = [0, 1, 2, 3, 4, 5].map((j) => circ((rad + 1) * Math.cos((j * Math.PI) / 3), (rad + 1) * Math.sin((j * Math.PI) / 3), rad / 4, 16));
-    part(tpl, tag, group, axisPlane(o, n), [circ(0, 0, rad, 36)], [...cuts, hexa(0, 0, af / Math.sqrt(3) + 0.1)], 7, "dark");
+    part(tpl, tag, group, axisPlane(o, n), [circ(0, 0, rad, 36)], [...cuts, af ? hexa(0, 0, af / Math.sqrt(3) + 0.1) : circ(0, 0, hole / 2, 16)], 7, "dark");
     part(null, tag, group, axisPlane(add3(o, n, 7), n), [circ(0, 0, rad, 36)], [...cuts, circ(0, 0, hole / 2, 16)], 7, "dark");
   };
 
   // ----- clamp -----
   { const n = 6, J = 155, front = SWY + 25;
+    // free version: the bottom bar is 12 mm taller and has a window for the printed screw block (its thread prints vertical)
+    const BB = FREE ? 32 : 20, bz = -B - 12 - BB / 2, win = FREE ? rect(-45, -B - 26.2, 30.4, 20.4) : null;
     for (let k = 0; k < n; k++) {
       const inner = k === n / 2 - 1 || k === n / 2;
-      const cuts = inner ? [rect(SWY, JAW / 2, 8.5, JAW + 2), rect(-45, -B - 22, 6.6, 22), rect(-45, -B - 22, 10.4, 5.4)] : [];
+      const cuts = FREE ? [...(inner ? [rect(SWY, JAW / 2, 12.6, JAW + 2), rect(-45, bz, 12.6, BB + 2)] : []), win]
+        : inner ? [rect(SWY, JAW / 2, 8.5, JAW + 2), rect(-45, -B - 22, 6.6, 22), rect(-45, -B - 22, 10.4, 5.4)] : [];
       part(inner ? "clampInner" : "clampOuter", "clamp", "clamp", pX(-n * T / 2 + k * T),
-        [rect(front - J / 2, JAW / 2, J, JAW), rect(14, (-B - 32 + JAW) / 2, 22, B + 32 + JAW), rect(-27.5, -B - 22, 105, 20)], cuts, T, "wood2");
+        [rect(front - J / 2, JAW / 2, J, JAW), rect(14, (-B - 12 - BB + JAW) / 2, 22, B + 12 + BB + JAW), rect(-27.5, bz, 105, BB)], cuts, T, "wood2");
     }
-    knob("knobM6", "clampKnob", "clamp", [0, -45, -B - 40], [0, 0, -1], 10.1, 6.4, 18);
-    bolt("clampKnob", "clamp", [0, -45, -B - 40], [0, 0, 1], 40, 6, 10, 4);
+    if (FREE) {
+      // screw block slides into the window from the side; the knob is printed in one piece with its threaded shaft
+      part("fBlock", "clampKnob", "clamp", pX(-n * T / 2 + 0.15), [rect(-45, -B - 26.2, 29.7, 19.8)], [circ(-45, -B - 26.2, 6.35, 20)].map((c) => c), n * T - 0.3, "petg");
+      gripKnob("fClampScrew", "clampKnob", "clamp", [0, -45, -B - 46], [0, 0, -1], 0, 0);
+      part(null, "clampKnob", "clamp", axisPlane([0, -45, -B - 46], [0, 0, 1]), [circ(0, 0, 6, 20)], [], 46 - 6.5, "dark");
+    } else {
+    // the screw pushes a pressure pad (not the bolt tip) against the shelf, so the knob hangs 4 mm lower
+    gripKnob("knobM6", "clampKnob", "clamp", [0, -45, -B - 44], [0, 0, -1], 10.1, 6.4);
+    bolt("clampKnob", "clamp", [0, -45, -B - 44], [0, 0, 1], 40, 6, 10, 4);
+    }
+    { const hw = (n * T) / 2 + 0.4, Wp = 2 * (hw + 2.5), top = -B - 1.5;
+      part("clampPad", "clampKnob", "clamp", pZ(top - 5), [rect(0, -45, Wp, 40)], [], 5, "petg");
+      for (const s of [-1, 1]) part(null, "clampKnob", "clamp", pX(s > 0 ? hw : -hw - 2.5), [rect(-45, top - 10, 40, 20)], [], 2.5, "petg");
+      part("padGrip", "clampKnob", "clamp", pZ(top), [rect(0, -45, Wp - 2, 38)], [], 1.5, "red");
+    }
     knob("knobM8", "swivelHw", "clamp", [0, SWY, -1.6], [0, 0, -1], 13.1, 8.4, 20);
     washer("swivelHw", "clamp", [0, SWY, 0], [0, 0, -1], 16, 8.4, 1.6, "steel");
   }
   // ----- yoke (printed) -----
   { const E = 6, BT = 8, hw = S / 2 + T + G + E;
-    part("yoke", "yoke", "yoke", pZ(JAW), [rr(0, SWY, 2 * hw, 36, 6), circ(0, SWY, 25)], [circ(0, SWY, 4.2)], BT, "petg");
+    part(FREE ? "fYoke" : "yoke", "yoke", "yoke", pZ(JAW), [rr(0, SWY, 2 * hw, 36, 6), circ(0, SWY, 25)], [circ(0, SWY, HR8)], BT, "petg");
     for (const s of [-1, 1]) for (const e of [0, 1]) {
       const x0 = e === 0 ? s * S / 2 + T + G : s * S / 2 - T - G - E;
-      part(null, "yoke", "yoke", pX(x0), [cap(SWY, JAW + 14, P1, ZS, 15), rect(SWY, JAW + BT + 4, 36, 8)], [circ(P1, ZS, 4.2)], E, "petg");
+      part(null, "yoke", "yoke", pX(x0), [cap(SWY, JAW + 14, P1, ZS, 15), rect(SWY, JAW + BT + 4, 36, 8)], [circ(P1, ZS, HR8)], E, "petg");
     }
     bolt("swivelHw", "yoke", [0, SWY, JAW + 8], [0, 0, -1], 45, 8, 16, 0.01);
   }
@@ -158,7 +218,7 @@ export function build(design, P) {
       const yr = a0 + 60;
       const meta = { ...sec, name: `${nm} layer`, note: `Glue in pairs: two 1/2″ thick ${nm.toLowerCase()}s.` };
       for (const s of [-1, 1]) for (const L of [0, 1])
-        part("core" + i, "arm", grp, pX(s * S / 2 - T + L * T), [cap(a0, ZS, a1, ZS, 15)], [circ(a0, ZS, 4.2), circ(a1, ZS, 4.2), rect(yr, ZS, SLOT, 20 + C)], T, "wood", meta);
+        part("core" + i, "arm", grp, pX(s * S / 2 - T + L * T), [cap(a0, ZS, a1, ZS, 15)], [circ(a0, ZS, HR8), circ(a1, ZS, HR8), rect(yr, ZS, SLOT, 20 + C)], T, "wood", meta);
       part("rung" + i, "arm", grp, pY(yr + T / 2), [rect(0, ZS, S - 2 * T, 30), rect(-S / 2, ZS, 2 * T, 20), rect(S / 2, ZS, 2 * T, 20)], [], T, "wood2",
         { ...sec, name: `${nm} rung`, note: `Ties the two ${nm.toLowerCase()}s together.` });
     } else {
@@ -166,7 +226,7 @@ export function build(design, P) {
       for (const s of [-1, 1]) for (const e of [0, 1]) {
         const inner = (s > 0) === (e === 1);
         part((inner ? "inner" : "outer") + i, "arm", grp, pX(straddleX(s, e)), [cap(a0, ZS, a1, ZS, 15)],
-          [circ(a0, ZS, 4.2), circ(a1, ZS, 4.2), ...(inner ? [rect(yr, ZS, SLOT, 20 + C)] : [])], T, "wood",
+          [circ(a0, ZS, HR8), circ(a1, ZS, HR8), ...(inner ? [rect(yr, ZS, SLOT, 20 + C)] : [])], T, "wood",
           { ...sec, name: `${nm} plate, ${inner ? "inner" : "outer"}`, note: inner ? `Has the slot for the ${nm.toLowerCase()} rung.` : "Each outer + inner pair sandwiches the section before it and the one after it." });
       }
       for (const s of [-1, 1]) for (const L of [0, 1])
@@ -187,15 +247,36 @@ export function build(design, P) {
         bolt("jointHw", gb, [s * (oi - 1.6), J[k], ZS], [s, 0, 0], 40, 8, 13, 5.3);
         washer("jointHw", gb, [s * oi, J[k], ZS], [-s, 0, 0], 16, 8.4, 1.6, "steel");
         washer("jointHw", gb, [s * o, J[k], ZS], [s, 0, 0], 16, 8.4, 1.6, "steel");
-        washer("jointHw", gr, [s * (S / 2 + T), J[k], ZS], [s, 0, 0], 20, 8.4, 1, "rubber");
-        washer("jointHw", gr, [s * (S / 2 - T), J[k], ZS], [-s, 0, 0], 20, 8.4, 1, "rubber");
+        washer("jointHw", gr, [s * (S / 2 + T), J[k], ZS], [s, 0, 0], 20, 8.4, 1, "rubber", "washerM8");
+        washer("jointHw", gr, [s * (S / 2 - T), J[k], ZS], [-s, 0, 0], 20, 8.4, 1, "rubber", "washerM8");
       }
     }
   }
   // ----- tray -----
   const xr = W / 2 - 10, DL = D - 30;
   const lr0 = -(D / 2 - 14), lr1 = D / 2 - 20, rTabs = [lr0 + 20, (lr0 + lr1) / 2, lr1 - 20];
-  const bxs = [-(W / 2 - 70), 0, W / 2 - 70];
+  // free version: parts bigger than the print bed are split with dovetail joints at these x positions
+  const finX = [S / 2 - 2 * T - G - 8, S / 2 + 2 * T + G + 8];
+  // cut positions for a part `len` long centred on x = 0, kept out of the `avoid` zones ([x0, x1] pairs)
+  const cutsFor = (len, avoid = []) => {
+    if (!FREE) return [];
+    const bed = (P.printBed || 256) - 18;   // room for the dovetail teeth
+    for (let n = Math.ceil(len / bed); n < 12; n++) {
+      if (n < 2) return [];
+      const xs = Array.from({ length: n - 1 }, (_, k) => {
+        let x = -len / 2 + (len * (k + 1)) / n;
+        for (const [a, b] of avoid) if (x > a && x < b) x = x - a < b - x ? a : b;
+        return x;
+      });
+      const ends = [-len / 2, ...xs, len / 2];
+      if (ends.every((x, k) => k === 0 || x - ends[k - 1] <= bed)) return xs;
+    }
+    return [];
+  };
+  const finZones = [[-finX[1], -finX[0]], [finX[0], finX[1]]];
+  const trayCuts = cutsFor(W, finZones);
+  info.trayCuts = trayCuts;
+  const bxs = [-(W / 2 - 70), 0, W / 2 - 70].filter((bx) => trayCuts.every((c) => Math.abs(bx - c) > 30));
   const finY0 = -WB - FL / 2, finY1 = -WB + FL / 2;          // fin footprint along y, relative to tray centre
   const xa = W / 2 - 25, za = TZ - 16, yk = DL / 2 - 25;      // Design 2 hinge axis
   { const cuts = [];
@@ -207,7 +288,7 @@ export function build(design, P) {
       for (const ry of rTabs) cuts.push(rect(s * xr, ry, SLOT, 30 + C));
       cuts.push(rect(s * 60, D / 2 - 10, 30 + C, SLOT));
       if (design === 1) for (const sy of [-1, 1]) cuts.push(rect(s * (W / 2 - 30), sy * 60, SLOT, 40 + C));
-      else for (const sy of [-1, 1]) for (const dx of [-8, 8]) cuts.push(circ(s * xa + dx, sy * yk, 1.7, 14));
+      else for (const sy of [-1, 1]) for (const dx of [-8, 8]) cuts.push(circ(s * xa + dx, sy * yk, PEG, 14));
     }
     for (const bx of bxs) cuts.push(rect(bx, -(D / 2 - 11), 30 + C, SLOT));
     const HR = 8, WEB = 4, flat = HR * Math.sqrt(3), px = flat + WEB, py = (px * Math.sqrt(3)) / 2;
@@ -216,20 +297,21 @@ export function build(design, P) {
       const off = row % 2 ? px / 2 : 0, n = Math.floor((2 * vxLim) / px) + 2;
       for (let i = -n; i <= n; i++) {
         const x = i * px + off;
-        if (Math.abs(x) + flat / 2 <= vxLim && Math.abs(Math.abs(x) - S / 2) - flat / 2 >= (finStraddle ? 2 * T + G : T) + 8) cuts.push(hexa(x, y, HR));
+        if (Math.abs(x) + flat / 2 <= vxLim && Math.abs(Math.abs(x) - S / 2) - flat / 2 >= (finStraddle ? 2 * T + G : T) + 8) if (trayCuts.every((c) => Math.abs(x - c) > HR + 16)) cuts.push(hexa(x, y, HR));
       }
     }
     part("trayPlate", "tray", "tray", plane([0, TY, TZ], [0, 0, 1], [1, 0, 0]), [rr(0, 0, W, D, 10)], cuts, T, "wood");
   }
   for (const s of [-1, 1]) for (const L of [0, 1])
     part("fin", "fin", "tray", pX(finStraddle ? straddleX(s, L) : s * S / 2 - T + L * T),
-      [rr(P3, ZS + (ZP - 20) / 2, FL, ZP + 20, 10), rect(P3 - 25, TZ + T / 2, 30, T), rect(P3 + 25, TZ + T / 2, 30, T)], [circ(P3, ZS, 4.2), rect(P3, ZS - 11, 8.4, 22)], T, "wood2");
+      [rr(P3, ZS + (ZP - 20) / 2, FL, ZP + 20, 10), rect(P3 - 25, TZ + T / 2, 30, T), rect(P3 + 25, TZ + T / 2, 30, T)], [circ(P3, ZS, HR8), rect(P3, ZS - 11, 2 * HR8, 22)], T, "wood2");
   { const band = 5, sh = 0.5 * IN, GR = band + sh + 0.5 * IN, a0 = TY + lr0, a1 = TY + lr1;
     const adds = [rect((a0 + a1) / 2, GR / 2, a1 - a0, GR), ...rTabs.map((ry) => rect(TY + ry, -T / 2, 30, T))];
     const cuts = [...rtc(a0, a1, GR, 5), rr((a0 + a1) / 2, band + sh / 2, a1 - a0 - 24, sh, sh / 2 - 0.05)];
     for (const s of [-1, 1]) part("rail", "rails", "tray", plane([s * xr - T / 2, 0, TZ + T], [1, 0, 0], [0, 1, 0]), adds, cuts, T, "wood");
   }
   { const h = 20, nw = 50, hw = W / 2 - 10 - T / 2 - 1, yb = TY - (D / 2 - 11);
+    info.backCuts = cutsFor(2 * hw, [[-(nw / 2 + 22), nw / 2 + 22], ...bxs.map((bx) => [bx - 30, bx + 30])]);   // not through the cable notch or a tab
     part("backRail", "rails", "tray", plane([0, yb + T / 2, TZ + T], [0, -1, 0], [1, 0, 0]), [rect(0, h / 2, 2 * hw, h), ...bxs.map((bx) => rect(bx, -T / 2, 30, T))],
       [...rtc(-hw, hw, h, 5), rect(0, h - (h - 6) / 2 + 0.5, nw, h - 6 + 1)], T, "wood");
   }
@@ -261,7 +343,8 @@ export function build(design, P) {
       part("baseSide", "base", "base", plane([XB + s * LX - T / 2, 0, SOLE], [1, 0, 0], [0, 1, 0]), [rect(YB, LH / 2, DL, LH), rect(YB - 60, LH + T / 2, 40, T), rect(YB + 60, LH + T / 2, 40, T)], fCuts, T, "wood2");
     const bin = LX - T / 2;
     part("baseBrace", "base", "base", plane([XB, YB + BRY + T / 2, SOLE + LH], [0, -1, 0], [1, 0, 0]),
-      [rect(0, -BRH / 2, 2 * bin, BRH), rect(-LX, -BRH / 2, T, 25), rect(LX, -BRH / 2, T, 25)], [rr(0, -BRH / 2 - 5, 2 * bin - 150, BRH - 22, 8)], T, "wood2");
+      [rect(0, -BRH / 2, 2 * bin, BRH), rect(-LX, -BRH / 2, T, 25), rect(LX, -BRH / 2, T, 25)], FREE ? [] : [rr(0, -BRH / 2 - 5, 2 * bin - 150, BRH - 22, 8)], T, "wood2");
+    info.braceCuts = cutsFor(2 * bin, [[-LX - 20, -LX + 20], [LX - 20, LX + 20]]);
     feet(XB, YB, LX, DL, 0, "base", "base");
     Object.assign(info, { baseTop: SOLE + LH, BRY, LX, LH, braceClear: (-BRY - T / 2) - (-finY0) });
   } else {
@@ -282,19 +365,19 @@ export function build(design, P) {
       part("leg", "legs", grp, pX(sx * xa - T / 2), adds, cuts, T, "wood2");
       for (const sy of [-1, 1]) {
         const yc = TY + sy * yk;
-        part("knuckle", "legs", grp, plane([0, yc - 8, 0], [0, 1, 0], [-1, 0, 0]), [circ(-sx * xa, za, 9)], [circ(-sx * xa, za, 2.65, 16), rect(-sx * xa, top + 3.4, T + 0.2, 6.8)], 16, "petg");
-        washer("legHw", grp, [sx * xa, yc + 8, za], [0, 1, 0], 14, 5.3, 1, "rubber");
-        washer("legHw", grp, [sx * xa, yc - 8, za], [0, -1, 0], 14, 5.3, 1, "rubber");
+        part(FREE ? "fKnuckle" : "knuckle", "legs", grp, plane([0, yc - 8, 0], [0, 1, 0], [-1, 0, 0]), [circ(-sx * xa, za, 9)], [circ(-sx * xa, za, HR5, 16), rect(-sx * xa, top + 3.4, T + (FREE ? 0.05 : 0.2), 6.8)], 16, "petg");
+        washer("legHw", grp, [sx * xa, yc + 8, za], [0, 1, 0], 14, 5.3, 1, "rubber", "washerM5");
+        washer("legHw", grp, [sx * xa, yc - 8, za], [0, -1, 0], 14, 5.3, 1, "rubber", "washerM5");
       }
     }
     feet(0, TY, xa, DL, bot - SOLE, "legL", "legR");
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
       const yc = TY + sy * yk, ax = sx * xa;
-      part(sx < 0 ? "bracketM" : "bracket", "legHw", "tray", pZ(TZ - 6), [rect(ax + sx, yc, 26, 28)], [circ(ax - 8, yc, 1.7, 14), circ(ax + 8, yc, 1.7, 14)], 6, "petg");
+      part(FREE ? (sx < 0 ? "fBracketM" : "fBracket") : sx < 0 ? "bracketM" : "bracket", "legHw", "tray", pZ(TZ - 6), [rect(ax + sx, yc, 26, 28)], [circ(ax - 8, yc, PEG, 14), circ(ax + 8, yc, PEG, 14)], 6, "petg");
       for (const e of [-1, 1]) {
         const y0 = e > 0 ? yc + 8 + G : yc - 8 - G - 5;
         part(null, "legHw", "tray", plane([0, y0, 0], [0, 1, 0], [-1, 0, 0]),
-          [circ(-ax, za, 9), rect(-ax, za + 5, 18, 10), rect(-(ax + (sx * (T / 2 + 0.5 + 12)) / 2), TZ - 23, 12 - (T / 2 + 0.5), 34)], [circ(-ax, za, 2.65, 16)], 5, "petg");
+          [circ(-ax, za, 9), rect(-ax, za + 5, 18, 10), rect(-(ax + (sx * (T / 2 + 0.5 + 12)) / 2), TZ - 23, 12 - (T / 2 + 0.5), 34)], [circ(-ax, za, HR5, 16)], 5, "petg");
       }
       bolt("legHw", "tray", [ax, yc - sy * 15, za], [0, sy, 0], 35, 5, 8, 3.5);
       knob("knobM5", "legHw", "tray", [ax, yc + sy * 15, za], [0, sy, 0], 8.1, 5.3, 12);
@@ -353,7 +436,78 @@ export function laserParts(info) {
 export function printParts(design, N = 2) {
   return Object.entries(CATALOG).filter(([, c]) => c.kind === "print" && (!c.d || c.d === design)).map(([id, c]) => {
     // one more joint per extra section = 2 more M8 knobs
+    if (id === "washerM8") return { id, ...c, qty: 4 * (N + 1) };
     if (id === "knobM8" && N > 2) return { id, ...c, qty: c.qty + 2 * (N - 2), file: c.file, note: c.note.replace("on both arms", `on all ${N + 1} joints, both sides`) };
     return { id, ...c };
   });
+}
+
+// ---------- free (print-only) version: every board part becomes a print ----------
+// split a part at x = c with dovetail teeth (male side on the left) so each piece fits the print bed
+export function dovetailSplit(poly, cuts) {
+  let pieces = [poly];
+  for (const c of [...cuts].sort((a, b) => a - b)) {
+    const next = [];
+    for (const pc of pieces) {
+      const b = bbox(pc);
+      if (c <= b.x0 + 1 || c >= b.x1 - 1) { next.push(pc); continue; }
+      const strip = PC().intersection(pc, [ring([[c - 0.25, b.y0 - 1], [c + 0.25, b.y0 - 1], [c + 0.25, b.y1 + 1], [c - 0.25, b.y1 + 1]])]);
+      const teeth = [];
+      for (const g of strip) {
+        const bb = bbox([g]), L = bb.h;
+        if (L < 24) continue;
+        const n = Math.max(1, Math.floor(L / 70));
+        for (let k = 0; k < n; k++) teeth.push(bb.y0 + (L * (k + 0.5)) / n);
+      }
+      teeth.sort((a, b2) => a - b2);
+      const region = (cl) => {
+        const wb = 10, wt = 14, dp = 8, pts = [[c - 1e4, b.y0 - 5], [c + cl, b.y0 - 5]];
+        for (const yt of teeth) pts.push([c + cl, yt - wb / 2 - cl], [c + dp + cl, yt - wt / 2 - cl], [c + dp + cl, yt + wt / 2 + cl], [c + cl, yt + wb / 2 + cl]);
+        pts.push([c + cl, b.y1 + 5], [c - 1e4, b.y1 + 5]);
+        return [ring(pts)];
+      };
+      const left = PC().intersection(pc, [region(0)]), right = PC().difference(pc, [region(0.12)]);
+      if (left.length) next.push(left);
+      if (right.length) next.push(right);
+    }
+    pieces = next;
+  }
+  return pieces;
+}
+
+// printed versions of the board parts: { id, name, mat, qty, note, slabs: [{ poly, z0, dz }] }
+export function freeBoardParts(info, P) {
+  const T = P.T, G = K.G, out = [];
+  const lp = laserParts(info), get = (id) => lp.find((t) => t.id === id);
+  const pressed = (n) => (n || "").replace(/^Glued/, "Pressed").replace(/glue(s)? /gi, "press$1 ").replace(/2 screw holes; screws/, "2 screw holes; screw or tape it");
+  const one = (t, qty, dz = T, extra = {}) => out.push({ id: t.id, name: t.name, note: pressed(t.note), mat: "PETG", qty, optional: t.optional, slabs: [{ poly: t.poly, z0: 0, dz }], ...extra });
+  const split = (t, cuts, label) => {
+    const pcs = dovetailSplit(t.poly, cuts || []);
+    if (pcs.length < 2) return one(t, t.qty);
+    pcs.forEach((poly, k) => out.push({ id: t.id + "_" + k, name: `${label}, piece ${k + 1} of ${pcs.length}`, mat: "PETG", qty: t.qty,
+      note: `${pressed(t.note)} Split to fit your print bed: the pieces push together with dovetails.`, slabs: [{ poly, z0: 0, dz: T }] }));
+  };
+  for (const t of lp) {
+    const id = t.id;
+    if (/^spacer/.test(id) || id === "clampInner" || id === "cradleSpacer") continue;
+    if (id === "clampOuter") {
+      const layers = info.parts.filter((p) => p.tpl === "clampOuter" || p.tpl === "clampInner").sort((a, b) => a.plane.o[0] - b.plane.o[0]);
+      out.push({ id: "clamp", name: "C-clamp (one piece)", mat: "PETG", qty: 1, note: "All six clamp layers printed as one solid part. Print it lying flat, 5 walls, 40% infill.",
+        slabs: layers.map((p, k) => ({ poly: p.poly, z0: k ? k * T - 0.05 : 0, dz: k ? T + 0.05 : T })) });   // 0.05 mm overlap so the slicer merges the layers
+    } else if (/^core/.test(id)) one(t, t.qty / 2, 2 * T, { name: t.name.replace(/ layer$/, ""), note: "Both layers printed as one 1/2″ thick part. 5 walls, 40% infill." });
+    else if (id === "fin") info.finStraddle ? one(t, t.qty) : one(t, t.qty / 2, 2 * T, { name: "Tray fin", note: "Both fin layers printed as one part." });
+    else if (/^inner/.test(id)) {
+      const sp = get("spacer" + id.slice(5));
+      out.push({ id, name: t.name.replace(", inner", ", inner (with spacer)"), mat: "PETG", qty: t.qty, note: "The middle spacer is printed onto the plate, so nothing needs gluing. Print plate side down.",
+        slabs: [{ poly: t.poly, z0: 0, dz: T }, { poly: sp.poly, z0: T - 0.05, dz: T + 2 * G + T - 0.15 }] });
+    } else if (id === "trayPlate") split(t, info.trayCuts, "Tray plate");
+    else if (id === "backRail") split(t, info.backCuts, "Back rail");
+    else if (id === "baseBrace") split(t, info.braceCuts, "Desk base brace");
+    else if (id === "cradleBack") {
+      const sp = get("cradleSpacer");
+      out.push({ id, name: "HDMI cradle back + spacers", mat: "PETG", qty: 1, optional: true, note: "Optional. Back and both spacer layers in one print.",
+        slabs: [{ poly: t.poly, z0: 0, dz: T }, { poly: sp.poly, z0: T - 0.05, dz: 2 * T + 0.05 }] });
+    } else one(t, t.qty);
+  }
+  return out;
 }

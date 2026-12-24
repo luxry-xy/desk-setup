@@ -1,7 +1,7 @@
 // Turns the parametric parts into three.js meshes and a jointed rig (swivel, shoulder, elbow, wrist, leg hinges).
 import * as THREE from "three";
 
-export const COLORS = { wood: 0xcc9e66, wood2: 0xb38552, red: 0xcc1f24, dark: 0x38383c, petg: 0x8c9099, steel: 0xb9bbbf, rubber: 0x1c1c1c };
+export const COLORS = { wood: 0xcc9e66, wood2: 0xb38552, print: 0xd9dbe0, print2: 0xc4c7ce, red: 0xcc1f24, dark: 0x38383c, petg: 0x8c9099, steel: 0xb9bbbf, rubber: 0x1c1c1c };
 const MATS = {};
 export function mat(col) {
   if (!MATS[col]) MATS[col] = new THREE.MeshStandardMaterial({ color: COLORS[col], roughness: col === "steel" ? 0.35 : 0.8, metalness: col === "steel" ? 0.6 : 0 });

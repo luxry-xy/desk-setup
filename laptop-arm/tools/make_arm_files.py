@@ -226,7 +226,29 @@ def knob(rad, hole, af):
     k = k.cut(cq.Workplane("XY").polygon(6, 2 * (af / math.sqrt(3) + 0.1)).extrude(7))
     return k
 cq.exporters.export(knob(20, 8.4, 13.1), os.path.join(OUT, PRE + "PETG_Knob-M8_print-x7.stl"))
-cq.exporters.export(knob(18, 6.4, 10.1), os.path.join(OUT, PRE + "PETG_Knob-M6_print-x1.stl"))
+# clamp knob: round Ø50 x 16 with 30 fine ridges (easy to grip from any side); M6 bolt head in the hex pocket on top
+from shapely.geometry import Point as _Pt
+def grip_outline(R=25, n=30, r=1.6):
+    g = _Pt(0, 0).buffer(R, 64)
+    return g.difference(unary_union([_Pt((R + 0.4) * math.cos(2 * math.pi * i / n), (R + 0.4) * math.sin(2 * math.pi * i / n)).buffer(r, 6) for i in range(n)]))
+def grip_knob(hole, af, h=16, pocket=8, e=0.8):
+    g = grip_outline()
+    sl = lambda gg, z0, dz: cq.Workplane("XY").workplane(offset=z0).polyline(list(gg.exterior.coords)[:-1]).close().extrude(dz)
+    k = sl(g.buffer(-e, 4), 0, e).union(sl(g, e, h - 2 * e)).union(sl(g.buffer(-e, 4), h - e, e))   # eased top + bottom edges
+    k = k.cut(cq.Workplane("XY").circle(hole / 2).extrude(h))
+    return k.cut(cq.Workplane("XY").workplane(offset=h - pocket).polygon(6, 2 * (af / math.sqrt(3) + 0.1)).extrude(pocket))
+cq.exporters.export(grip_knob(6.4, 10.1), os.path.join(OUT, PRE + "PETG_Knob-M6_print-x1.stl"))
+# clamp pressure pad (printed plate side down): plate 5 mm + two side walls that straddle the clamp's 6-layer bottom bar
+hwp = 6 * T / 2 + 0.4
+pad = cq.Workplane("XY").box(2 * (hwp + 2.5), 40, 5, centered=(True, True, False))
+for sx in (-1, 1):
+    pad = pad.union(cq.Workplane("XY").box(2.5, 40, 20, centered=(True, True, False)).translate((sx * (hwp + 1.25), 0, 0)))
+pad = pad.cut(cq.Workplane("XY").workplane(offset=2.5).circle(3.5).extrude(2.5))   # bolt seat, on the same side as the walls (faces the bolt)
+cq.exporters.export(pad, os.path.join(OUT, PRE + "PETG_Clamp-pressure-pad_print-x1.stl"))
+cq.exporters.export(cq.Workplane("XY").box(2 * (hwp + 2.5) - 2, 38, 1.5, centered=(True, True, False)), os.path.join(OUT, PRE + "TPU_Clamp-pad-grip_print-x1.stl"))
+# printable rubber washers (TPU, 1 mm)
+cq.exporters.export(cq.Workplane("XY").circle(10).circle(4.2).extrude(1), os.path.join(OUT, PRE + "TPU_Washer-M8_print-x1.stl"))
+if DESIGN == 2: cq.exporters.export(cq.Workplane("XY").circle(7).circle(2.65).extrude(1), os.path.join(OUT, PRE + "TPU_Washer-M5_print-x1.stl"))
 
 # twin swivel yoke (origin = base bottom on the swivel axis)
 E, BT, ZS = 6.0, 8.0, 48.0

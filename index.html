@@ -40,6 +40,13 @@ h2{font-size:26px;letter-spacing:-.02em;margin:56px 0 4px;display:flex;align-ite
 h2 small{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0}
 .sub{color:var(--mute);margin:0 0 18px}
 
+/* Whole setup */
+.hero3d{display:block;position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.hero3d img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.hero3d .btn{position:absolute;left:18px;bottom:18px}
+.lays{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.lays a{text-decoration:none;font-size:14px;color:var(--mute)}.lays img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
+.lays a:hover img{border-color:var(--ink)}.lays b{display:block;color:var(--ink);font-size:15px}
+
 /* Full builds */
 .proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 18px;display:grid;grid-template-columns:320px 1fr;scroll-margin-top:20px}
 .pic{background:var(--well);min-height:260px;position:relative;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);overflow:hidden}
@@ -121,6 +128,7 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
   .proj>.pic{position:relative;top:auto;height:280px}
   .totals{grid-template-columns:repeat(2,1fr)}
   .quick,.more{grid-template-columns:1fr}
+  .lays{grid-template-columns:repeat(2,1fr)}.hero3d img{aspect-ratio:4/3}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -133,22 +141,34 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
 <header>
   <div class="eyebrow"><img src="favicon.svg" alt="">luxry-xy · desk setup</div>
   <h1>Everything on my desk.</h1>
-  <p class="lede">Five projects I designed in Onshape: what to 3D print, what to laser cut, and how many of each you need to build the finished thing.</p>
+  <p class="lede">Six projects I designed in Onshape: what to 3D print, what to laser cut, how many of each you need, and how they all fit together on two desks.</p>
 
   <div class="totals">
-    <div class="tot g"><b><span id="t-done">0</span>/5</b><span>projects done</span></div>
-    <div class="tot p"><b id="t-print">24</b><span>3D prints</span></div>
+    <div class="tot g"><b><span id="t-done">0</span>/6</b><span>projects done</span></div>
+    <div class="tot p"><b id="t-print">60</b><span>3D prints</span></div>
     <div class="tot l"><b id="t-laser">83</b><span>laser-cut pieces</span></div>
     <div class="tot"><b id="t-sheets">7</b><span>sheets of 1/4″ wood</span></div>
   </div>
   <p class="note">Totals follow the Laptop Arm design and arm sections you pick. Tick parts off as you make them; your checkmarks are saved in this browser. Finish every part of a project and it moves to Completed.</p>
 
   <nav class="jump">
+    <a href="#together">See it together</a>
     <a href="#quick">One-print wonders</a>
     <a href="#builds">Full builds</a>
     <a href="#completed-anchor">Completed</a>
   </nav>
 </header>
+
+<!-- ============ The whole setup ============ -->
+<h2 id="together">See it together <small>two desks, four layouts</small></h2>
+<p class="sub">Every project below, placed in a 3D model of both desks. Switch layouts, move both arms and slide the drawers open.</p>
+<a class="hero3d" href="layouts/"><img src="layouts/overview.jpg" alt="3D render of a black desk, a drawer tower and a brown corner desk with all the projects in place"><span class="btn main">Open the 3D setup</span></a>
+<div class="lays">
+  <a href="layouts/#side-by-side"><img src="layouts/overview.jpg" alt="" loading="lazy"><b>Side by side</b><span>Shared drawers in the middle</span></a>
+  <a href="layouts/#u-shape"><img src="layouts/u.jpg" alt="" loading="lazy"><b>U-shape</b><span>Spin to switch computers</span></a>
+  <a href="layouts/#two-zones"><img src="layouts/zones.jpg" alt="" loading="lazy"><b>Two zones</b><span>Study here, build there</span></a>
+  <a href="layouts/#clean-tops"><img src="layouts/clean.jpg" alt="" loading="lazy"><b>Clean tops</b><span>Only the essentials out</span></a>
+</div>
 
 <!-- ============ Quick prints ============ -->
 <h2 id="quick">One-print wonders <small>print it and you're done</small></h2>
@@ -192,9 +212,9 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
   <div class="body">
     <div class="top">
       <div><h3>Laptop Arm + Mini Desk</h3><p class="aka">Was "Laptop Stand + HDMI Holder" · GitHub: laptop-arm</p></div>
-      <div class="tags"><span class="tag g badge">Done</span><span class="tag l"><span data-count="l">36</span> laser cut</span><span class="tag p"><span data-count="p">17</span> prints</span></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag l"><span data-count="l">36</span> laser cut</span><span class="tag p"><span data-count="p">31</span> prints</span></div>
     </div>
-    <p class="desc">One tray, two modes. A twin friction arm clamps to a 1/2″ shelf board and swings, raises, reaches and tilts. Loosen the wrist knobs and the tray lifts off to become a 6.5″ mini desk. Includes a cradle for the UGREEN CM511 HDMI hub. The build guide now lets you resize everything, pick 2 to 4 arm sections, watch it switch modes and click through the assembly.</p>
+    <p class="desc">One tray, two modes. A twin friction arm clamps to a 1/2″ shelf board and swings, raises, reaches and tilts. Loosen the wrist knobs and the tray lifts off to become a 6.5″ mini desk. Includes a cradle for the UGREEN CM511 HDMI hub. The build guide now lets you resize everything, pick 2 to 4 arm sections, watch it switch modes and click through the assembly. There is also a free version that is 3D print only; the counts here are for the version with plywood and steel bolts.</p>
     <div class="pickers">
       <div class="seg" role="group" aria-label="Pick a design">
         <button data-design="1" aria-pressed="true">Design 1 · desk base</button>
@@ -221,6 +241,10 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
       <tr data-part="arm-legs" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Folding legs</td><td><span class="m l">Laser</span></td><td>Glue into the hinge knuckles</td></tr>
       <tr data-part="arm-m8" data-qn="7,9,11"><td class="chk"><input type="checkbox"></td><td class="q">7</td><td>Knob, M8</td><td><span class="m p">PETG</span></td><td>Swivel and every arm joint</td></tr>
       <tr data-part="arm-m6"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Knob, M6</td><td><span class="m p">PETG</span></td><td>Clamp screw</td></tr>
+      <tr data-part="arm-pad"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Clamp pressure pad</td><td><span class="m p">PETG</span></td><td>Pushes on the shelf in place of the screw tip</td></tr>
+      <tr data-part="arm-grip"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Clamp pad grip</td><td><span class="m p">TPU 95A</span></td><td>Glues onto the pressure pad</td></tr>
+      <tr data-part="arm-w8" data-qn="12,16,20"><td class="chk"><input type="checkbox"></td><td class="q">12</td><td>Joint washer, M8</td><td><span class="m p">TPU 95A</span></td><td>Friction washers, or buy rubber ones</td></tr>
+      <tr data-part="arm-w5" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">8</td><td>Hinge washer, M5</td><td><span class="m p">TPU 95A</span></td><td>Two per leg hinge, or buy rubber ones</td></tr>
       <tr data-part="arm-yoke"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Swivel yoke (twin)</td><td><span class="m p">PETG</span></td><td>Holds both arms</td></tr>
       <tr data-part="arm-m5" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Knob, M5</td><td><span class="m p">PETG</span></td><td>Leg hinges</td></tr>
       <tr data-part="arm-brk" data-design="2"><td class="chk"><input type="checkbox"></td><td class="q">4</td><td>Leg hinge bracket</td><td><span class="m p">PETG</span></td><td>2 normal + 2 mirrored</td></tr>
@@ -234,6 +258,34 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
       <a class="btn main" href="laptop-arm/" target="_blank" rel="noopener">Open build guide + 3D</a>
       <a class="btn" href="https://github.com/luxry-xy/laptop-arm" target="_blank" rel="noopener">GitHub repo</a>
       <a class="btn" href="https://hallco.onshape.com/documents/8601fd2c75b1cdb9fc46f451" target="_blank" rel="noopener">Onshape</a>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="monitor-arm" data-proj data-name="Monitor Arm" data-home="build-list">
+  <div class="pic" data-glb="models/monitor-arm.glb"><span class="hint">Drag to spin</span></div>
+  <div class="body">
+    <div class="top">
+      <div><h3>Monitor Arm</h3><p class="aka">Lives in the laptop-arm repo</p></div>
+      <div class="tags"><span class="tag g badge">Done</span><span class="tag p"><span data-count="p">22</span> prints</span></div>
+    </div>
+    <p class="desc">A printed pole arm that clamps to the back edge of a desk and holds a 15.6″ TV. It slides up and down, swings, folds at the elbow, turns and tilts. Uses steel M8 bolts and about 0.87 kg of filament.</p>
+    <table>
+      <tr><th></th><th>Qty</th><th>Part</th><th>How</th><th>Notes</th></tr>
+      <tr data-part="ma-clamp"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Desk clamp + pressure pad</td><td><span class="m p">PETG</span></td><td>The clamp needs supports under its socket</td></tr>
+      <tr data-part="ma-pole"><td class="chk"><input type="checkbox"></td><td class="q">3</td><td>Pole</td><td><span class="m p">PETG</span></td><td>Lower, upper and cap; the halves glue with epoxy</td></tr>
+      <tr data-part="ma-collar"><td class="chk"><input type="checkbox"></td><td class="q">1</td><td>Stop collar</td><td><span class="m p">PETG</span></td><td>Holds the height if the arm knob slips</td></tr>
+      <tr data-part="ma-links"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Arm links</td><td><span class="m p">PETG</span></td><td>Collar with link 1, and link 2</td></tr>
+      <tr data-part="ma-head"><td class="chk"><input type="checkbox"></td><td class="q">2</td><td>Tilt head + VESA plate</td><td><span class="m p">PETG</span></td><td>Both need supports</td></tr>
+      <tr data-part="ma-knobs"><td class="chk"><input type="checkbox"></td><td class="q">7</td><td>Knobs</td><td><span class="m p">PETG</span></td><td>Clamp, socket, stop collar, collar, elbow, head, tilt</td></tr>
+      <tr data-part="ma-tpu"><td class="chk"><input type="checkbox"></td><td class="q">5</td><td>Grip + friction washers</td><td><span class="m p">TPU 95A</span></td><td>1 clamp grip, 4 washers</td></tr>
+    </table>
+    <p class="warn">Before printing, check under the desk's back edge. The clamp needs about 60 mm of clear depth and 90 mm of height. Also needs M8 bolts, nuts and washers, four M4 screws and 2-part epoxy.</p>
+    <div class="progress"><i></i></div>
+    <div class="links">
+      <a class="btn main" href="laptop-arm/monitor-arm.html" target="_blank" rel="noopener">Open build guide + 3D</a>
+      <a class="btn" href="laptop-arm/files/monitor/Monitor-arm-print.zip" download>Download prints (zip)</a>
+      <a class="btn" href="https://github.com/luxry-xy/laptop-arm" target="_blank" rel="noopener">GitHub repo</a>
     </div>
   </div>
 </section>
@@ -298,6 +350,13 @@ footer{color:var(--mute);font-size:14px;padding:48px 0 64px;border-top:1px solid
   <p class="sub">Finished projects land here. Uncheck a part to send it back.</p>
   <div id="done-list"></div>
 </section>
+
+<h2>Also on the desks</h2>
+<p class="sub">Designed and shown in the 3D setup. Their print files aren't in this repo yet, so they're not in the totals.</p>
+<div class="more">
+  <a class="mini" href="layouts/"><img src="layouts/drawers.jpg" alt="Bins in an open clear drawer" loading="lazy"><span><b>Gridfinity drawer bins</b><br>Bins with movable dividers for the clear drawers and the weave tower.</span></a>
+  <a class="mini" href="layouts/"><img src="layouts/brown.jpg" alt="Small brick-built cars on tilting stands" loading="lazy" style="object-position:55% 0"><span><b>Speed Champions car holders</b><br>A tilting shelf stand and a nose-up wall hanger that grip the tires.</span></a>
+</div>
 
 <h2>More builds</h2>
 <p class="sub">Not part of the desk, so they're not in the totals above.</p>

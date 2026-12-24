@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#cc1f24">
+<title>Mini Monitor Arm Build Guide</title>
+<meta name="description" content="A 3D-printed pole monitor arm that clamps to the back of a desk: move it, watch it go together, and get the print files and shopping list.">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --ink: #161616;
+    --muted: #6b6b6b;
+    --line: #e4e2dc;
+    --card: #ffffff;
+    --wood: #c99e66;
+    --wood2: #a97f50;
+    --tpu: #cc1f24;
+    --pla: #3b6fd8;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111112; --ink: #f1f0ec; --muted: #9a9a96; --line: #2a2a2c; --card: #19191b; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", Inter, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  header.hero { padding: 72px 0 28px; }
+  .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.04; letter-spacing: -.03em; margin: 10px 0 14px; font-weight: 700; }
+  h2 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 6px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p.lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  nav.toc a { white-space: nowrap; text-decoration: none; color: var(--ink); font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); }
+  nav.toc a:hover { border-color: var(--ink); }
+  section { padding: 54px 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; background: color-mix(in srgb, var(--card) 70%, var(--line)); }
+  tr:last-child td { border-bottom: none; }
+  td.qty { font-variant-numeric: tabular-nums; font-weight: 700; width: 56px; }
+  td.dim { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+  .tag { white-space: nowrap; display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; color: #fff; }
+  .tag.tpu { background: var(--tpu); } .tag.pla { background: #6b7280; } .tag.wood { background: var(--wood2); }
+  .tablewrap { overflow-x: auto; border-radius: var(--radius); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; }
+  .card li { margin: 4px 0; }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; font-size: 15px; margin-top: 8px; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  .note { border-left: 3px solid var(--tpu); padding: 10px 14px; background: var(--card); border-radius: 0 10px 10px 0; margin: 18px 0 0; font-size: 15px; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 14px 16px 14px 62px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  label.check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  label.check[hidden] { display: none; }
+  label.check input { margin-top: 5px; accent-color: var(--tpu); width: 16px; height: 16px; flex: none; }
+  .done { text-decoration: line-through; color: var(--muted); }
+  a { color: inherit; }
+  ul.dl { list-style: none; padding: 0; margin: 10px 0 0; }
+  ul.dl li { margin: 8px 0; }
+  ul.dl a { font-weight: 600; }
+  ul.dl li.alt { font-size: 14px; color: var(--muted); }
+  .viewer { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .v-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  .v-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .viewer button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .v-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .v-actions { display: flex; gap: 6px; }
+  .v-actions button { border: 1px solid var(--line); }
+  .v-actions button:hover { border-color: var(--ink); }
+  .v-play { min-width: 84px; font-weight: 600; background: var(--tpu) !important; color: #fff !important; border-color: var(--tpu) !important; }
+  .v-canvas { position: relative; height: 520px; background: linear-gradient(#f6f4ef, #e9e5dc); touch-action: none; }
+  .v-canvas canvas { display: block; width: 100%; height: 100%; }
+  .v-loading[hidden] { display: none; }
+  .v-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #6b6b6b; font-size: 14px; }
+  .v-caption { position: absolute; left: 14px; bottom: 12px; right: 14px; pointer-events: none; font-size: 15px; font-weight: 600; color: #161616; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+  .v-help { font-size: 13px; color: var(--muted); }
+  .v-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; padding: 10px 14px 16px; }
+  .v-row { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; font-size: 14px; }
+  .v-row input { width: 100%; accent-color: var(--tpu); }
+  .v-row output { font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+  .viewer:not(.is-d2) .d2only { display: none; }
+  .viewer:not(.n3) .n3only, .viewer:not(.n4) .n4only { display: none; }
+  .sz-sec { grid-template-columns: minmax(110px, 1fr) auto !important; }
+  .sz-sec .seg button { padding: 3px 14px; }
+  @media (max-width: 720px) { .v-canvas { height: 380px; } .v-sliders { grid-template-columns: 1fr; } .v-row { grid-template-columns: 120px 1fr 44px; } }
+  .tiny { font-size: 13px; color: var(--muted); margin: 10px 0 12px; }
+  .tiny a { color: var(--ink); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .v-tabs { display: flex; align-items: center; gap: 4px; padding: 10px 12px 0; flex-wrap: wrap; }
+  .v-tabs [role=tab] { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .v-tabs [role=tab][aria-selected="true"] { background: var(--ink); color: var(--bg); }
+  .v-tabs .v-help { padding: 0 0 0 8px; margin-left: auto; }
+  [data-vpane][hidden] { display: none; }
+  [data-vpane="sizes"] { padding: 10px 14px 14px; }
+  .size-fields.compact fieldset { display: inline-block; vertical-align: top; width: calc(50% - 12px); margin-right: 10px; }
+  .size-fields.compact .sz { grid-template-columns: 110px 1fr 96px; padding: 4px 0; }
+  .v-labels { position: absolute; inset: 0; pointer-events: none; }
+  .v-lbl { font-size: 12px; color: #2b2b2b; background: rgba(255,255,255,.88); border: 1px solid rgba(0,0,0,.08); padding: 2px 8px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .v-lbl b { font-variant-numeric: tabular-nums; }
+  .v-lbl.pulse { animation: lblpulse 1.4s ease-out; }
+  @keyframes lblpulse { 0% { background: #ff7a1a; color: #fff; scale: 1.15; } 100% { background: rgba(255,255,255,.88); color: #2b2b2b; scale: 1; } }
+  .v-status { position: absolute; left: 12px; top: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; font-size: 12px; z-index: 2; }
+  .v-status span { background: rgba(255,255,255,.88); color: #2b2b2b; border-radius: 999px; padding: 3px 10px; }
+  .v-chip { pointer-events: auto; text-decoration: none; color: #fff !important; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+  .v-chip.ok { background: #2f8f4e; } .v-chip.warn { background: #d99a00; } .v-chip.stop { background: var(--tpu); }
+  .v-toasts { position: absolute; right: 12px; top: 44px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; max-width: min(360px, 70%); z-index: 2; pointer-events: none; }
+  .v-toast { font-size: 13px; line-height: 1.35; background: rgba(22,22,22,.86); color: #fff; padding: 7px 12px; border-radius: 10px; transition: opacity .4s, transform .4s; }
+  .v-toast.fix { background: rgba(217,110,0,.95); }
+  .v-toast.out { opacity: 0; transform: translateY(-6px); }
+  .ck.fixed .ck-i { background: #d96e00; }
+  .fixbtn { margin-top: 6px; font-size: 13px; padding: 4px 12px; }
+  @media (max-width: 720px) { .size-fields.compact fieldset { width: 100%; margin-right: 0; } .v-tabs .v-help { margin-left: 0; padding: 4px 0 0; width: 100%; } .v-lbl { font-size: 11px; } .v-lbl.arm { display: none; } .v-toasts { top: auto; bottom: 40px; left: 12px; right: 12px; max-width: none; align-items: stretch; } .v-status { font-size: 11px; } }
+  .buy-group { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+  .buy-group:first-child { margin-top: 0; }
+  .buy-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .buy-row .check { flex: 1; }
+  .amz { flex: none; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; margin-top: 4px; white-space: nowrap; }
+  .amz:hover { border-color: var(--ink); }
+  .amz.ghost { color: var(--muted); font-weight: 600; }
+  .is-free .paid-only, body:not(.is-free) .free-only { display: none !important; }
+  .ver ul { margin: 6px 0 0; padding-left: 18px; }
+  .ver li { margin: 4px 0; }
+  .is-free [data-mode-card="free"], body:not(.is-free) [data-mode-card="paid"] { outline: 2px solid var(--tpu); outline-offset: -2px; }
+  em.pack { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .kit { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+  .kit .btn { text-decoration: none; white-space: nowrap; }
+  .kit > div { flex: 1; min-width: 240px; font-size: 15px; line-height: 1.5; }
+  .buy-actions { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .kv { grid-template-columns: 120px 1fr; }
+    header.hero { padding-top: 48px; }
+  }
+
+  .v-seg, .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--ink); padding: 6px 13px; border-radius: 999px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .btn { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .btn:hover { border-color: var(--ink); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .sizes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: start; }
+  .sizes-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .sz { display: grid; grid-template-columns: minmax(120px, 1fr) 1.2fr 104px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .sz-l { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .sz-l small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .sz input[type=range] { width: 100%; accent-color: var(--tpu); }
+  .sz-n { display: flex; align-items: center; gap: 4px; }
+  .sz-n input { width: 72px; font: inherit; font-size: 14px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+  .sz-own { display: none; grid-column: 1 / -1; justify-content: flex-end; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: -2px; cursor: pointer; }
+  .sz.atmax .sz-own { display: flex; }
+  .sz.custom .sz-n input { border-color: #d99a00; }
+  .sz-n i { font-style: normal; font-size: 12px; color: var(--muted); }
+  #checks { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  #checks .ck.fixed { grid-column: 1 / -1; }
+  .ck { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+  .ck b { display: block; }
+  .ck span { color: var(--muted); }
+  .ck-i { width: 22px; height: 22px; border-radius: 50%; display: grid !important; place-items: center; font-size: 12px; color: #fff; margin-top: 1px; }
+  .ck.ok .ck-i { background: #2f8f4e; } .ck.info .ck-i { background: #6b7280; } .ck.warn .ck-i { background: #d99a00; } .ck.stop .ck-i { background: var(--tpu); }
+  .ck-summary { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: #fff; }
+  .ck-summary.ok { background: #2f8f4e; } .ck-summary.warn { background: #d99a00; } .ck-summary.stop { background: var(--tpu); }
+  .ck-inline.stop { color: var(--tpu); font-weight: 600; font-size: 13px; }
+  .parts-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .pcard { margin-bottom: 14px; }
+  .pcard-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pcard-top h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .sheetbar { font-size: 13px; color: var(--muted); margin: 4px 0 10px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .sheet { white-space: nowrap; color: var(--ink); font-weight: 600; }
+  td.get { white-space: nowrap; text-align: right; }
+  td.get button, .sheet button { font: inherit; font-size: 12px; font-weight: 700; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; margin-left: 4px; cursor: pointer; }
+  td.get button:hover, .sheet button:hover { border-color: var(--ink); }
+  .pnote { font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .tag.opt { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .toggle { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .guide { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .a-canvas { position: relative; min-height: 380px; background: linear-gradient(#f6f4ef, #ebe7de); touch-action: none; }
+  .a-canvas canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+  .guide { min-height: 520px; }
+  .a-side { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .a-count { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .a-title { font-size: 22px; letter-spacing: -.02em; margin: 0; }
+  .a-text { margin: 0; }
+  .a-need { flex: 1; font-size: 14px; }
+  .a-need ul { margin: 4px 0 0; padding-left: 18px; }
+  .a-need li { margin: 1px 0; }
+  .a-bar { position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: var(--tpu); z-index: 2; opacity: 0; transition: opacity .3s; }
+  .a-ov { position: absolute; left: 14px; bottom: 14px; max-width: min(460px, calc(100% - 28px)); background: rgba(255,255,255,.93); color: #161616; border-radius: 12px; padding: 12px 14px; z-index: 2; opacity: 0; transform: translateY(6px); transition: opacity .15s, transform .15s; pointer-events: none; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .playing .a-ov, .playing .a-bar { opacity: 1; transform: none; }
+  .ov-step { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--tpu); }
+  .ov-title { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+  .ov-line { font-size: 14px; color: #444; line-height: 1.4; margin: 2px 0 6px; }
+  .ov-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ov-chips span { font-size: 12px; background: #f1eee8; border-radius: 99px; padding: 2px 9px; }
+  [data-asm-play] { width: 100%; }
+  .a-nav { display: flex; gap: 8px; }
+  .a-nav .btn { flex: 1; }
+  .a-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+  .a-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: var(--line); cursor: pointer; }
+  .a-dots button[aria-current="step"] { background: var(--tpu); width: 26px; border-radius: 6px; }
+  .a-legend { font-size: 12px; color: var(--muted); }
+  .safety { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .safety .card h3 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .verdict { white-space: nowrap; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; background: #d99a00; }
+  .verdict.no { background: var(--tpu); } .verdict.yes { background: #2f8f4e; }
+  body:not(.is-d2) .d2only { display: none; }
+  @media (max-width: 820px) { .sizes, .guide, .safety, #checks { grid-template-columns: 1fr; } .a-canvas { min-height: 300px; } .sz { grid-template-columns: 1fr 104px; } .sz input[type=range] { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+<style>
+  .sitebar { border-bottom: 1px solid var(--line); background: var(--card); }
+  .sitebar .wrap { display: flex; gap: 4px; padding-top: 8px; padding-bottom: 8px; overflow-x: auto; align-items: center; }
+  .sitebar span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 8px; white-space: nowrap; }
+  .sitebar a { white-space: nowrap; text-decoration: none; font-size: 14px; padding: 5px 12px; border-radius: 999px; color: var(--muted); }
+  .sitebar a:hover { color: var(--ink); }
+  .sitebar a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+  #mviewer .v-status { display: block; font-size: 12px; color: #2b2b2b; }
+  #mviewer .v-toasts { display: block; font-size: 13px; background: rgba(22,22,22,.86); color: #fff; padding: 7px 12px; border-radius: 10px; opacity: 0; transition: opacity .3s; }
+  #mviewer .v-toasts.on { opacity: 1; }
+  #mviewer .v-caption { background: rgba(255,255,255,.92); border-radius: 12px; padding: 10px 14px; right: auto; max-width: min(520px, calc(100% - 28px)); opacity: 0; transition: opacity .3s; }
+  #mviewer .v-caption.on { opacity: 1; }
+  .m-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; padding: 14px 16px 18px; }
+  .m-row { display: grid; grid-template-columns: 150px 1fr 62px; gap: 10px; align-items: center; font-size: 14px; border-radius: 8px; padding: 2px 6px; transition: background .3s; }
+  .m-row.hot { background: color-mix(in srgb, var(--tpu) 14%, transparent); }
+  .m-row i { font-style: normal; color: var(--muted); font-size: 12px; display: block; line-height: 1.2; }
+  .m-row input { accent-color: var(--tpu); width: 100%; }
+  .m-row output { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  #mviewer.is-build .v-canvas { height: 470px; }
+  .build { display: grid; grid-template-columns: 1fr; }
+  .b-side { padding: 18px 20px 20px; display: grid; grid-template-columns: 1fr auto; gap: 8px 18px; border-top: 1px solid var(--line); }
+  .b-count { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); grid-column: 1 / -1; }
+  .b-title { font-size: 22px; letter-spacing: -.02em; margin: 0; grid-column: 1 / -1; }
+  .b-text { margin: 0; grid-column: 1 / -1; }
+  .b-need { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; background: var(--bg); }
+  .b-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .b-dots button { width: 11px; height: 11px; border-radius: 50%; border: 0; padding: 0; background: var(--line); cursor: pointer; }
+  .b-dots button[aria-current="step"] { background: var(--tpu); transform: scale(1.25); }
+  .b-nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .measure { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .measure .card b { display: block; font-size: 15px; margin-bottom: 2px; }
+  #m-buy label.check { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  #m-buy label.check:last-child { border-bottom: 0; }
+  @media (max-width: 760px) { .m-sliders, .measure { grid-template-columns: 1fr; } .m-row { grid-template-columns: 120px 1fr 56px; } .b-side { grid-template-columns: 1fr; } .b-nav { justify-content: flex-start; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/monitor.js"></script>
+</head>
+<body>
+
+<div class="sitebar"><div class="wrap"><span>Builds</span><a href="./">Laptop arm + mini desk</a><a href="monitor-arm.html" aria-current="page">Monitor arm</a></div></div>
+
+<header class="hero wrap">
+  <div class="eyebrow">Build guide · 3D print + store bolts · For a Curtis LEDVD152A 15.6" TV</div>
+  <h1>Mini Monitor Arm</h1>
+  <p class="lead">A pole arm that clamps to the back edge of the desk. Pull the TV forward, back, left or right, turn it, slide it up or down the pole, and tip it slightly. Every joint is a printed part on a steel M8 bolt, and a knob sets how stiff it is.</p>
+  <div class="stats" id="m-stats"></div>
+
+  <div id="mviewer" class="viewer" tabindex="0">
+    <div class="v-top">
+      <div class="v-seg" role="tablist" aria-label="View">
+        <button role="tab" data-vtab="move" aria-selected="true">Move it</button>
+        <button role="tab" data-vtab="build" aria-selected="false">Build it</button>
+      </div>
+      <div class="v-actions">
+        <button class="v-play" data-play aria-pressed="false">Play animation</button>
+        <button data-reset>Reset</button>
+      </div>
+    </div>
+    <div class="v-canvas">
+      <div class="v-loading">Loading 3D model…</div>
+      <div class="v-status"></div>
+      <div class="v-toasts" aria-live="polite"></div>
+      <div class="v-caption" aria-live="polite"></div>
+    </div>
+    <div data-vpane="move">
+      <p class="pnote" style="padding:10px 16px 0;margin:0">Drag a part to move its joint: the red collar slides, the arm swings and folds, and the TV turns (hold Shift to tilt it). Drag empty space to look around.</p>
+      <div class="m-sliders"></div>
+    </div>
+    <div data-vpane="build" hidden>
+      <div class="b-side">
+        <div class="b-count"></div>
+        <h3 class="b-title"></h3>
+        <p class="b-text"></p>
+        <div class="b-need"></div>
+        <div class="b-dots" role="group" aria-label="Steps"></div>
+        <div class="b-nav"><button class="btn" data-bplay>▶ Play build</button><button class="btn" data-bprev>← Back</button><button class="btn primary" data-bnext>Next step →</button></div>
+      </div>
+    </div>
+    <noscript><p class="sub">The 3D viewer needs JavaScript.</p></noscript>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#mviewer">3D</a>
+  <a href="#measure">Measure first</a>
+  <a href="#print">What to print</a>
+  <a href="#settings">Print settings</a>
+  <a href="#buy">What to buy</a>
+  <a href="#assembly">Assembly</a>
+  <a href="#use">Using it</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="measure">
+  <h2>Measure before you print</h2>
+  <p class="sub">The model uses estimates for the TV. Check these three things so the parts fit the first time.</p>
+  <div class="measure">
+    <div class="card"><b>VESA hole spacing</b>Measure between the 4 screw holes on the back of the TV. The plate is made for <b>75 × 75 mm</b>. If yours is 100 × 100, the plate needs changing.</div>
+    <div class="card"><b>Screw size</b>Take one screw out of the stand. If it's <b>M4</b> (4 mm), reuse those, or buy M4 × 12. They should go about 7 mm into the TV.</div>
+    <div class="card"><b>Desk top</b>The clamp fits desk tops <b>12–38 mm</b> thick. Leave about <b>2 cm</b> between the desk and the wall.</div>
+  </div>
+  <div class="note">Weight: the arm is designed for a TV up to about 3 kg. Straight out, that puts about 11 N·m on the pole, which PETG handles easily. Fold the arm in when you're not using it, and don't lean on the TV.</div>
+</section>
+
+<section id="print">
+  <h2>What to print</h2>
+  <p class="sub">Every file is already laid flat the way it should print. Nut pockets are hex-shaped, so an M8 nut presses in and can't spin.</p>
+  <div class="kit card"><div><b>All print files in one zip</b> (STL, millimetres).</div><a class="btn primary" href="files/monitor/Monitor-arm-print.zip" download>Download all (zip)</a></div>
+  <div class="tablewrap"><table><thead><tr><th>Qty</th><th>Part</th><th>Filament</th><th>Size</th><th></th></tr></thead><tbody id="m-print-rows"></tbody></table></div>
+  <div class="note">The two pole halves are 219 and 230 mm tall, so your printer needs at least 230 mm of height. Most bed-slinger and core-XY printers (Ender 3, Bambu A1/P1, Prusa MK4) have that.</div>
+</section>
+
+<section id="settings">
+  <h2>Print settings</h2>
+  <div class="grid2">
+    <div class="card"><h3>PETG (everything grey, black and the red collar)</h3>
+      <div class="kv"><div>Layer</div><div>0.2 mm</div><div>Walls</div><div>5–6 for the clamp, collars, links, head and plate; 4 for the rest</div><div>Infill</div><div>40–50% gyroid for structural parts, 30% for knobs</div><div>Supports</div><div>Only where the table says, touching the build plate</div><div>Why PETG</div><div>PLA slowly bends under a constant load. PETG doesn't creep as much.</div></div></div>
+    <div class="card"><h3>TPU (red grip pad + friction washers)</h3>
+      <div class="kv"><div>Layer</div><div>0.2 mm</div><div>Infill</div><div>100%</div><div>Speed</div><div>Slow, about 20 mm/s</div><div>Job</div><div>The washers give each joint smooth, even friction, so it doesn't creak or jump</div></div></div>
+  </div>
+</section>
+
+<section id="buy">
+  <h2>What to buy</h2>
+  <p class="sub">All standard hardware-store parts. Tick things off as you get them; this page remembers.</p>
+  <div class="card" id="m-buy"></div>
+  <div class="buy-actions" style="margin-top:12px"><button class="btn" data-copy>Copy shopping list</button> <span class="pnote" id="m-copied"></span></div>
+</section>
+
+<section id="assembly">
+  <h2>Assembly</h2>
+  <p class="sub">About an hour, plus the epoxy curing overnight. Open <b>Build it</b> in the 3D viewer above to watch each step with the parts dropping in, or press <b>Play build</b>. Use the ← → keys to step through.</p>
+  <p><a class="btn primary" href="#mviewer" onclick="document.querySelector('[data-vtab=build]').click()">Open the build steps ↑</a></p>
+</section>
+
+<section id="use">
+  <h2>Using it</h2>
+  <div class="grid2">
+    <div class="card"><h3>Moving it</h3><ul>
+      <li><b>Forward / back / left / right:</b> just pull the TV. The arm swings at the pole, folds at the elbow, and the head turns the screen back toward you.</li>
+      <li><b>Up / down:</b> loosen the red stop collar and the arm collar knob, slide both on the pole, tighten the red collar first.</li>
+      <li><b>Tilt:</b> loosen the tilt knob a quarter turn, set it between −5° and +10°, tighten.</li></ul></div>
+    <div class="card"><h3>If something sags</h3><ul>
+      <li><b>TV tips forward:</b> tighten the tilt knob a bit more.</li>
+      <li><b>Arm drifts sideways:</b> tighten the elbow or head knob. The TPU washer gives the grip.</li>
+      <li><b>Arm slides down the pole:</b> the red stop collar catches it. Re-tighten the collar knob.</li>
+      <li><b>Pole leans:</b> tighten the desk clamp knob and the socket bolt.</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">Mini Monitor Arm · 3D-printed PETG + TPU · steel M8 bolts</footer>
+</body>
+</html>
