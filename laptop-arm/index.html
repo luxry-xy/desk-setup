@@ -129,6 +129,22 @@
   .ck.fixed .ck-i { background: #d96e00; }
   .fixbtn { margin-top: 6px; font-size: 13px; padding: 4px 12px; }
   @media (max-width: 720px) { .size-fields.compact fieldset { width: 100%; margin-right: 0; } .v-tabs .v-help { margin-left: 0; padding: 4px 0 0; width: 100%; } .v-lbl { font-size: 11px; } .v-lbl.arm { display: none; } .v-toasts { top: auto; bottom: 40px; left: 12px; right: 12px; max-width: none; align-items: stretch; } .v-status { font-size: 11px; } }
+  .buy-group { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+  .buy-group:first-child { margin-top: 0; }
+  .buy-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .buy-row .check { flex: 1; }
+  .amz { flex: none; font-size: 12px; font-weight: 700; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; margin-top: 4px; white-space: nowrap; }
+  .amz:hover { border-color: var(--ink); }
+  .amz.ghost { color: var(--muted); font-weight: 600; }
+  .is-free .paid-only, body:not(.is-free) .free-only { display: none !important; }
+  .ver ul { margin: 6px 0 0; padding-left: 18px; }
+  .ver li { margin: 4px 0; }
+  .is-free [data-mode-card="free"], body:not(.is-free) [data-mode-card="paid"] { outline: 2px solid var(--tpu); outline-offset: -2px; }
+  em.pack { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .kit { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+  .kit .btn { text-decoration: none; white-space: nowrap; }
+  .kit > div { flex: 1; min-width: 240px; font-size: 15px; line-height: 1.5; }
+  .buy-actions { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
   footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; }
   @media (max-width: 720px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -183,10 +199,23 @@
   .guide { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .a-canvas { position: relative; min-height: 380px; background: linear-gradient(#f6f4ef, #ebe7de); touch-action: none; }
   .a-canvas canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+  .guide { min-height: 520px; }
   .a-side { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
   .a-count { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .a-title { font-size: 22px; letter-spacing: -.02em; margin: 0; }
-  .a-text { margin: 0; flex: 1; }
+  .a-text { margin: 0; }
+  .a-need { flex: 1; font-size: 14px; }
+  .a-need ul { margin: 4px 0 0; padding-left: 18px; }
+  .a-need li { margin: 1px 0; }
+  .a-bar { position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: var(--tpu); z-index: 2; opacity: 0; transition: opacity .3s; }
+  .a-ov { position: absolute; left: 14px; bottom: 14px; max-width: min(460px, calc(100% - 28px)); background: rgba(255,255,255,.93); color: #161616; border-radius: 12px; padding: 12px 14px; z-index: 2; opacity: 0; transform: translateY(6px); transition: opacity .15s, transform .15s; pointer-events: none; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .playing .a-ov, .playing .a-bar { opacity: 1; transform: none; }
+  .ov-step { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--tpu); }
+  .ov-title { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
+  .ov-line { font-size: 14px; color: #444; line-height: 1.4; margin: 2px 0 6px; }
+  .ov-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ov-chips span { font-size: 12px; background: #f1eee8; border-radius: 99px; padding: 2px 9px; }
+  [data-asm-play] { width: 100%; }
   .a-nav { display: flex; gap: 8px; }
   .a-nav .btn { flex: 1; }
   .a-dots { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -199,12 +228,19 @@
   .verdict.no { background: var(--tpu); } .verdict.yes { background: #2f8f4e; }
   body:not(.is-d2) .d2only { display: none; }
   @media (max-width: 820px) { .sizes, .guide, .safety, #checks { grid-template-columns: 1fr; } .a-canvas { min-height: 300px; } .sz { grid-template-columns: 1fr 104px; } .sz input[type=range] { grid-column: 1 / -1; grid-row: 2; } }
+  .sitebar { border-bottom: 1px solid var(--line); background: var(--card); }
+  .sitebar .wrap { display: flex; gap: 4px; padding-top: 8px; padding-bottom: 8px; overflow-x: auto; align-items: center; }
+  .sitebar span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-right: 8px; white-space: nowrap; }
+  .sitebar a { white-space: nowrap; text-decoration: none; font-size: 14px; padding: 5px 12px; border-radius: 999px; color: var(--muted); }
+  .sitebar a:hover { color: var(--ink); }
+  .sitebar a[aria-current="page"] { background: var(--ink); color: var(--bg); }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","fflate":"https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js"}}</script>
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
+<div class="sitebar"><div class="wrap"><span>Builds</span><a href="./" aria-current="page">Laptop arm + mini desk</a><a href="monitor-arm.html">Monitor arm</a></div></div>
 
 <header class="hero wrap">
   <div class="eyebrow">Build guide · Laser cut + 3D print · Every size adjustable</div>
@@ -217,6 +253,10 @@
       <div class="v-seg" role="group" aria-label="Design">
         <button data-design="1" aria-pressed="true">Design 1 · desk base</button>
         <button data-design="2" aria-pressed="false">Design 2 · folding legs</button>
+      </div>
+      <div class="v-seg" role="group" aria-label="Version">
+        <button data-mode="free" aria-pressed="false" title="Only a 3D printer and filament">Free · print only</button>
+        <button data-mode="paid" aria-pressed="true" title="Bolts, plywood and glue from the store">Paid · store parts</button>
       </div>
       <div class="v-actions">
         <button class="v-play" data-play aria-pressed="false">Start</button>
@@ -243,10 +283,11 @@
 <nav class="toc"><div class="wrap">
   <a href="#viewer">3D</a>
   <a href="#precautions">Precautions</a>
+  <a href="#versions">Free vs paid</a>
   <a href="#designs">Designs</a>
   <a href="#parts">Parts &amp; files</a>
   <a href="#settings">Print settings</a>
-  <a href="#hardware">Hardware</a>
+  <a href="#hardware">What to buy</a>
   <a href="#assembly">Assembly</a>
   <a href="#modes">Modes</a>
 </div></nav>
@@ -317,6 +358,31 @@
   </div>
 </section>
 
+<section id="versions">
+  <h2>Free or paid version</h2>
+  <p class="sub">Both designs come in two versions. Switch with the buttons on the 3D model: the parts, files, shopping list, checks and assembly steps all follow.</p>
+  <div class="grid2">
+    <div class="card ver" data-mode-card="free">
+      <h3>Free · 3D print only</h3>
+      <ul>
+        <li><b>Nothing to buy</b> if you have a printer: about 1.5 kg of PETG and a little TPU.</li>
+        <li>Printed threaded pins and knobs replace the bolts and nuts. No glue: parts press-fit, the clamp prints in one piece.</li>
+        <li>Tray and long parts split into pieces that fit your print bed and slide together with dovetails.</li>
+        <li><b>Limits:</b> about half the holding power (the checks show the heaviest laptop it holds), more bounce, and the knobs need re-snugging every week or two as the plastic relaxes. Lots of print time.</li>
+      </ul>
+    </div>
+    <div class="card ver" data-mode-card="paid">
+      <h3>Paid · store parts</h3>
+      <ul>
+        <li>Steel M8 bolts, 1/4″ Baltic birch plywood and wood glue from Amazon or a hardware store (one-click cart in <a href="#hardware">What to buy</a>).</li>
+        <li>Laser-cut plywood is about 5× stiffer than printed plastic, and steel bolts clamp the joints about twice as hard.</li>
+        <li>Holds heavier laptops further out, stays put, and only the small parts are printed.</li>
+        <li>Needs a laser cutter (school makerspace or library) and a day for glue to dry.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="designs">
   <h2>Pick a design</h2>
   <p class="sub">Both use the same twin arm, shelf clamp and tray. Only the desk-mode legs differ. Switch with the buttons on the 3D model.</p>
@@ -344,17 +410,19 @@
 
 <section id="parts">
   <h2>Parts &amp; files</h2>
-  <p class="sub">Made for <b class="cur-design"></b> at your sizes. Laser parts go to the laser cutter (LightBurn), printed parts go to your slicer (Bambu Studio, PrusaSlicer, Cura, Orca). Each row downloads just that part; the zip buttons grab everything.</p>
+  <p class="sub">Made for <b class="cur-design"></b> at your sizes. <span class="paid-only">Laser parts go to the laser cutter (LightBurn), printed parts go to your slicer (Bambu Studio, PrusaSlicer, Cura, Orca).</span><span class="free-only">Every part goes to your slicer (Bambu Studio, PrusaSlicer, Cura, Orca), already split to fit your print bed.</span> Each row downloads just that part; the zip buttons grab everything.</p>
   <div class="parts-head"><span class="ck-summary"></span><label class="toggle"><input type="checkbox" id="cradle-toggle"> Include the optional HDMI hub cradle</label></div>
-  <div class="card pcard">
+  <div class="card pcard paid-only">
     <div class="pcard-top"><h3><span class="tag wood">Laser cut</span> 1/4″ plywood · SVG for LightBurn, DXF for anything else</h3><button class="btn primary" data-zip="laser">All laser files (.zip)</button></div>
     <div class="sheetbar">Whole sheets, laid out for your bed: <span id="sheet-links"></span></div>
     <div class="tablewrap"><table><thead><tr><th>Qty</th><th>Part</th><th>Size</th><th></th></tr></thead><tbody id="laser-rows"></tbody></table></div>
   </div>
   <div class="card pcard">
-    <div class="pcard-top"><h3><span class="tag pla">3D print</span> STL, already sitting flat</h3><button class="btn primary" data-zip="print">All print files (.zip)</button></div>
+    <div class="pcard-top"><h3><span class="tag pla">3D print</span> STL, already sitting flat<span class="free-only"> · every part, made to your sizes</span></h3><button class="btn primary" data-zip="print">All print files (.zip)</button></div>
     <div class="tablewrap"><table><thead><tr><th>Qty</th><th>Part</th><th>Filament</th><th>Size</th><th></th></tr></thead><tbody id="print-rows"></tbody></table></div>
   </div>
+  <p class="note free-only"><b>Print one test piece first.</b> Print a tray fin and push its tab into a corner offcut of the tray plate's slot (or print the tray piece with the fin slots first). It should press in snugly. If it's loose or won't go, change the <b>layer thickness</b> in <a href="#viewer">Change sizes</a> and download again. Run one knob onto one pin before printing all of them.</p>
+  <div class="paid-only">
   <p class="note"><b>Cut one test piece first.</b> Cut a tray fin layer and check its tab fits the tray slot before cutting everything. If it's loose or tight, set your measured plywood thickness in <a href="#viewer">Change sizes</a> and download again.</p>
   <h3 style="margin:26px 0 10px">Into LightBurn in 4 steps</h3>
   <ol class="steps">
@@ -364,6 +432,7 @@
     <li><b>Test, then cut.</b> Cut one small part first and check it fits. Then run the full sheet.</li>
   </ol>
   <p class="note">The sheet layouts already fit the laser bed size you entered in <b>Change sizes</b>.</p>
+  </div>
 </section>
 
 <section id="settings">
@@ -397,7 +466,20 @@
       <ul><li>Dry the spool first; wet TPU strings and bubbles.</li></ul>
     </div>
   </div>
-  <div class="grid2" style="margin-top:14px">
+  <div class="card free-only" style="margin-top:14px">
+    <h3><span class="tag pla">PETG</span>&nbsp; free version: arms, clamp, tray, pins and knobs</h3>
+    <div class="kv">
+      <div>Arms, clamp, fins</div><div>0.2 mm layers, 5 walls, 40% gyroid, flat on the bed</div>
+      <div>Tray, rails, base, legs</div><div>0.2 mm layers, 3 walls, 20% gyroid</div>
+      <div>Pins, knobs, clamp screw + block</div><div>0.16 mm layers, 100% infill, standing up (threads vertical), no supports</div>
+      <div>Washers</div><div>PETG ones 100%, TPU friction washers 3 walls</div>
+    </div>
+    <ul>
+      <li>Thread fit: run each knob onto its pin before assembly. If it's tight, set your slicer's horizontal expansion (XY compensation) to −0.05 mm for the knobs and print again.</li>
+      <li>Dovetails: clean any elephant's foot off the bottom edge with a file so the pieces slide together.</li>
+    </ul>
+  </div>
+  <div class="grid2 paid-only" style="margin-top:14px">
     <div class="card">
       <h3><span class="tag wood">Laser</span>&nbsp; 1/4″ plywood</h3>
       <ul>
@@ -416,35 +498,36 @@
 </section>
 
 <section id="hardware">
-  <h2>Hardware &amp; supplies</h2>
-  <p class="sub">Tick things off as you get them.</p>
-  <div class="card" id="checklist">
-    <label class="check"><input type="checkbox" data-k="b1"><span>1/4″ plywood: the number of sheets for your sizes is shown at the top (“sheets on your laser bed”)</span></label>
-    <label class="check"><input type="checkbox" data-k="b2"><span>6 × M8 × 40 mm hex bolts, ISO 4017 (shoulder, elbow, wrist on both arms, for a 2-section arm)</span></label>
-    <label class="check"><input type="checkbox" data-k="b3"><span>1 × M8 × 45 mm countersunk (flat-head) bolt, ISO 10642 (swivel)</span></label>
-    <label class="check"><input type="checkbox" data-k="b4"><span>7 × M8 nuts, ISO 4032 (pressed into the knobs)</span></label>
-    <label class="check"><input type="checkbox" data-k="b5"><span>13 × M8 flat washers (ISO 7089, Ø16) and 12 × 1 mm rubber or cork washers (Ø20, M8 hole)</span></label>
-    <label class="check" id="hw-extra" hidden><input type="checkbox" data-k="b11"><span></span></label>
-    <label class="check"><input type="checkbox" data-k="b6"><span>1 × M6 × 40 mm hex bolt + 1 × M6 nut (clamp screw)</span></label>
-    <label class="check"><input type="checkbox" data-k="b7"><span>Design 2 only: 4 × M5 × 35 hex bolts, 4 × M5 nuts, 8 × M5 washers, 8 × 1 mm rubber washers (M5), 8 × M3 × 12 flat-head bolts + nuts</span></label>
-    <label class="check"><input type="checkbox" data-k="b8"><span>Optional: 2 × #6 wood screws, about 1-1/4″ (HDMI cradle)</span></label>
-    <label class="check"><input type="checkbox" data-k="b9"><span>PETG (~150 g, Design 2 ~200 g) and TPU 95A (~150 g)</span></label>
-    <label class="check"><input type="checkbox" data-k="b10"><span>Wood glue, clamps, 220-grit sandpaper</span></label>
+  <h2>What to buy</h2>
+  <p class="sub free-only">The free version is printed top to bottom, so the only thing on the list is filament. Amounts update with your sizes.</p>
+  <p class="sub paid-only">Everything else is laser cut or 3D printed (see <a href="#parts">Parts &amp; files</a>). These are standard metric parts from any hardware store, or grab a metric bolt assortment kit online. Counts update with your design and arm sections. Tick things off as you get them.</p>
+  <div class="card kit paid-only needs-cart">
+    <div><b>One click:</b> put every bolt, nut, washer, the plywood, filament and glue in your Amazon cart, already sized for your design and arm sections (<span id="cart-count"></span>). Amazon shows the list first, so you can remove anything you already have before adding.</div>
+    <a class="btn primary" id="cart-btn" href="#" target="_blank" rel="noopener">Add all to Amazon cart ↗</a>
   </div>
+  <div class="card kit free-only" id="buy-free"><div><b>Free version: nothing to buy.</b> Every part, including the pins, knobs and washers, is 3D printed. You just need filament.</div></div>
+  <div class="card" id="checklist"></div>
+  <p class="pnote paid-only">“Find on Amazon” searches for the exact size written on that row, so pick any well-rated listing. Bolts come in packs, so you'll have spares.</p>
+  <div class="buy-actions"><button class="btn" data-copy-buy>Copy shopping list</button><span class="pnote" id="buy-copied"></span></div>
 </section>
 
 <section id="assembly">
   <h2>Assembly</h2>
-  <p class="sub">An afternoon, plus glue drying time. Click through the steps: new parts are in colour, parts from earlier steps are faded. Drag the picture to look around.</p>
+  <p class="sub">An afternoon, plus glue drying time. Click through the steps, or press <b>Play animation</b> to watch the whole build with your sizes: new parts drop in, in colour, and every step lists exactly what it uses. Drag the picture to look around.</p>
   <div class="guide" id="assembly-guide" tabindex="0">
-    <div class="a-canvas"></div>
+    <div class="a-canvas">
+      <div class="a-bar"></div>
+      <div class="a-ov" aria-live="polite"><div class="ov-step"></div><div class="ov-title"></div><div class="ov-line"></div><div class="ov-chips"></div></div>
+    </div>
     <div class="a-side">
       <div class="a-count"></div>
       <h3 class="a-title"></h3>
       <p class="a-text"></p>
+      <div class="a-need"></div>
       <div class="a-dots" role="group" aria-label="Steps"></div>
       <div class="a-nav"><button class="btn" data-prev>← Back</button><button class="btn primary" data-next>Next step →</button></div>
-      <div class="a-legend">Tip: use the ← → arrow keys.</div>
+      <button class="btn" data-asm-play>▶ Play animation</button>
+      <div class="a-legend">Tip: use the ← → arrow keys. <span class="paid-only">Prefer a video? <a href="files/video/Assembly_Design-1.mp4" download>Design 1</a> · <a href="files/video/Assembly_Design-2.mp4" download>Design 2</a> (default sizes).</span></div>
     </div>
   </div>
 </section>
@@ -480,21 +563,6 @@
 <footer class="wrap">Twin Laptop Arm + Mini Desk · laser-cut plywood + PETG + TPU</footer>
 
 
-<script>
-  (function () {
-    var boxes = document.querySelectorAll('#checklist input[type=checkbox]');
-    var saved = {};
-    try { saved = JSON.parse(localStorage.getItem('deskPlatformTwinChecklist') || '{}'); } catch (e) {}
-    boxes.forEach(function (b) {
-      var span = b.nextElementSibling;
-      if (saved[b.dataset.k]) { b.checked = true; span.classList.add('done'); }
-      b.addEventListener('change', function () {
-        span.classList.toggle('done', b.checked);
-        saved[b.dataset.k] = b.checked;
-        try { localStorage.setItem('deskPlatformTwinChecklist', JSON.stringify(saved)); } catch (e) {}
-      });
-    });
-  })();
-</script>
+
 </body>
 </html>

@@ -63,19 +63,100 @@ export function nest(templates, P, gap = 4, margin = 5) {
 
 // STL for the generated bumper quarters
 const exporter = new STLExporter();
-export function bumperSTL(P, mirrored) {
-  const group = new THREE.Group();
-  for (const s of bumperQuarter(P, mirrored)) {
-    const g = extrude(s.poly, s.dz);
-    g.translate(0, 0, s.z0);
-    group.add(new THREE.Mesh(g));
+export function bumperSTL(P, mirrored) { return stlBytes(slabTris(bumperQuarter(P, mirrored))); }
+
+// Watertight STL from stacked slabs: caps from the 2D triangulation, walls straight from each ring,
+// so every edge is shared by exactly two triangles (three.js's ExtrudeGeometry can leave gaps around many holes).
+// earcut can bridge between holes along a line that passes through other corners (holes whose edges line up).
+// Split any triangle that has a vertex sitting on one of its edges, so caps and walls share every edge.
+function fixT(faces, pts) {
+  // grid of points for quick lookup
+  const cell = 20, grid = new Map(), key = (x, y) => `${Math.floor(x / cell)},${Math.floor(y / cell)}`;
+  pts.forEach(([x, y], i) => { const k = key(x, y); (grid.get(k) || grid.set(k, []).get(k)).push(i); });
+  const onEdge = (a, b) => {
+    const [ax, ay] = pts[a], [bx, by] = pts[b], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy, out = [];
+    const x0 = Math.min(ax, bx), x1 = Math.max(ax, bx), y0 = Math.min(ay, by), y1 = Math.max(ay, by);
+    for (let gx = Math.floor(x0 / cell); gx <= Math.floor(x1 / cell); gx++) for (let gy = Math.floor(y0 / cell); gy <= Math.floor(y1 / cell); gy++)
+      for (const i of grid.get(`${gx},${gy}`) || []) {
+        if (i === a || i === b) continue;
+        const [px, py] = pts[i], t = ((px - ax) * dx + (py - ay) * dy) / L2;
+        if (t <= 1e-9 || t >= 1 - 1e-9) continue;
+        const cr = (px - ax) * dy - (py - ay) * dx;
+        if (Math.abs(cr) / Math.sqrt(L2) < 1e-6) out.push([t, i]);
+      }
+    return out.sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  };
+  const out = [], todo = faces.map((f) => [...f]);
+  while (todo.length) {
+    const [a, b, c] = todo.pop();
+    let split = false;
+    for (const [u, v, w] of [[a, b, c], [b, c, a], [c, a, b]]) {
+      const mid = onEdge(u, v);
+      if (!mid.length) continue;
+      const chain = [u, ...mid, v];
+      for (let k = 0; k < chain.length - 1; k++) todo.push([chain[k], chain[k + 1], w]);
+      split = true; break;
+    }
+    if (!split) out.push([a, b, c]);
   }
-  const box = new THREE.Box3().setFromObject(group);
-  group.position.set(-box.min.x, -box.min.y, -box.min.z);
-  group.updateMatrixWorld(true);
-  const dv = exporter.parse(group, { binary: true });
-  return new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+  return out;
 }
+function slabTris(slabs) {
+  const tris = [];   // flat list of [x,y,z] x 3
+  const area2 = (r) => { let a = 0; for (let i = 0; i < r.length; i++) { const [x0, y0] = r[i], [x1, y1] = r[(i + 1) % r.length]; a += x0 * y1 - x1 * y0; } return a; };
+  for (const { poly, z0, dz } of slabs) {
+    const z1 = z0 + dz;
+    for (const pg of poly) {
+      const rings = pg.map((r, k) => {
+        let q = r.slice(0, -1).filter((p, i, arr) => i === 0 || Math.hypot(p[0] - arr[i - 1][0], p[1] - arr[i - 1][1]) > 1e-9);
+        // drop points that sit on a straight edge: the triangulator skips them, which would leave gaps against the walls
+        for (let pass = 0; pass < 3; pass++) q = q.filter((p, i, arr) => {
+          const a = arr[(i - 1 + arr.length) % arr.length], b = arr[(i + 1) % arr.length];
+          const cr = (p[0] - a[0]) * (b[1] - p[1]) - (p[1] - a[1]) * (b[0] - p[0]);
+          return Math.abs(cr) > 1e-7 * (Math.hypot(p[0] - a[0], p[1] - a[1]) + Math.hypot(b[0] - p[0], b[1] - p[1]) + 1e-9) ** 1;
+        });
+        const ccw = area2(q) > 0;
+        if ((k === 0) !== ccw) q = q.reverse();   // outer counter-clockwise, holes clockwise
+        return q;
+      });
+      const V = (r) => r.map(([x, y]) => new THREE.Vector2(x, y));
+      const all = rings.flat();
+      const faces = fixT(THREE.ShapeUtils.triangulateShape(V(rings[0]), rings.slice(1).map(V)), all);
+      for (const [a, b, c] of faces) {
+        const A = all[a], B = all[b], C = all[c];
+        // make each cap triangle face the right way
+        const up = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]) > 0;
+        const [P, Q] = up ? [B, C] : [C, B];
+        tris.push([A[0], A[1], z1], [P[0], P[1], z1], [Q[0], Q[1], z1]);
+        tris.push([A[0], A[1], z0], [Q[0], Q[1], z0], [P[0], P[1], z0]);
+      }
+      for (const r of rings) for (let i = 0; i < r.length; i++) {
+        const [x0, y0] = r[i], [x1, y1] = r[(i + 1) % r.length];
+        tris.push([x0, y0, z0], [x1, y1, z0], [x1, y1, z1]);
+        tris.push([x0, y0, z0], [x1, y1, z1], [x0, y0, z1]);
+      }
+    }
+  }
+  return tris;
+}
+function stlBytes(tris) {
+  // lay flat: long side along x, sitting at the origin
+  let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y, z] of tris) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); z0 = Math.min(z0, z); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  const rot = y1 - y0 > x1 - x0;
+  const pt = ([x, y, z]) => (rot ? [y - y0, x1 - x, z - z0] : [x - x0, y - y0, z - z0]);
+  const n = tris.length / 3, buf = new ArrayBuffer(84 + 50 * n), dv = new DataView(buf);
+  dv.setUint32(80, n, true);
+  for (let t = 0; t < n; t++) {
+    const a = pt(tris[3 * t]), b = pt(tris[3 * t + 1]), c = pt(tris[3 * t + 2]), o = 84 + 50 * t;
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const nn = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], L = Math.hypot(...nn) || 1;
+    [...nn.map((x) => x / L), ...a, ...b, ...c].forEach((x, k) => dv.setFloat32(o + 4 * k, x, true));
+  }
+  return new Uint8Array(buf);
+}
+// STL from stacked slabs (free-version board parts)
+export function slabsSTL(slabs) { return stlBytes(slabTris(slabs)); }
 
 export function slug(t) { return t.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 export function save(name, data, type) {
